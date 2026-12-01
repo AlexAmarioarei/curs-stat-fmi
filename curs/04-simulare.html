@@ -290,6 +290,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/05-esantionare-normala.html">
  <span class="dropdown-text">Cursul 5 — Eșantionare dintr-o populație normală</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/06-statistici-ordine.html">
+ <span class="dropdown-text">Cursul 6 — Statistici de ordine. Funcția de repartiție empirică și cuantile empirice. Metoda Delta</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Appendix/Appendix_A.html">
@@ -329,6 +333,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../laborator_nosols/05-simulare-respingere.html">
  <span class="dropdown-text">Seminarul 5 — Metoda respingerii. Simulare prin transformări (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/06-statistica-descriptiva.html">
+ <span class="dropdown-text">Seminarul 6 — Statistică descriptivă. Media, varianța și cuantilele eșantionului (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -435,6 +443,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/05-esantionare-normala.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">5. Eșantionare dintr-o populație normală</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/06-statistici-ordine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Statistici de ordine. Funcția de repartiție empirică și cuantile empirice. Metoda Delta</span></a>
   </div>
 </li>
       </ul>
@@ -942,7 +956,7 @@ F(x)=\int_{-\infty}^x\frac{\dd t}{\pi(1+t^2)}=\frac1\pi\Big(\arctan x+\frac\pi2\
 <p><em>Inversarea.</em> Pentru <span class="math inline">\(u\in(0,1)\)</span>, <span class="math inline">\(F(x)=u\iff\arctan x=\pi\big(u-\frac12\big)\iff x=\tan\big(\pi(u-\frac12)\big)\)</span>, deoarece <span class="math inline">\(\pi(u-\frac12)\in(-\frac\pi2,\frac\pi2)\)</span>, intervalul pe care <span class="math inline">\(\tan\)</span> este inversa lui <span class="math inline">\(\arctan\)</span>. Deci <span class="math inline">\(X=\tan\big(\pi(U-\tfrac12)\big)\sim\Cauchy(0,1)\)</span>.</p>
 <p><em>Algoritmul și un calcul numeric.</em> (1) Generăm <span class="math inline">\(U\sim\Unif(0,1)\)</span>; (2) întoarcem <span class="math inline">\(X=\tan\big(\pi(U-\frac12)\big)\)</span>. Pentru <span class="math inline">\(u=0.37\)</span>: <span class="math inline">\(\pi(u-\frac12)=-0.13\pi\approx-0.4084\)</span> și <span class="math inline">\(x=\tan(-0.4084)\approx-0.433\)</span>; valorile <span class="math inline">\(u&lt;\frac12\)</span> dau <span class="math inline">\(x&lt;0\)</span>, iar <span class="math inline">\(u=\frac12\)</span> dă mediana <span class="math inline">\(0\)</span>. Pentru <span class="math inline">\(u=0.99\)</span>: <span class="math inline">\(x=\tan(0.49\pi)\approx31.8\)</span>. Așadar, în medie, o observație Cauchy din o sută depășește <span class="math inline">\(31.8\)</span>, pe când cuantila de ordin <span class="math inline">\(0.99\)</span> a repartiției <span class="math inline">\(\Norm(0,1)\)</span> este doar <span class="math inline">\(z_{0.99}\approx2.33\)</span>: aceasta înseamnă, concret, „cozi grele”.</p>
 <p><em>Locație și scală.</em> Pentru <span class="math inline">\(\alpha\in\R\)</span>, <span class="math inline">\(\beta&gt;0\)</span>, funcția <span class="math inline">\(x\mapsto\alpha+\beta x\)</span> este strict crescătoare, deci variabila <span class="math inline">\(Y=\alpha+\beta X\)</span> are densitatea <span class="math inline">\(\frac1\beta f\big(\frac{y-\alpha}{\beta}\big)=\frac{1}{\pi\beta}\big[1+\big(\frac{y-\alpha}{\beta}\big)^2\big]^{-1}\)</span> (Teorema <a href="01-recapitulare-probabilitati.html#box-thm-k01-transf-monotona" class="curs-ref">17 din Cursul 1</a>), adică <span class="math inline">\(Y\sim\Cauchy(\alpha,\beta)\)</span>; deci <span class="math inline">\(\alpha+\beta\tan\big(\pi(U-\tfrac12)\big)\sim\Cauchy(\alpha,\beta)\)</span>. Cuantilele sunt <span class="math inline">\(q_u=\alpha+\beta\tan\big(\pi(u-\frac12)\big)\)</span>: mediana este <span class="math inline">\(q_{0.5}=\alpha\)</span>, iar cuartila superioară <span class="math inline">\(q_{0.75}=\alpha+\beta\tan\frac\pi4=\alpha+\beta\)</span>.</p>
-<p><em>Comportamentul mediei empirice.</em> Media repartiției Cauchy nu există (Exemplul <a href="01-recapitulare-probabilitati.html#box-ex-k01-fara-medie" class="curs-ref">14 din Cursul 1</a>), deci LNM nu se aplică: mediile empirice ale unui eșantion Cauchy <strong>nu</strong> se stabilizează când volumul crește, deoarece câteva observații foarte mari în modul (cozile grele) domină suma; mai precis, media <span class="math inline">\(\bar X_n\)</span> a unui eșantion de volum <span class="math inline">\(n\)</span> din <span class="math inline">\(\Cauchy(\alpha,\beta)\)</span> are tot repartiția <span class="math inline">\(\Cauchy(\alpha,\beta)\)</span>, pentru orice <span class="math inline">\(n\)</span> <span class="citation" data-cites="casella2002">(<a href="#ref-casella2002" role="doc-biblioref">Casella and Berger 2002</a>, cap. 5)</span>. În schimb, mediana empirică se apropie de mediana teoretică <span class="math inline">\(\alpha\)</span> (Cursul 6).</p>
+<p><em>Comportamentul mediei empirice.</em> Media repartiției Cauchy nu există (Exemplul <a href="01-recapitulare-probabilitati.html#box-ex-k01-fara-medie" class="curs-ref">14 din Cursul 1</a>), deci LNM nu se aplică: mediile empirice ale unui eșantion Cauchy <strong>nu</strong> se stabilizează când volumul crește, deoarece câteva observații foarte mari în modul (cozile grele) domină suma; mai precis, media <span class="math inline">\(\bar X_n\)</span> a unui eșantion de volum <span class="math inline">\(n\)</span> din <span class="math inline">\(\Cauchy(\alpha,\beta)\)</span> are tot repartiția <span class="math inline">\(\Cauchy(\alpha,\beta)\)</span>, pentru orice <span class="math inline">\(n\)</span> <span class="citation" data-cites="casella2002">(<a href="#ref-casella2002" role="doc-biblioref">Casella and Berger 2002</a>, cap. 5)</span>. În schimb, mediana empirică se apropie de mediana teoretică <span class="math inline">\(\alpha\)</span> (<a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a>).</p>
 </div>
 </div>
 <p>În ambele exemple am parcurs aceiași patru pași: (1) calculăm <span class="math inline">\(F\)</span> prin integrarea densității; (2) rezolvăm ecuația <span class="math inline">\(F(x)=u\)</span>; (3) scriem algoritmul; (4) verificăm, direct sau numeric. Îi reluăm pentru două densități cu suportul <span class="math inline">\((0,1)\)</span>, la care vom reveni când vom discuta metoda respingerii.</p>
@@ -2002,7 +2016,7 @@ De reținut
 </ul>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> Simularea este, de acum înainte, instrumentul nostru de verificare. În <a href="05-esantionare-normala.html" class="curs-ref">Cursul 5</a> vom folosi Teorema schimbării de variabilă și criteriul de factorizare (Lema <a href="#box-lem-k04-factorizare" class="curs-ref">10</a>) pentru a demonstra teorema lui Fisher despre eșantioanele din populația normală și vom ilustra rezultatul prin simulare; în Cursul 6 vom studia prin simulare statisticile de ordine și funcția de repartiție empirică; începând cu Cursul 7, principiul Monte Carlo (Propoziția <a href="#box-prop-k04-mc" class="curs-ref">1</a>) ne va permite să aproximăm deplasarea, varianța și eroarea pătratică medie ale estimatorilor, probabilitățile de acoperire ale intervalelor de încredere (Cursul 12) și puterea testelor (Cursul 14). Metoda inversă și metoda Monte Carlo sunt exersate în <a href="..\laborator_nosols\04-simulare-inversa.html" class="curs-ref">Seminarul 4</a>.</p>
+<p><strong>Legătura cu cursurile următoare.</strong> Simularea este, de acum înainte, instrumentul nostru de verificare. În <a href="05-esantionare-normala.html" class="curs-ref">Cursul 5</a> vom folosi Teorema schimbării de variabilă și criteriul de factorizare (Lema <a href="#box-lem-k04-factorizare" class="curs-ref">10</a>) pentru a demonstra teorema lui Fisher despre eșantioanele din populația normală și vom ilustra rezultatul prin simulare; în <a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a> vom studia prin simulare statisticile de ordine și funcția de repartiție empirică; începând cu Cursul 7, principiul Monte Carlo (Propoziția <a href="#box-prop-k04-mc" class="curs-ref">1</a>) ne va permite să aproximăm deplasarea, varianța și eroarea pătratică medie ale estimatorilor, probabilitățile de acoperire ale intervalelor de încredere (Cursul 12) și puterea testelor (Cursul 14). Metoda inversă și metoda Monte Carlo sunt exersate în <a href="..\laborator_nosols\04-simulare-inversa.html" class="curs-ref">Seminarul 4</a>.</p>
 </section>
 <section id="bibliografie" class="level1 unnumbered">
 <h1 class="unnumbered">Bibliografie</h1>

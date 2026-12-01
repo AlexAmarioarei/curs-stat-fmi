@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link href="../../images/stat_sticker.png" rel="icon" type="image/png">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
+
+  <meta name="author" content="Alexandru Amărioarei">
+  <title>Curs&nbsp;Statistică 2026-2027 – Seminarul 6. Statistică descriptivă. Media, varianța și cuantilele eșantionului</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-19ed73126da18682a80cda67b0b42c24.css">
+  <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <!-- Fonturi: Fira Sans (titluri, casete), Fira Mono (cod); textul folosește Palatino / TeX Gyre Pagella -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500&amp;family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({ TeX: { Macros: {
+    PP: "\\mathbb{P}",
+    E: "\\mathbb{E}",
+    Var: "\\operatorname{Var}",
+    Cov: "\\operatorname{Cov}",
+    Corr: "\\operatorname{Corr}",
+    MSE: "\\operatorname{EPM}",
+    Bias: "\\operatorname{Dep}",
+    sgn: "\\operatorname{sgn}",
+    argmax: "\\operatorname*{arg\\,max}",
+    argmin: "\\operatorname*{arg\\,min}",
+    R: "\\mathbb{R}",
+    N: "\\mathbb{N}",
+    Z: "\\mathbb{Z}",
+    Q: "\\mathbb{Q}",
+    F: "\\mathcal{F}",
+    A: "\\mathcal{A}",
+    B: "\\mathcal{B}",
+    Ind: "\\mathbf{1}",
+    dd: "\\,\\mathrm{d}",
+    eqd: "\\overset{d}{=}",
+    iid: "\\text{i.i.d.}",
+    asto: "\\xrightarrow{\\text{a.s.}}",
+    pto: "\\xrightarrow{\\;\\PP\\;}",
+    dto: "\\xrightarrow{\\;d\\;}",
+    Lto: "\\xrightarrow{L^2}",
+    indep: "\\perp\\!\\!\\!\\perp",
+    Bern: "\\mathrm{Bernoulli}",
+    Bin: "\\mathrm{Bin}",
+    HGeom: "\\mathrm{HGeom}",
+    Geom: "\\mathrm{Geom}",
+    NBin: "\\mathrm{NBin}",
+    Pois: "\\mathrm{Pois}",
+    Unif: "\\mathcal{U}",
+    Exp: "\\mathrm{Exp}",
+    Norm: "\\mathcal{N}",
+    GammaD: "\\mathrm{Gamma}",
+    BetaD: "\\mathrm{Beta}",
+    Cauchy: "\\mathrm{Cauchy}",
+    Multin: "\\mathrm{Mult}",
+    chisq: ["\\chi^2_{#1}", 1],
+    Stud: ["t_{#1}", 1],
+    Fish: ["F_{#1,#2}", 2],
+    bx: "\\mathbf{x}",
+    bX: "\\mathbf{X}",
+    bbeta: "\\boldsymbol{\\beta}",
+    hth: "\\hat{\\theta}",
+    Xbar: "\\bar{X}_n",
+    xbar: "\\bar{x}_n"
+  } } });
+  </script>
+<meta property="og:title" content="Seminarul 6. Statistică descriptivă. Media, varianța și cuantilele eșantionului – Curs&nbsp;Statistică 2026-2027">
+<meta property="og:description" content="Statistică · Seminarul 6 (seminar și laborator) · Fișă de lucru (fără rezolvări)">
+<meta property="og:site_name" content="Curs&nbsp;Statistică 2026-2027">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Seminarul 6. Statistică descriptivă. Media, varianța și cuantilele eșantionului</h1>
+  <p class="subtitle">Statistică · Seminarul 6 (seminar și laborator) · Fișă de lucru (fără rezolvări)</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Alexandru Amărioarei
+</div>
+        <p class="quarto-title-affiliation">
+            Universitatea din București · Facultatea de Matematică și Informatică · 2026–2027
+          </p>
+    </div>
+</div>
+
+</section>
+<section id="planul-ședinței" class="slide level2 plan scrollable">
+<h2>Planul ședinței</h2>
+<p><strong>De rezolvat la seminar</strong> (în această ordine):</p>
+<ol type="1">
+<li>Exercițiul 1 (a)–(c) și (e) — indicatori de poziție și de dispersie, cuartile, regula boxplot-ului; funcția <code>descriere</code>;</li>
+<li>Exercițiul 3 (a), (b) și (d) — cuantila empirică prin <span class="math inline">\(F_n\)</span>; convențiile funcției <code>quantile</code>;</li>
+<li>Exercițiul 6 — descompunerea varianței pe grupuri; indicatori pe grupuri în R;</li>
+<li>Exercițiul 8 — media și varianța eșantionului ca statistici; verificare prin simulare.</li>
+</ol>
+<p><strong>Dacă timpul permite:</strong></p>
+<ul>
+<li>Exercițiile 4 (cuantile teoretice, IQR, MAD, regula boxplot-ului), 5 (probleme de minim) și 9 (observații echicorelate).</li>
+</ul>
+<p><strong>Pentru acasă:</strong></p>
+<ul>
+<li>subpunctele rămase; Exercițiile 2, 7, 10; suplimentarele 11–13; tema.</li>
+</ul>
+<p>Rezolvările complete vor fi publicate ulterior. Scheletele de cod R: în fișa de lucru.</p>
+</section>
+<section id="breviar-poziție-cuantile-dispersie" class="slide level2">
+<h2>Breviar: poziție, cuantile, dispersie</h2>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+<span class="curs-box-label">Rezultate din curs folosite azi</span>
+</div>
+<div class="curs-box-body">
+<p><span class="math inline">\(x_{(1)}\le\dots\le x_{(n)}\)</span> sunt datele ordonate (Definiția 1 din Cursul 6).</p>
+<ul>
+<li><strong>Poziție.</strong> <span class="math inline">\(\bar x_n=\frac1n\sum_ix_i\)</span>; mediana <span class="math inline">\(\tilde x=x_{((n+1)/2)}\)</span> (<span class="math inline">\(n\)</span> impar), <span class="math inline">\(\tilde x=\frac12\big(x_{(n/2)}+x_{(n/2+1)}\big)\)</span> (<span class="math inline">\(n\)</span> par) (Definiția 2 din Cursul 6); modul; media trunchiată de nivel <span class="math inline">\(\alpha\)</span>: se elimină <span class="math inline">\(\lfloor n\alpha\rfloor\)</span> observații din fiecare capăt.</li>
+<li><strong>Cuantile.</strong> <span class="math inline">\(q_p=F^{-1}(p)=\inf\{x:F(x)\ge p\}\)</span> (Definițiile 14 din Cursul 6, 7 din Cursul 3); <span class="math inline">\(F^{-1}(u)\le x\iff u\le F(x)\)</span> (Lema 8 din Cursul 3); <span class="math inline">\(\PP(X\le q_p)\ge p\)</span>, <span class="math inline">\(\PP(X\ge q_p)\ge1-p\)</span> (Corolarul 11 din Cursul 3). <span class="math inline">\(F_n(x)=\frac1n\#\{i:x_i\le x\}\)</span> (Definiția 9 din Cursul 6); <span class="math inline">\(\hat q_{n,p}=F_n^{-1}(p)=x_{(\lceil np\rceil)}\)</span> (Definiția 15 din Cursul 6, Propoziția 16 din Cursul 6). Tipul 7 (implicit în R): <span class="math inline">\(h=(n-1)p+1\)</span>, <span class="math inline">\(\hat q^{(7)}_{n,p}=x_{(\lfloor h\rfloor)}+(h-\lfloor h\rfloor)\big(x_{(\lfloor h\rfloor+1)}-x_{(\lfloor h\rfloor)}\big)\)</span>.</li>
+<li><strong>Dispersie.</strong> <span class="math inline">\(v_n^2=\frac1n\sum_i(x_i-\bar x_n)^2\)</span>, <span class="math inline">\(s_n^2=\frac1{n-1}\sum_i(x_i-\bar x_n)^2\)</span> (valorile lui <span class="math inline">\(V_n^2\)</span>, <span class="math inline">\(S_n^2\)</span>, Definiția 3 din Cursul 5); amplitudinea <span class="math inline">\(x_{(n)}-x_{(1)}\)</span>; <span class="math inline">\(\mathrm{IQR}=Q_3-Q_1\)</span>; <span class="math inline">\(\mathrm{MAD}=\operatorname{med}_i|x_i-\tilde x|\)</span>; <span class="math inline">\(\mathrm{CV}=s_n/\bar x_n\)</span>.</li>
+<li><strong>Descompunerea sumei de pătrate</strong> (Lema 4 din Cursul 5): <span class="math inline">\(\sum_i(x_i-a)^2=\sum_i(x_i-\bar x_n)^2+n(\bar x_n-a)^2\)</span> pentru orice <span class="math inline">\(a\in\R\)</span>.</li>
+</ul>
+</div>
+</div>
+<aside class="notes">
+<p>Cuartilele sunt Q1 = q_0.25 și Q3 = q_0.75; convenția trebuie precizată de fiecare dată (Exercițiul 3). Cu a = 0, descompunerea dă formula de calcul a sumei de pătrate: suma pătratelor minus n ori pătratul mediei.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="breviar-formă-boxplot-media-și-varianța-eșantionului" class="slide level2">
+<h2>Breviar: formă, boxplot, media și varianța eșantionului</h2>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+<span class="curs-box-label">Rezultate din curs folosite azi (continuare)</span>
+</div>
+<div class="curs-box-body">
+<ul>
+<li><strong>Formă.</strong> Cu <span class="math inline">\(m_k^c=\frac1n\sum_i(x_i-\bar x_n)^k\)</span>: <span class="math inline">\(b_1=m_3^c/(m_2^c)^{3/2}\)</span>, <span class="math inline">\(b_2=m_4^c/(m_2^c)^2-3\)</span>; teoretic <span class="math inline">\(\gamma_1=\mu_3/\sigma^3\)</span>, <span class="math inline">\(\gamma_2=\mu_4/\sigma^4-3\)</span>.</li>
+<li><strong>Boxplot.</strong> Cutia <span class="math inline">\([Q_1,Q_3]\)</span> cu mediana; <em>potențial aberante</em> în afara lui <span class="math inline">\([Q_1-1.5\,\mathrm{IQR},\,Q_3+1.5\,\mathrm{IQR}]\)</span>, <em>aberante</em> în afara lui <span class="math inline">\([Q_1-3\,\mathrm{IQR},\,Q_3+3\,\mathrm{IQR}]\)</span>; mustățile se opresc la observațiile extreme din primul interval. <strong>Histograma</strong>: <span class="math inline">\(\hat f_n(x)=\frac{n_j}{nh_j}\)</span> pe clasa <span class="math inline">\(B_j\)</span>.</li>
+<li><strong>Eșantionul</strong> (<span class="math inline">\(\mu\)</span>, <span class="math inline">\(\sigma^2\)</span>, <span class="math inline">\(\mu_k=\E[(X_1-\mu)^k]\)</span>): <span class="math inline">\(\E[\Xbar]=\mu\)</span>, <span class="math inline">\(\Var(\Xbar)=\frac{\sigma^2}n\)</span> (Propoziția 2 din Cursul 5; necorelare: Corolarul 43 din Cursul 1); <span class="math inline">\(\E[V_n^2]=\frac{n-1}n\sigma^2\)</span>, <span class="math inline">\(\E[S_n^2]=\sigma^2\)</span> (Propoziția 5 din Cursul 5). Dacă <span class="math inline">\(\mu_4&lt;\infty\)</span>: <span class="math inline">\(\Var(S_n^2)=\frac1n\big(\mu_4-\frac{n-3}{n-1}\sigma^4\big)\)</span>, <span class="math inline">\(\Cov(\Xbar,S_n^2)=\frac{\mu_3}n\)</span>, <span class="math inline">\(\sqrt n(S_n^2-\sigma^2)\dto\Norm(0,\mu_4-\sigma^4)\)</span> (Propozițiile 6 din Cursul 5, 7 din Cursul 5, 8 din Cursul 5).</li>
+<li><strong>Instrumente</strong>: Propozițiile 23 din Cursul 1, 25 din Cursul 1, 42 din Cursul 1, 26 din Cursul 1, 27 din Cursul 1; Teoremele 61 din Cursul 1, 64 din Cursul 1, 58 din Cursul 1.</li>
+<li><strong>Două reprezentări</strong> (descompunerea cu <span class="math inline">\(a=0\)</span> și <span class="math inline">\(a=\mu\)</span>; fără independență): <span class="math inline">\(\ V_n^2=\frac1n\sum_{i=1}^nX_i^2-\Xbar^2=\frac1n\sum_{i=1}^n(X_i-\mu)^2-(\Xbar-\mu)^2.\qquad(1)\)</span></li>
+</ul>
+</div>
+</div>
+<aside class="notes">
+<p>Relația (1) este numerotată ca în notă; o folosim la populația Bernoulli și la observațiile echicorelate. Subliniați: (1) este o identitate algebrică — independența intervine abia când luăm media.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="breviar-instrumentele-r-ale-ședinței" class="slide level2">
+<h2>Breviar: instrumentele R ale ședinței</h2>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+<span class="curs-box-label">Instrumente R folosite azi</span>
+</div>
+<div class="curs-box-body">
+<ul>
+<li><code>table</code>, <code>prop.table</code> (<code>margin = 1</code>: pe linii), <code>cumsum</code>; <code>addmargins</code>, <code>margin.table</code>, <code>ftable</code> — tabele de frecvențe și de contingență.</li>
+<li><code>factor(x, levels = ...)</code>, <code>cut(x, breaks, right = FALSE)</code>, <code>rep(a, n)</code> — variabile calitative, clase, date brute din frecvențe.</li>
+<li><code>mean(x, trim = 0.1)</code>, <code>median</code>, <code>var</code>, <code>sd</code> (factorul <span class="math inline">\(\frac1{n-1}\)</span>), <code>quantile(x, p, type = )</code>, <code>IQR</code>, <code>mad</code> (cu constanta <span class="math inline">\(1.4826\)</span>), <code>fivenum</code>, <code>summary</code>; <code>na.rm = TRUE</code>, <code>is.na</code>, <code>subset</code>, <code>na.omit</code>.</li>
+<li><code>tapply(x, g, f)</code>, <code>split</code> + <code>sapply</code>, <code>aggregate(y ~ g, data, f)</code> — indicatori pe grupuri.</li>
+<li><code>barplot</code>, <code>hist(..., plot = FALSE)</code>, <code>nclass.Sturges/scott/FD</code>, <code>boxplot(y ~ g)</code>, <code>boxplot.stats</code>, <code>stripchart</code>, <code>plot(x, y)</code>, <code>cor</code>, <code>cov</code>.</li>
+<li><code>optimize(f, interval)</code>; <code>matrix(rnorm(n * B), nrow = B)</code> cu <code>rowMeans</code>, <code>apply(X, 1, var)</code>.</li>
+<li>Funcții scrise azi: <code>descriere(x)</code> (Exercițiul 1), <code>asimetrie</code>, <code>aplatizare</code> (Exercițiul 7), <code>sim_momente</code> (Exemplul 1).</li>
+</ul>
+</div>
+</div>
+<aside class="notes">
+<p>Date incluse în R: faithful, airquality, iris, mtcars, Titanic și MASS::survey (237 de studenți). Instrumentele din seminarele anterioare (vectori, funcții proprii, sapply, replicate, familiile d/p/q/r, ecdf, hist) se folosesc fără alte explicații. Atenție de la început: var și sd împart la n − 1; mad include constanta 1.4826.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section>
+<section id="indicatori-descriptivi-pe-date-mici-și-tabelate" class="title-slide slide level1 center">
+<h1>Indicatori descriptivi pe date mici și tabelate</h1>
+
+</section>
+<section id="timpi-de-așteptare-poziție-dispersie-și-valori-aberante" class="slide level2 scrollable">
+<h2>Timpi de așteptare: poziție, dispersie și valori aberante</h2>
+<div class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 1</span> <span class="curs-box-name">(Timpi de așteptare: poziție, dispersie și valori aberante)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-nivs">La seminar</span> Timpii de așteptare ai <span class="math inline">\(n=10\)</span> clienți la un ghișeu (unitatea de măsură: minutul) sunt <span class="math inline">\(4.2\)</span>, <span class="math inline">\(6.1\)</span>, <span class="math inline">\(3.5\)</span>, <span class="math inline">\(5.0\)</span>, <span class="math inline">\(7.3\)</span>, <span class="math inline">\(4.8\)</span>, <span class="math inline">\(15.6\)</span>, <span class="math inline">\(5.5\)</span>, <span class="math inline">\(4.1\)</span>, <span class="math inline">\(6.4\)</span>.</p>
+<ol type="a">
+<li><p>Calculați media, mediana, media trunchiată de nivel <span class="math inline">\(10\%\)</span>, varianța empirică <span class="math inline">\(v_n^2\)</span>, varianța eșantionului <span class="math inline">\(s_n^2\)</span>, abaterea standard și coeficientul de variație.</p></li>
+<li><p>Calculați cuartilele după convenția implicită a lui R (tipul 7) și după definiția prin funcția de repartiție empirică (tipul 1), abaterea intercuartilică și MAD.</p></li>
+<li><p>Determinați limitele boxplot-ului, valorile potențial aberante și capetele mustăților.</p></li>
+<li><p>Recalculați indicatorii fără valoarea aberantă și comentați robustețea fiecărui indicator.</p></li>
+<li><p>În R: verificați rezultatele și scrieți o funcție <code>descriere(x)</code> care întoarce principalii indicatori ai unui vector numeric.</p></li>
+</ol>
+</div>
+</div>
+<aside class="notes">
+<p>Exercițiul de bază al ședinței: același set de date revine la cuantile, la problemele de minim și la diferența medie a lui Gini. Întrebare înainte de calcul: care indicatori vor fi afectați de valoarea 15.6?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="date-tabelate-și-date-grupate-pe-clase-inegale" class="slide level2 scrollable">
+<h2>Date tabelate și date grupate pe clase inegale</h2>
+<div class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 2</span> <span class="curs-box-name">(Date tabelate și date grupate pe clase inegale)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-niva">Pentru acasă</span> (a) Numărul de copii din <span class="math inline">\(50\)</span> de familii este dat de tabelul <span class="math inline">\(\ \begin{array}{c|ccccc}
+a_j &amp; 0&amp;1&amp;2&amp;3&amp;4\\\hline
+n_j &amp; 8&amp;15&amp;14&amp;9&amp;4
+\end{array}\)</span>. Calculați frecvențele relative și cumulate, media, varianțele <span class="math inline">\(v_n^2\)</span> și <span class="math inline">\(s_n^2\)</span>, mediana, modul și cuartilele (tipul 7 și tipul 1).</p>
+<ol start="2" type="a">
+<li><p>Duratele a <span class="math inline">\(40\)</span> de convorbiri telefonice (unitatea de măsură: minutul) sunt cunoscute doar grupat, pe clase de lungimi inegale: <span class="math inline">\(\ \begin{array}{c|cccc}
+\text{clasa} &amp; [0,10)&amp;[10,20)&amp;[20,40)&amp;[40,80)\\\hline
+n_j &amp; 6&amp;14&amp;12&amp;8
+\end{array}\)</span>. Calculați înălțimile histogramei (scara densității) și verificați că aria ei este <span class="math inline">\(1\)</span>. Aproximați media și varianța prin centrele claselor, iar mediana și a treia cuartilă prin interpolare liniară în clase. Comentați forma repartiției.</p></li>
+<li><p>În R: verificați (a) și (b), desenați diagrama cu bare de la (a) și histograma de la (b). Construiți tabelul de frecvențe al variabilei ordinale <code>Smoke</code> și tabelul pe clase de lungime <span class="math inline">\(10\)</span> cm al variabilei <code>Height</code> din <code>MASS::survey</code>.</p></li>
+</ol>
+</div>
+</div>
+<aside class="notes">
+<p>Datele tabelate se cunosc exact (indicatorii sunt exacți); datele grupate doar pe clase (indicatorii sunt aproximări, sub ipoteze despre repartiția în interiorul claselor).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="cuantile-teoretice-și-cuantile-empirice" class="title-slide slide level1 center">
+<h1>Cuantile teoretice și cuantile empirice</h1>
+
+</section>
+<section id="cuantila-empirică-definiție-și-convenții" class="slide level2 scrollable">
+<h2>Cuantila empirică: definiție și convenții</h2>
+<div class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 3</span> <span class="curs-box-name">(Cuantila empirică: definiție și convenții)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-nivs">La seminar</span> (a) Pentru datele (<span class="math inline">\(n=8\)</span>) <span class="math inline">\(\ 12,\ 7,\ 15,\ 9,\ 21,\ 10,\ 13,\ 18\)</span>, scrieți explicit <span class="math inline">\(F_n\)</span> și calculați, direct din definiția <span class="math inline">\(F_n^{-1}(p)=\inf\{x:F_n(x)\ge p\}\)</span>, cuantilele empirice de ordin <span class="math inline">\(p\in\{0.1,\ 0.25,\ 0.5,\ 0.75,\ 0.9\}\)</span>. Verificați cu formula <span class="math inline">\(x_{(\lceil np\rceil)}\)</span>.</p>
+<ol start="2" type="a">
+<li><p>Arătați că, pentru orice date și orice <span class="math inline">\(p\in(0,1)\)</span>, cel puțin <span class="math inline">\(np\)</span> observații sunt <span class="math inline">\(\le\hat q_{n,p}\)</span> și cel puțin <span class="math inline">\(n(1-p)\)</span> sunt <span class="math inline">\(\ge\hat q_{n,p}\)</span>. Pentru datele de mai sus și <span class="math inline">\(p=\frac12\)</span>, determinați <strong>toate</strong> numerele <span class="math inline">\(m\)</span> cu proprietatea „cel puțin jumătate dintre observații sunt <span class="math inline">\(\le m\)</span> și cel puțin jumătate sunt <span class="math inline">\(\ge m\)</span>”.</p></li>
+<li><p>Arătați că funcția <span class="math inline">\(p\mapsto\hat q^{(7)}_{n,p}\)</span> (tipul 7) este funcția liniară pe porțiuni care trece prin punctele <span class="math inline">\(\big(\frac{k-1}{n-1},\,x_{(k)}\big)\)</span>, <span class="math inline">\(k=1,\dots,n\)</span>, și că <span class="math inline">\(x_{(k-1)}\le\hat q^{(7)}_{n,p}\le x_{(k+1)}\)</span>, unde <span class="math inline">\(k=\lceil np\rceil\)</span> (cu convenția <span class="math inline">\(x_{(0)}=x_{(1)}\)</span>, <span class="math inline">\(x_{(n+1)}=x_{(n)}\)</span>). Calculați cuartilele de tipul 7 și comparați-le cu tipul 1 și tipul 2 (media statisticilor de ordine vecine când <span class="math inline">\(np\)</span> este întreg).</p></li>
+<li><p>În R: verificați (a), (c) cu <code>ecdf</code>, <code>quantile</code>; desenați <span class="math inline">\(F_n\)</span>, <span class="math inline">\(F_n^{-1}\)</span> și tipul 7; comparați cele nouă convenții ale lui <code>quantile</code> pe datele din Exercițiul 1.</p></li>
+</ol>
+</div>
+</div>
+<aside class="notes">
+<p>Motivul convențiilor: F_n este o funcție în scară, iar „inversarea” ei cere o alegere. Definiția teoretică este cea din Cursul 6: F_n^{-1}(p).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="cuantile-teoretice-estimatori-robuști-ai-dispersiei-și-regula-boxplot-ului" class="slide level2 scrollable">
+<h2>Cuantile teoretice, estimatori robuști ai dispersiei și regula boxplot-ului</h2>
+<div class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 4</span> <span class="curs-box-name">(Cuantile teoretice, estimatori robuști ai dispersiei și regula boxplot-ului)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-nivo">Dacă timpul permite</span> (a) Fie <span class="math inline">\(X\sim\Exp\)</span> cu media <span class="math inline">\(\theta&gt;0\)</span>, adică densitatea <span class="math inline">\(f(x)=\frac1\theta e^{-x/\theta}\)</span>, <span class="math inline">\(x&gt;0\)</span>. Determinați cuartilele <span class="math inline">\(Q_1,Q_2,Q_3\)</span>, decilele <span class="math inline">\(D_1\)</span>, <span class="math inline">\(D_3\)</span>, <span class="math inline">\(D_8\)</span>, IQR și abaterea absolută mediană teoretică <span class="math inline">\(\mathrm{MAD}(X)=\operatorname{med}|X-Q_2|\)</span>. </p>
+<ol start="2" type="a">
+<li><p>Pentru <span class="math inline">\(X\sim\Norm(\mu,\sigma^2)\)</span>, arătați că <span class="math inline">\(\mathrm{IQR}=2z_{0.75}\,\sigma\approx1.349\,\sigma\)</span> și <span class="math inline">\(\mathrm{MAD}(X)=z_{0.75}\,\sigma\approx0.6745\,\sigma\)</span>. Deduceți de ce R folosește constanta <span class="math inline">\(1.4826\)</span> în funcția <code>mad</code>.</p></li>
+<li><p>Calculați, pentru cele două repartiții, probabilitatea ca o observație să cadă în afara lui <span class="math inline">\([Q_1-1.5\,\mathrm{IQR},\ Q_3+1.5\,\mathrm{IQR}]\)</span> construit cu cuartilele <strong>teoretice</strong>. Depind rezultatele de parametri?</p></li>
+<li><p>Pentru repartiția geometrică <span class="math inline">\(\PP(X=k)=p(1-p)^{k-1}\)</span>, <span class="math inline">\(k=1,2,\dots\)</span>, găsiți o formulă pentru cuantila <span class="math inline">\(q_u\)</span> și calculați cuartilele pentru <span class="math inline">\(p=0.3\)</span>.</p></li>
+<li><p>În R: verificați (a)–(d) numeric și prin simulare; estimați prin simulare proporția medie de observații semnalate de <code>boxplot.stats</code> în eșantioane <span class="math inline">\(\Norm(0,1)\)</span>, <span class="math inline">\(\Exp(1)\)</span> de volum <span class="math inline">\(n\in\{10,50,200,1000\}\)</span>, comparați cu (c); aplicați regula ozonului din <code>airquality</code>.</p></li>
+</ol>
+</div>
+</div>
+<aside class="notes">
+<p>Cuantilele teoretice spun ce estimează IQR și MAD și cât de des semnalează boxplot-ul valori „aberante” în date fără nicio eroare.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="proprietăți-algebrice-ale-indicatorilor" class="title-slide slide level1 center">
+<h1>Proprietăți algebrice ale indicatorilor</h1>
+
+</section>
+<section id="media-și-mediana-ca-soluții-ale-unor-probleme-de-minim" class="slide level2 scrollable">
+<h2>Media și mediana ca soluții ale unor probleme de minim</h2>
+<div class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 5</span> <span class="curs-box-name">(Media și mediana ca soluții ale unor probleme de minim)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-nivo">Dacă timpul permite</span> Fie <span class="math inline">\(x_1,\dots,x_n\)</span> date reale.</p>
+<ol type="a">
+<li><p>Fie <span class="math inline">\(X\)</span> o variabilă aleatoare cu <span class="math inline">\(\E[X^2]&lt;\infty\)</span>. Arătați că <span class="math inline">\(\E[X]\)</span> este unicul punct de minim al funcției <span class="math inline">\(t\mapsto\E[(X-t)^2]\)</span>, iar valoarea minimă este <span class="math inline">\(\Var(X)\)</span>. Deduceți că <span class="math inline">\(\bar x_n\)</span> este unicul punct de minim al funcției <span class="math inline">\(t\mapsto\frac1n\sum_i(x_i-t)^2\)</span>, cu valoarea minimă <span class="math inline">\(v_n^2\)</span>.</p></li>
+<li><p>Studiind panta funcției <span class="math inline">\(g_n(t)=\frac1n\sum_i|x_i-t|\)</span>, arătați că <span class="math inline">\(g_n\)</span> este minimă numai în <span class="math inline">\(x_{((n+1)/2)}\)</span> pentru <span class="math inline">\(n\)</span> impar și exact pe intervalul <span class="math inline">\([x_{(n/2)},x_{(n/2+1)}]\)</span> pentru <span class="math inline">\(n\)</span> par (în particular, în mediana <span class="math inline">\(\tilde x\)</span>).</p></li>
+<li><p>Arătați că <span class="math inline">\(|\bar x_n-\tilde x|\le v_n\)</span> pentru orice date și verificați inegalitatea pentru timpii de așteptare din Exercițiul 1.</p></li>
+<li><p>În R: verificați (a) și (b) pentru timpii de așteptare, cu <code>optimize</code> și prin evaluarea lui <span class="math inline">\(g_n\)</span> în câteva puncte.</p></li>
+</ol>
+</div>
+</div>
+<aside class="notes">
+<p>Unealta comună a secțiunii: repartiția empirică (masa 1/n în fiecare x_i), pentru care E[g(X)] = (1/n) Σ g(x_i).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="combinarea-mai-multor-grupuri-descompunerea-varianței" class="slide level2 scrollable">
+<h2>Combinarea mai multor grupuri: descompunerea varianței</h2>
+<div class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 6</span> <span class="curs-box-name">(Combinarea mai multor grupuri: descompunerea varianței)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-nivs">La seminar</span> Datele sunt împărțite în <span class="math inline">\(G\)</span> grupuri: grupul <span class="math inline">\(g\)</span> conține <span class="math inline">\(n_g\)</span> observații <span class="math inline">\(x_{g1},\dots,x_{gn_g}\)</span>, cu media <span class="math inline">\(\bar x_g\)</span> și varianța <span class="math inline">\(s_g^2\)</span>; <span class="math inline">\(n=\sum_gn_g\)</span>, iar <span class="math inline">\(\bar x\)</span> este media tuturor datelor.</p>
+<ol type="a">
+<li><p>Arătați că <span class="math inline">\(\bar x=\sum_g\frac{n_g}{n}\bar x_g\)</span> și că <span class="math inline">\(\ \mathrm{SST}=\sum_{g=1}^G\sum_{i=1}^{n_g}(x_{gi}-\bar x)^2=\mathrm{SSW}+\mathrm{SSB}\)</span>, cu <span class="math inline">\(\mathrm{SSW}=\sum_{g=1}^G(n_g-1)s_g^2\)</span> (variabilitatea din interiorul grupurilor) și <span class="math inline">\(\mathrm{SSB}=\sum_{g=1}^Gn_g(\bar x_g-\bar x)^2\)</span> (variabilitatea dintre grupuri).</p></li>
+<li><p>La un examen, o grupă de <span class="math inline">\(n_1=10\)</span> studenți are media <span class="math inline">\(12\)</span> și varianța <span class="math inline">\(s_1^2=4\)</span>, iar o altă grupă de <span class="math inline">\(n_2=15\)</span> studenți are media <span class="math inline">\(15\)</span> și varianța <span class="math inline">\(s_2^2=9\)</span> (puncte). Calculați media și varianța <span class="math inline">\(s^2\)</span> a celor <span class="math inline">\(25\)</span> de note, fără a cunoaște notele individuale. Ce proporție din variabilitatea totală este explicată de apartenența la grupă?</p></li>
+<li><p>În R: verificați (b) pe două grupe de note construite să aibă exact mediile și varianțele date. Pentru <code>Pulse</code> (pulsul) din <code>MASS::survey</code>, grupat după <code>Exer</code> (frecvența activității fizice), calculați cu <code>descriere</code> indicatorii pe grupuri, desenați boxplot-urile pe grupuri și verificați descompunerea de la (a). Ce proporție din variabilitatea pulsului este explicată de activitatea fizică?</p></li>
+</ol>
+</div>
+</div>
+<aside class="notes">
+<p>Descompunerea stă la baza analizei varianței; se combină media și varianța grupurilor fără a cunoaște datele individuale.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="asimetrie-și-aplatizare-calcul-și-proprietăți" class="slide level2 scrollable">
+<h2>Asimetrie și aplatizare: calcul și proprietăți</h2>
+<div class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 7</span> <span class="curs-box-name">(Asimetrie și aplatizare: calcul și proprietăți)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-niva">Pentru acasă</span> (a) Calculați <span class="math inline">\(b_1\)</span> și <span class="math inline">\(b_2\)</span> pentru datele <span class="math inline">\(1,\ 2,\ 2,\ 3,\ 3,\ 3,\ 4,\ 6\)</span>.</p>
+<ol start="2" type="a">
+<li><p>Arătați că, dacă <span class="math inline">\(y_i=ax_i+c\)</span> cu <span class="math inline">\(a\ne0\)</span>, atunci <span class="math inline">\(b_1(y)=\operatorname{sgn}(a)\,b_1(x)\)</span> și <span class="math inline">\(b_2(y)=b_2(x)\)</span>.</p></li>
+<li><p>Arătați că pentru orice date care nu sunt toate egale are loc inegalitatea lui Pearson <span class="math inline">\(b_2\ge b_1^2-2\)</span>; în particular <span class="math inline">\(b_2\ge-2\)</span>. Când are loc egalitatea?</p></li>
+<li><p>În R: scrieți funcțiile <code>asimetrie</code> și <code>aplatizare</code>, verificați (a)–(c) și calculați <span class="math inline">\(b_1\)</span>, <span class="math inline">\(b_2\)</span> pentru lungimile erupțiilor gheizerului Old Faithful (<code>faithful$eruptions</code>) și pentru concentrațiile de ozon și temperaturile din <code>airquality</code>. Interpretați valorile cu ajutorul histogramelor, desenate pentru mai multe lățimi ale claselor.</p></li>
+</ol>
+</div>
+</div>
+<aside class="notes">
+<p>Media și varianța nu spun nimic despre forma repartiției; b_1 și b_2 o completează și nu depind de unitatea de măsură.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="media-varianța-și-covarianța-eșantionului-ca-statistici" class="title-slide slide level1 center">
+<h1>Media, varianța și covarianța eșantionului ca statistici</h1>
+
+</section>
+<section id="media-și-varianța-eșantionului-prin-simulare" class="slide level2">
+<h2>Media și varianța eșantionului prin simulare</h2>
+<div class="curs-box exemplu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exemplul 1</span> <span class="curs-box-name">(Media și varianța eșantionului prin simulare)</span>
+</div>
+<div class="curs-box-body">
+<p>Pentru eșantioane de volum <span class="math inline">\(n=10\)</span> din populațiile <span class="math inline">\(\Norm(0,1)\)</span>, <span class="math inline">\(\Exp(1)\)</span> și <span class="math inline">\(\Unif(0,1)\)</span>, calculați valorile teoretice ale mărimilor <span class="math inline">\(\Var(\Xbar)\)</span>, <span class="math inline">\(\E[S_n^2]\)</span>, <span class="math inline">\(\E[V_n^2]\)</span>, <span class="math inline">\(\Var(S_n^2)\)</span>, <span class="math inline">\(\Cov(\Xbar,S_n^2)\)</span> și verificați-le prin simulare.</p>
+</div>
+</div>
+<div class="curs-box rezolvare">
+<div class="curs-box-title">
+<span class="curs-box-label">Soluție</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-sem">Seminar</span> Formulele din Breviar cer doar <span class="math inline">\(\sigma^2\)</span>, <span class="math inline">\(\mu_3\)</span>, <span class="math inline">\(\mu_4\)</span>: <span class="math inline">\(\Norm(0,1)\)</span>: <span class="math inline">\(1,0,3\)</span> (Exemplul 23 din Cursul 1); <span class="math inline">\(\Exp(1)\)</span>: <span class="math inline">\(1,2,9\)</span> (Exemplul 4 din Cursul 5); <span class="math inline">\(\Unif(0,1)\)</span>, cu <span class="math inline">\(u=x-\frac12\)</span>: <span class="math inline">\(\mu_k=\int_{-1/2}^{1/2}u^k\dd u\)</span>, nul pentru <span class="math inline">\(k\)</span> impar și <span class="math inline">\(\frac{2}{k+1}\big(\frac12\big)^{k+1}\)</span> pentru <span class="math inline">\(k\)</span> par, deci <span class="math inline">\(\sigma^2=\frac1{12}\)</span>, <span class="math inline">\(\mu_3=0\)</span>, <span class="math inline">\(\mu_4=\frac1{80}\)</span>.</p>
+<p>Pentru <span class="math inline">\(n=10\)</span>: <span class="math inline">\(\Var(\Xbar)=\frac{\sigma^2}{10}\)</span>, <span class="math inline">\(\E[S_n^2]=\sigma^2\)</span>, <span class="math inline">\(\E[V_n^2]=\frac9{10}\sigma^2\)</span>, <span class="math inline">\(\Cov(\Xbar,S_n^2)=\frac{\mu_3}{10}\)</span> și <span class="math inline">\(\Var(S_{10}^2)=\frac1{10}\big(\mu_4-\frac79\sigma^4\big)\)</span>, adică <span class="math inline">\(\frac29\)</span>, <span class="math inline">\(\frac{37}{45}\)</span>, <span class="math inline">\(\frac{23}{32\,400}\approx0.00071\)</span> pentru populația normală, exponențială, respectiv uniformă.</p>
+</div>
+</div>
+<aside class="notes">
+<p>Exemplul rezolvat al secțiunii: trei populații, aceleași formule, valori foarte diferite pentru Var(S²) și Cov.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="simularea-momentelor-în-r-sim_momente" class="slide level2">
+<h2>Simularea momentelor — în R: <code>sim_momente</code></h2>
+<div class="curs-box rezolvare">
+<div class="curs-box-title">
+<span class="curs-box-label">Soluție</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-lab">Laborator</span> <span class="math inline">\(B=20\,000\)</span> de eșantioane, câte unul pe linie.</p>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>sim_momente <span class="ot">&lt;-</span> <span class="cf">function</span>(rgen, sigma2, mu3, mu4, <span class="at">n =</span> <span class="dv">10</span>, <span class="at">B =</span> <span class="dv">20000</span>) {</span>
+<span id="cb1-2"><a aria-label="2"></a>  X <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rgen</span>(n <span class="sc">*</span> B), <span class="at">nrow =</span> B)            <span class="co"># B eșantioane de volum n</span></span>
+<span id="cb1-3"><a aria-label="3"></a>  m <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(X); s2 <span class="ot">&lt;-</span> <span class="fu">apply</span>(X, <span class="dv">1</span>, var); v2 <span class="ot">&lt;-</span> (n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> n <span class="sc">*</span> s2</span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="fu">rbind</span>(<span class="at">simulat  =</span> <span class="fu">c</span>(<span class="at">Var_Xbar =</span> <span class="fu">var</span>(m), <span class="at">E_S2 =</span> <span class="fu">mean</span>(s2), <span class="at">E_V2 =</span> <span class="fu">mean</span>(v2),</span>
+<span id="cb1-5"><a aria-label="5"></a>                     <span class="at">Var_S2 =</span> <span class="fu">var</span>(s2), <span class="at">Cov =</span> <span class="fu">cov</span>(m, s2)),</span>
+<span id="cb1-6"><a aria-label="6"></a>        <span class="at">teoretic =</span> <span class="fu">c</span>(sigma2 <span class="sc">/</span> n, sigma2, (n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> n <span class="sc">*</span> sigma2,</span>
+<span id="cb1-7"><a aria-label="7"></a>                     (mu4 <span class="sc">-</span> (n <span class="sc">-</span> <span class="dv">3</span>) <span class="sc">/</span> (n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> sigma2<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> n, mu3 <span class="sc">/</span> n))</span>
+<span id="cb1-8"><a aria-label="8"></a>}</span>
+<span id="cb1-9"><a aria-label="9"></a><span class="fu">set.seed</span>(<span class="dv">64</span>)</span>
+<span id="cb1-10"><a aria-label="10"></a>rez <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">normala =</span> <span class="fu">sim_momente</span>(rnorm, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">3</span>),</span>
+<span id="cb1-11"><a aria-label="11"></a>            <span class="at">exponentiala =</span> <span class="fu">sim_momente</span>(rexp, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">9</span>),</span>
+<span id="cb1-12"><a aria-label="12"></a>            <span class="at">uniforma =</span> <span class="fu">sim_momente</span>(runif, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">12</span>, <span class="dv">0</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">80</span>))</span>
+<span id="cb1-13"><a aria-label="13"></a>tab <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, rez)</span>
+<span id="cb1-14"><a aria-label="14"></a><span class="fu">rownames</span>(tab) <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="fu">rep</span>(<span class="fu">names</span>(rez), <span class="at">each =</span> <span class="dv">2</span>), <span class="fu">rownames</span>(tab))</span></code></pre></div><button title="Copiază codul" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<aside class="notes">
+<p>Funcția întoarce valorile simulate și cele teoretice una sub alta; tabelul complet este pe slide-ul următor.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="simularea-momentelor-în-r-rezultatele" class="slide level2">
+<h2>Simularea momentelor — în R: rezultatele</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">signif</span>(tab, <span class="dv">3</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a><span class="co">#&gt;                       Var_Xbar   E_S2  E_V2   Var_S2        Cov</span></span>
+<span id="cb2-3"><a aria-label="3"></a><span class="co">#&gt; normala simulat        0.10100 0.9970 0.898 0.224000 -0.0013800</span></span>
+<span id="cb2-4"><a aria-label="4"></a><span class="co">#&gt; normala teoretic       0.10000 1.0000 0.900 0.222000  0.0000000</span></span>
+<span id="cb2-5"><a aria-label="5"></a><span class="co">#&gt; exponentiala simulat   0.09970 1.0000 0.904 0.810000  0.1990000</span></span>
+<span id="cb2-6"><a aria-label="6"></a><span class="co">#&gt; exponentiala teoretic  0.10000 1.0000 0.900 0.822000  0.2000000</span></span>
+<span id="cb2-7"><a aria-label="7"></a><span class="co">#&gt; uniforma simulat       0.00820 0.0834 0.075 0.000711  0.0000129</span></span>
+<span id="cb2-8"><a aria-label="8"></a><span class="co">#&gt; uniforma teoretic      0.00833 0.0833 0.075 0.000710  0.0000000</span></span></code></pre></div><button title="Copiază codul" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="curs-box rezolvare">
+<div class="curs-box-title">
+<span class="curs-box-label">Soluție</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-lab">Laborator</span> Simulat <span class="math inline">\(\approx\)</span> teoretic; <span class="math inline">\(V_n^2\)</span> subestimează <span class="math inline">\(\sigma^2\)</span>; la aceeași varianță, <span class="math inline">\(\Var(S_{10}^2)=\frac29\approx0.222\)</span> (normală) și <span class="math inline">\(\frac{37}{45}\approx0.822\)</span> (exponențială, <span class="math inline">\(\gamma_2=6\)</span>); <span class="math inline">\(\Xbar\)</span>, <span class="math inline">\(S_n^2\)</span> sunt necorelate pentru populațiile simetrice, dar puternic corelate pentru cea exponențială: <span class="math display">\[
+\Corr\big(\Xbar,S_{10}^2\big)=\frac{0.2}{\sqrt{0.1\cdot\frac{37}{45}}}\approx\frac{0.2}{0.2867}\approx0.70 .
+\]</span></p>
+</div>
+</div>
+<aside class="notes">
+<p>Întrebare: ce înseamnă o corelație de 0.70 între medie și varianță? (eșantioanele cu medie mare au și împrăștiere mare: coada lungă din dreapta.)</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="media-și-varianța-eșantionului-pentru-o-populație-bernoulli" class="slide level2 scrollable">
+<h2>Media și varianța eșantionului pentru o populație Bernoulli</h2>
+<div class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 8</span> <span class="curs-box-name">(Media și varianța eșantionului pentru o populație Bernoulli)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-nivs">La seminar</span> Fie <span class="math inline">\(X_1,\dots,X_n\)</span> un eșantion din <span class="math inline">\(\Bern(p)\)</span>, <span class="math inline">\(p\in(0,1)\)</span>, și <span class="math inline">\(q=1-p\)</span> (de exemplu, <span class="math inline">\(X_i=1\)</span> dacă al <span class="math inline">\(i\)</span>-lea respondent dintr-un sondaj răspunde „da”).</p>
+<ol type="a">
+<li><p>Pentru <span class="math inline">\(n=2\)</span>, determinați repartiția comună a perechii <span class="math inline">\((\bar X_2,S_2^2)\)</span>. Sunt <span class="math inline">\(\bar X_2\)</span> și <span class="math inline">\(S_2^2\)</span> independente? </p></li>
+<li><p>Tot pentru <span class="math inline">\(n=2\)</span>, calculați <span class="math inline">\(\E[S_2^2]\)</span>, <span class="math inline">\(\Var(S_2^2)\)</span> și <span class="math inline">\(\Cov(\bar X_2,S_2^2)\)</span> direct din repartiția de la (a) și comparați cu formulele generale din Breviar. Ce se întâmplă pentru <span class="math inline">\(p=\frac12\)</span>?</p></li>
+<li><p>Pentru <span class="math inline">\(n\)</span> oarecare, arătați că <span class="math inline">\(V_n^2=\Xbar(1-\Xbar)\)</span>, calculați <span class="math inline">\(\E[V_n^2]\)</span> direct din repartiția binomială și scrieți <span class="math inline">\(\Var(S_n^2)\)</span> și <span class="math inline">\(\Cov(\Xbar,S_n^2)\)</span>. Calculați valorile pentru <span class="math inline">\(p=0.3\)</span>, <span class="math inline">\(n=20\)</span> și verificați prin simulare.</p></li>
+</ol>
+</div>
+</div>
+<aside class="notes">
+<p>Un caz în care totul se calculează explicit, pornind de la repartiția exactă a perechii (X̄, S²).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="observații-echicorelate" class="slide level2 scrollable">
+<h2>Observații echicorelate</h2>
+<div class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 9</span> <span class="curs-box-name">(Observații echicorelate)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-nivo">Dacă timpul permite</span> Fie <span class="math inline">\(X_1,\dots,X_n\)</span> (<span class="math inline">\(n\ge2\)</span>) variabile aleatoare cu aceeași medie <span class="math inline">\(\mu\)</span>, aceeași varianță <span class="math inline">\(\sigma^2&gt;0\)</span> și <span class="math inline">\(\Corr(X_i,X_j)=\rho\)</span> pentru orice <span class="math inline">\(i\ne j\)</span> (de exemplu, măsurători făcute cu același aparat, afectate de o eroare sistematică comună). </p>
+<ol type="a">
+<li><p>Arătați că <span class="math inline">\(\rho\ge-\frac1{n-1}\)</span>.</p></li>
+<li><p>Calculați <span class="math inline">\(\Var(\Xbar)\)</span> și <span class="math inline">\(\E[S_n^2]\)</span>. Este <span class="math inline">\(S_n^2\)</span> un estimator nedeplasat al lui <span class="math inline">\(\sigma^2\)</span>?</p></li>
+<li><p>Eroarea standard a mediei se estimează de obicei prin <span class="math inline">\(S_n/\sqrt n\)</span>. Pentru <span class="math inline">\(\rho&lt;1\)</span>, arătați că <span class="math display">\[
+\frac{\Var(\Xbar)}{\E[S_n^2/n]}=\frac{1+(n-1)\rho}{1-\rho},
+\]</span> calculați raportul pentru <span class="math inline">\(n=25\)</span> și <span class="math inline">\(\rho=0.1\)</span> și verificați prin simulare.</p></li>
+</ol>
+</div>
+</div>
+<aside class="notes">
+<p>Formulele din Breviar folosesc independența doar prin Cov(X_i, X_j) = 0; aici vedem cât de sensibile sunt la o corelație mică.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="covarianța-empirică-și-covarianța-eșantionului" class="slide level2 scrollable">
+<h2>Covarianța empirică și covarianța eșantionului</h2>
+<div class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 10</span> <span class="curs-box-name">(Covarianța empirică și covarianța eșantionului)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-niva">Pentru acasă</span> Fie <span class="math inline">\((X_1,Y_1),\dots,(X_n,Y_n)\)</span> perechi independente, repartizate ca <span class="math inline">\((X,Y)\)</span>, cu mediile <span class="math inline">\(\mu_X,\mu_Y\)</span>, varianțele <span class="math inline">\(\sigma_X^2,\sigma_Y^2&lt;\infty\)</span>. Fie <span class="math inline">\(\ C_n=\frac1n\sum_{i=1}^n(X_i-\Xbar)(Y_i-\bar Y_n)\)</span> (<strong>covarianța empirică</strong>) și <span class="math inline">\(\hat C_n=\frac{n}{n-1}\,C_n\)</span> (<strong>covarianța eșantionului</strong>).</p>
+<ol type="a">
+<li><p>Justificați alegerea lui <span class="math inline">\(C_n\)</span> și arătați că <span class="math inline">\(\sum_i(X_i-\Xbar)(Y_i-\bar Y_n)=\sum_i(X_i-\mu_X)(Y_i-\mu_Y)-n(\Xbar-\mu_X)(\bar Y_n-\mu_Y)\)</span>.</p></li>
+<li><p>Calculați <span class="math inline">\(\E[C_n]\)</span> și <span class="math inline">\(\E[\hat C_n]\)</span>.</p></li>
+<li><p>Arătați că <span class="math inline">\(C_n\asto\Cov(X,Y)\)</span>.</p></li>
+<li><p>Calculați <span class="math inline">\(C_n\)</span>, <span class="math inline">\(\hat C_n\)</span> și <span class="math inline">\(r_n=\sum_i(x_i-\bar x)(y_i-\bar y)\big/\sqrt{\sum_i(x_i-\bar x)^2\sum_i(y_i-\bar y)^2}\)</span> pentru perechile <span class="math inline">\((1,2)\)</span>, <span class="math inline">\((2,4)\)</span>, <span class="math inline">\((3,5)\)</span>, <span class="math inline">\((4,4)\)</span>, <span class="math inline">\((5,5)\)</span>. Arătați că întotdeauna <span class="math inline">\(|r_n|\le1\)</span> și că <span class="math inline">\(r_n\)</span> nu se schimbă dacă <span class="math inline">\(x_i\)</span> și <span class="math inline">\(y_i\)</span> se înmulțesc cu constante pozitive.</p></li>
+<li><p>În R: verificați (b) și (d); desenați diagramele de dispersie pentru <code>faithful</code> și pentru petalele din <code>iris</code> (corelația totală și cea din interiorul speciilor); verificați pe <code>mtcars</code> că schimbarea unităților schimbă covarianța, dar nu și corelația.</p></li>
+</ol>
+</div>
+</div>
+<aside class="notes">
+<p>Extinderea mediei și varianței eșantionului la perechi: cov și cor din R.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="exerciții-suplimentare" class="title-slide slide level1 center">
+<h1>Exerciții suplimentare</h1>
+
+</section>
+<section id="diferența-medie-a-lui-gini" class="slide level2 scrollable">
+<h2>Diferența medie a lui Gini</h2>
+<div class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 11</span> <span class="curs-box-name">(Diferența medie a lui Gini)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-niva">Pentru acasă</span> Pentru date <span class="math inline">\(x_1,\dots,x_n\)</span> (<span class="math inline">\(n\ge2\)</span>), <strong>diferența medie a lui Gini</strong> este media abaterilor absolute dintre toate perechile de observații distincte: <span class="math display">\[
+G_n=\binom n2^{-1}\sum_{1\le i&lt;j\le n}|x_i-x_j|=\frac{2}{n(n-1)}\sum_{1\le i&lt;j\le n}|x_i-x_j| .
+\]</span></p>
+<ol type="a">
+<li><p>Arătați că <span class="math inline">\(\sum_{i&lt;j}|x_i-x_j|=\sum_{k=1}^n(2k-n-1)\,x_{(k)}\)</span> și calculați <span class="math inline">\(G_n\)</span> pentru timpii de așteptare din Exercițiul 1, cu și fără valoarea <span class="math inline">\(15.6\)</span>.</p></li>
+<li><p>Fie <span class="math inline">\(X_1,\dots,X_n\)</span> un eșantion din <span class="math inline">\(\Norm(\mu,\sigma^2)\)</span>. Arătați că <span class="math inline">\(\E|X_i-X_j|=\frac{2\sigma}{\sqrt\pi}\)</span> pentru <span class="math inline">\(i\ne j\)</span> și deduceți că statistica <span class="math inline">\(\ U=\frac{\sqrt\pi}{n(n-1)}\sum_{1\le i&lt;j\le n}|X_i-X_j|=\frac{\sqrt\pi}{2}\,G_n\ \)</span> verifică <span class="math inline">\(\E[U]=\sigma\)</span>. Comparați cu <span class="math inline">\(\E[S_n]\)</span>. </p></li>
+<li><p>Verificați prin simulare, pentru <span class="math inline">\(n=5\)</span>, valorile <span class="math inline">\(\E[U]\)</span> și <span class="math inline">\(\E[S_n]\)</span> și comparați varianțele estimatorilor nedeplasați <span class="math inline">\(U\)</span> și <span class="math inline">\(S_n/c_4(n)\)</span> ai lui <span class="math inline">\(\sigma\)</span>.</p></li>
+</ol>
+</div>
+</div>
+<aside class="notes">
+<p>Exercițiu pentru acasă; răspunsurile finale și scheletul de cod R sunt în fișa de lucru.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="titanic-media-și-varianța-într-o-singură-trecere" class="slide level2 scrollable">
+<h2>Titanic; media și varianța într-o singură trecere</h2>
+<div class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 12</span> <span class="curs-box-name">(Supraviețuitorii de pe Titanic)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-niva">Pentru acasă</span> Tabelul <code>Titanic</code> din R conține numărul celor <span class="math inline">\(2201\)</span> de persoane de la bordul vasului Titanic, după clasă (<code>1st</code>, <code>2nd</code>, <code>3rd</code>, <code>Crew</code> — echipajul), sex, vârstă (<code>Child</code>, <code>Adult</code>) și supraviețuire (<code>No</code>, <code>Yes</code>). </p>
+<ol type="a">
+<li>Construiți tabelul de contingență sex <span class="math inline">\(\times\)</span> supraviețuire, cu totaluri, și frecvențele condiționate pe linii. Comentați. (b) Calculați proporția supraviețuitorilor pe clase, apoi pe clase separat pentru fiecare sex. Explicați de ce proporția globală a clasei a doua este mai mare decât a clasei a treia, deși printre bărbați situația se inversează. (c) Reprezentați proporțiile de supraviețuire pe clase și sexe printr-o diagramă cu bare și comparați copiii cu adulții.</li>
+</ol>
+</div>
+</div>
+<div class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 13</span> <span class="curs-box-name">(Media și varianța într-o singură trecere)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-niva">Pentru acasă</span> Arătați că <span class="math inline">\(\bar x_{n+1}=\bar x_n+\frac{x_{n+1}-\bar x_n}{n+1}\)</span> și <span class="math inline">\(ns_{n+1}^2=(n-1)s_n^2+\frac{n}{n+1}(x_{n+1}-\bar x_n)^2\)</span>. Implementați în R algoritmul care actualizează media și varianța la sosirea fiecărei observații (algoritmul lui Welford) și comparați-l cu formula „naivă” <span class="math inline">\(\big(\sum_ix_i^2-n\bar x^2\big)/(n-1)\)</span> pe date de ordinul <span class="math inline">\(10^8\)</span>. </p>
+</div>
+</div>
+<aside class="notes">
+<p>Exerciții pentru acasă; răspunsurile finale și scheletele de cod R sunt în fișa de lucru.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="temă" class="slide level2 scrollable">
+<h2>Temă</h2>
+<ol type="1">
+<li><em>(<code>mtcars</code>, R.)</em> Variabila <code>hp</code>: indicatori, histograma (Sturges, Freedman–Diaconis), boxplot-uri pe număr de cilindri, valori aberante.</li>
+<li><em>(Unități de măsură.)</em> <code>airquality$Temp</code> în grade Celsius (<span class="math inline">\(C=\frac59(F-32)\)</span>), fără a transforma datele: media, mediana, <span class="math inline">\(s\)</span>, <span class="math inline">\(b_1\)</span>, <span class="math inline">\(b_2\)</span> (Exercițiul 7(b)).</li>
+<li><em>(Poisson, R.)</em> <span class="math inline">\(\Var(S_n^2)=\frac\lambda n+\frac{2\lambda^2}{n-1}\)</span>, <span class="math inline">\(\Cov(\Xbar,S_n^2)=\frac\lambda n\)</span>; <span class="math inline">\(\Corr(\Xbar,S_n^2)\)</span> pentru <span class="math inline">\(\lambda=2\)</span>, <span class="math inline">\(n=10\)</span>, prin simulare (Exemplul 1).</li>
+<li><em>(R.)</em> Pentru <span class="math inline">\(\Exp(1)\)</span>: <span class="math inline">\(\Corr(\Xbar,S_n^2)=2\sqrt{\frac{n-1}{8n-6}}\to1/\sqrt2\)</span>, deși <span class="math inline">\(\Cov(\Xbar,S_n^2)\to0\)</span>.</li>
+<li><span class="math inline">\(X_i\sim\Norm(\mu,1)\)</span>, <span class="math inline">\(T=\sum_iX_i^2\)</span>: <span class="math inline">\(\E[T]\)</span> și <span class="math inline">\(\Var(T)\)</span>.</li>
+<li><em>(Robustețe.)</em> Câte observații trebuie înlocuite ca media, mediana, media trunchiată, <span class="math inline">\(s_n\)</span>, IQR să devină oricât de mari? (punctul de cedare)</li>
+<li><em>(Samuelson.)</em> <span class="math inline">\(\frac{|x_j-\bar x_n|}{s_n}\le\frac{n-1}{\sqrt n}\)</span>; poate regula „<span class="math inline">\(|x_j-\bar x_n|&gt;3s_n\)</span>” semnala ceva pentru <span class="math inline">\(n\le10\)</span>?</li>
+<li><em>(R.)</em> Sunt <span class="math inline">\(b_1\)</span>, <span class="math inline">\(b_2\)</span> ai temperaturilor și ai erupțiilor tipici pentru date normale? (<span class="math inline">\(4000\)</span> de eșantioane <span class="math inline">\(\Norm(0,1)\)</span>.)</li>
+</ol>
+<p>Enunțurile complete, cu răspunsuri și indicații: fișa de lucru, Secțiunea 7.</p>
+<aside class="notes">
+<p>Enunțurile 1, 3, 4 și 8 cer și cod R. Enunțul 7 privește regula „3 abateri standard” în eșantioane mici.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="bibliografie" class="slide level2 smaller scrollable">
+<h2>Bibliografie</h2>
+<p>Pentru lecturi suplimentare: <span class="citation" data-cites="casella2002">(<a href="#/bibliografie" role="doc-biblioref" onclick="">Casella and Berger 2002, sec. 5.2</a>)</span>, <span class="citation" data-cites="rice2007">(<a href="#/bibliografie" role="doc-biblioref" onclick="">Rice 2007</a>, cap. 10)</span>, <span class="citation" data-cites="verzani2014">(<a href="#/bibliografie" role="doc-biblioref" onclick="">Verzani 2014</a>)</span>.</p>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-casella2002" class="csl-entry" role="listitem">
+Casella, George, and Roger L. Berger. 2002. <em>Statistical Inference</em>. 2nd ed. Duxbury.
+</div>
+<div id="ref-dixit2016" class="csl-entry" role="listitem">
+Dixit, Ulhas Jayram. 2016. <em>Examples in Parametric Inference with r</em>. Springer.
+</div>
+<div id="ref-gasperoni2025" class="csl-entry" role="listitem">
+Gasperoni, Francesca, Francesca Ieva, and Anna Maria Paganoni. 2025. <em>Exercise Book of Statistical Inference</em>. Vol. 173. UNITEXT. Springer.
+</div>
+<div id="ref-kupper2013" class="csl-entry" role="listitem">
+Kupper, Lawrence L., Brian H. Neelon, and Sean M. O’Brien. 2013. <em>Exercises and Solutions in Statistical Theory</em>. Chapman &amp; Hall/CRC.
+</div>
+<div id="ref-rice2007" class="csl-entry" role="listitem">
+Rice, John A. 2007. <em>Mathematical Statistics and Data Analysis</em>. 3rd ed. Duxbury Press.
+</div>
+<div id="ref-verzani2014" class="csl-entry" role="listitem">
+Verzani, John. 2014. <em>Using <span>R</span> for Introductory Statistics</em>. 2nd ed. CRC Press.
+</div>
+</div>
+<aside class="notes">
+<p>Casella și Berger, §5.2, pentru media și varianța eșantionului; Rice, capitolul 10, pentru statistica descriptivă; Verzani pentru R.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>Statistică · Seminarul 6 — Statistică descriptivă</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true,"numbers":true},
+'chalkboard': {"buttons":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'fast',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 760,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 5.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+
+    <script>
+
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+
+      // slide changes (different for each slide format).
+
+      (function () {
+
+        // dispatch for htmlwidgets
+
+        function fireSlideEnter() {
+
+          const event = window.document.createEvent("Event");
+
+          event.initEvent("slideenter", true, true);
+
+          window.document.dispatchEvent(event);
+
+        }
+
+    
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+
+          fireSlideEnter();
+
+    
+
+          // dispatch for shiny
+
+          if (window.jQuery) {
+
+            if (previousSlide) {
+
+              window.jQuery(previousSlide).trigger("hidden");
+
+            }
+
+            if (currentSlide) {
+
+              window.jQuery(currentSlide).trigger("shown");
+
+            }
+
+          }
+
+        }
+
+    
+
+        // hookup for slidy
+
+        if (window.w3c_slidy) {
+
+          window.w3c_slidy.add_observer(function (slide_num) {
+
+            // slide_num starts at position 1
+
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+
+          });
+
+        }
+
+    
+
+      })();
+
+    </script>
+
+    
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copiat!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copiat!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/AlexAmarioarei\.github\.io\/curs-stat-fmi\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

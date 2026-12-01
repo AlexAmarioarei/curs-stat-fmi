@@ -288,6 +288,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/05-esantionare-normala.html">
  <span class="dropdown-text">Cursul 5 — Eșantionare dintr-o populație normală</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/06-statistici-ordine.html">
+ <span class="dropdown-text">Cursul 6 — Statistici de ordine. Funcția de repartiție empirică și cuantile empirice. Metoda Delta</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Appendix/Appendix_A.html">
@@ -327,6 +331,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../laborator_nosols/05-simulare-respingere.html">
  <span class="dropdown-text">Seminarul 5 — Metoda respingerii. Simulare prin transformări (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/06-statistica-descriptiva.html">
+ <span class="dropdown-text">Seminarul 6 — Statistică descriptivă. Media, varianța și cuantilele eșantionului (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -433,6 +441,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/05-esantionare-normala.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">5. Eșantionare dintr-o populație normală</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/06-statistici-ordine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Statistici de ordine. Funcția de repartiție empirică și cuantile empirice. Metoda Delta</span></a>
   </div>
 </li>
       </ul>
@@ -904,7 +918,7 @@ Figura&nbsp;2: Funcția de masă a proporției observate <span class="math inlin
 <li><span class="math inline">\(\{\Bern(p):p\in[0,1]\}\)</span> (sondajul din Exemplul <a href="#box-ex-k02-sondaj" class="curs-ref">3</a>), <span class="math inline">\(\{\Pois(\lambda):\lambda&gt;0\}\)</span> (numărul de apeluri la un call-center într-o oră), <span class="math inline">\(\{\Exp(\lambda):\lambda&gt;0\}\)</span> (timpi de funcționare, Exemplul <a href="#box-ex-k02-becuri" class="curs-ref">4</a>);</li>
 <li><span class="math inline">\(\{\Norm(\mu,\sigma^2):\mu\in\R,\ \sigma^2&gt;0\}\)</span>, cu <span class="math inline">\(\Theta=\R\times(0,\infty)\subseteq\R^2\)</span> (erori de măsurare); dacă una dintre componente este cunoscută (de exemplu <span class="math inline">\(\sigma^2=\sigma_0^2\)</span>, precizia aparatului de măsură), modelul devine unidimensional, <span class="math inline">\(\Theta=\R\)</span>;</li>
 <li><span class="math inline">\(\{\Unif(0,\theta):\theta&gt;0\}\)</span>, un model în care chiar <em>suportul</em> repartiției depinde de parametru: o observație <span class="math inline">\(x=3.7\)</span> exclude imediat toate valorile <span class="math inline">\(\theta&lt;3.7\)</span>, fenomen care nu apare în modelele cu suport fix;</li>
-<li><span class="math inline">\(\{F:\ F\)</span> funcție de repartiție continuă pe <span class="math inline">\(\R\}\)</span> sau <span class="math inline">\(\{F:\ \int x^2\dd F(x)&lt;\infty\}\)</span>: modele <strong>neparametrice</strong>, în care „parametrul” este chiar funcția de repartiție <span class="math inline">\(F\)</span>; ele sunt folosite, de exemplu, pentru funcția de repartiție empirică (Cursul 6).</li>
+<li><span class="math inline">\(\{F:\ F\)</span> funcție de repartiție continuă pe <span class="math inline">\(\R\}\)</span> sau <span class="math inline">\(\{F:\ \int x^2\dd F(x)&lt;\infty\}\)</span>: modele <strong>neparametrice</strong>, în care „parametrul” este chiar funcția de repartiție <span class="math inline">\(F\)</span>; ele sunt folosite, de exemplu, pentru funcția de repartiție empirică (<a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a>).</li>
 </ul>
 <p>Mulțimea funcțiilor de repartiție continue nu poate fi descrisă de un număr finit de numere reale: de exemplu, orice amestec <span class="math inline">\(\sum_{k=1}^mw_k\,\Norm(k,1)\)</span>, cu ponderi <span class="math inline">\(w_k\ge0\)</span> de sumă <span class="math inline">\(1\)</span>, aparține familiei, oricât de mare ar fi <span class="math inline">\(m\)</span>, deci familia conține submodele de orice dimensiune finită. Între cele două tipuri se află modelele <strong>semiparametrice</strong>, în care parametrul are o componentă finit-dimensională, de interes, și una de dimensiune infinită; un exemplu este modelul de locație <span class="math inline">\(X_i=\mu+\varepsilon_i\)</span>, cu erori <span class="math inline">\(\varepsilon_i\)</span> i.i.d. de densitate necunoscută, simetrică față de <span class="math inline">\(0\)</span> <span class="citation" data-cites="knight2000">(<a href="#ref-knight2000" role="doc-biblioref">Knight 2000</a>, Ex. 4.2)</span>. În acest curs lucrăm aproape exclusiv cu modele parametrice.</p>
 </div>
@@ -1184,7 +1198,7 @@ T_n=h(X_1,X_2,\dots,X_n),
 <li><strong>media eșantionului</strong> (media empirică) <span class="math inline">\(\Xbar=\frac1n\sum_{i=1}^nX_i\)</span>;</li>
 <li><strong>varianța empirică</strong> <span class="math inline">\(V_n^2=\frac1n\sum_{i=1}^n(X_i-\Xbar)^2\)</span> și <strong>varianța eșantionului</strong> <span class="math inline">\(S_n^2=\frac1{n-1}\sum_{i=1}^n(X_i-\Xbar)^2\)</span> (<a href="05-esantionare-normala.html" class="curs-ref">Cursul 5</a>);</li>
 <li><strong>momentele empirice</strong> <span class="math inline">\(\frac1n\sum_{i=1}^nX_i^k\)</span>;</li>
-<li><strong>statisticile de ordine</strong> <span class="math inline">\(X_{(1)}\le\dots\le X_{(n)}\)</span> (valorile eșantionului ordonate crescător; <span class="math inline">\(X_{(1)}=\min_iX_i\)</span>, <span class="math inline">\(X_{(n)}=\max_iX_i\)</span>), <strong>funcția de repartiție empirică</strong> <span class="math inline">\(F_n(x)=\frac1n\sum_{i=1}^n\Ind_{\{X_i\le x\}}\)</span> și <strong>cuantilele empirice</strong> (Cursul 6).</li>
+<li><strong>statisticile de ordine</strong> <span class="math inline">\(X_{(1)}\le\dots\le X_{(n)}\)</span> (valorile eșantionului ordonate crescător; <span class="math inline">\(X_{(1)}=\min_iX_i\)</span>, <span class="math inline">\(X_{(n)}=\max_iX_i\)</span>), <strong>funcția de repartiție empirică</strong> <span class="math inline">\(F_n(x)=\frac1n\sum_{i=1}^n\Ind_{\{X_i\le x\}}\)</span> și <strong>cuantilele empirice</strong> (<a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a>).</li>
 </ul>
 <p>De exemplu, pentru datele din Exemplul <a href="#box-ex-k02-becuri" class="curs-ref">4</a>, valorile observate ale acestor statistici sunt <span class="math inline">\(\bar x_{10}=1.28\)</span>, <span class="math inline">\(s_{10}^2\approx1.0196\)</span>, <span class="math inline">\(v_{10}^2=\frac9{10}s_{10}^2\approx0.9177\)</span>, <span class="math inline">\(x_{(1)}=0.12\)</span> și <span class="math inline">\(x_{(10)}=3.20\)</span>. Iată calculul varianțelor: suma pătratelor observațiilor este <span class="math display">\[
 \sum_{i=1}^{10}x_i^2=0.35^2+1.92^2+\dots+1.40^2=25.5608,
@@ -1299,7 +1313,7 @@ t_2=t_1/3 &amp; 0 &amp; 1/3 &amp; 2/3 &amp; 1\\ \hline
 </section>
 <section id="sec-k02-repartitii" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Repartițiile exacte ale unor statistici</h1>
-<p>Toate cele trei răspunsuri din Exemplul <a href="#box-ex-k02-trei" class="curs-ref">2</a> au folosit repartiția unei statistici sub diverse valori ale parametrului. În general această repartiție este greu de calculat (de aceea vom folosi simularea, <a href="04-simulare.html" class="curs-ref">Cursul 4</a>, și rezultatele asimptotice, Cursul 6). Pentru <strong>sume</strong> de variabile independente — și deci pentru media eșantionului — ea se obține însă explicit în modelele fundamentale.</p>
+<p>Toate cele trei răspunsuri din Exemplul <a href="#box-ex-k02-trei" class="curs-ref">2</a> au folosit repartiția unei statistici sub diverse valori ale parametrului. În general această repartiție este greu de calculat (de aceea vom folosi simularea, <a href="04-simulare.html" class="curs-ref">Cursul 4</a>, și rezultatele asimptotice, <a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a>). Pentru <strong>sume</strong> de variabile independente — și deci pentru media eșantionului — ea se obține însă explicit în modelele fundamentale.</p>
 <section id="sume-de-variabile-independente-metoda-f.g.m." class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="sume-de-variabile-independente-metoda-f.g.m."><span class="header-section-number">5.1</span> Sume de variabile independente: metoda f.g.m.</h2>
 <p>Instrumentul potrivit este <strong>funcția generatoare de momente</strong>, iar metoda are trei pași:</p>
@@ -1554,7 +1568,7 @@ F_{X_{(3)}}(x)=x^3,\quad f_{X_{(3)}}(x)=3x^2,\qquad F_{X_{(1)}}(x)=1-(1-x)^3,\qu
 \]</span> unde am dezvoltat <span class="math inline">\(x\cdot3(1-x)^2=3x-6x^2+3x^3\)</span>. Rezultatele sunt în acord cu simetria: variabilele <span class="math inline">\(1-X_i\)</span> sunt tot uniforme pe <span class="math inline">\([0,1]\)</span>, iar <span class="math inline">\(\min_i(1-X_i)=1-X_{(3)}\)</span>. Cele trei puncte împart intervalul <span class="math inline">\([0,1]\)</span> în patru bucăți; prima și ultima au, în medie, lungimea <span class="math inline">\(\frac14\)</span>.</p>
 </div>
 </div>
-<p>Pentru <span class="math inline">\(X_{(k)}\)</span> cu <span class="math inline">\(1&lt;k&lt;n\)</span> evenimentul <span class="math inline">\(\{X_{(k)}\le x\}\)</span> nu mai este o intersecție, ci „cel puțin <span class="math inline">\(k\)</span> observații sunt <span class="math inline">\(\le x\)</span>”; statisticile de ordine în general sunt studiate în Cursul 6. Formulele de mai sus se aplică la fel de bine populațiilor discrete (prima parte a propoziției nu presupune existența unei densități) și au interpretări naturale în teoria fiabilității.</p>
+<p>Pentru <span class="math inline">\(X_{(k)}\)</span> cu <span class="math inline">\(1&lt;k&lt;n\)</span> evenimentul <span class="math inline">\(\{X_{(k)}\le x\}\)</span> nu mai este o intersecție, ci „cel puțin <span class="math inline">\(k\)</span> observații sunt <span class="math inline">\(\le x\)</span>”; statisticile de ordine în general sunt studiate în <a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a>. Formulele de mai sus se aplică la fel de bine populațiilor discrete (prima parte a propoziției nu presupune existența unei densități) și au interpretări naturale în teoria fiabilității.</p>
 <div id="box-ex-k02-sisteme" class="curs-box exemplu">
 <div class="curs-box-title">
 <span class="curs-box-label">Exemplul 22</span> <span class="curs-box-name">(Sisteme în serie și în paralel. Minimul unor variabile geometrice)</span>
@@ -1694,7 +1708,7 @@ Figura&nbsp;5: Repartițiile de eșantionare ale estimatorilor <span class="math
 <li><strong>Cum construim estimatori?</strong> Metoda momentelor (Cursul 8) — <span class="math inline">\(2\Xbar\)</span> din Exemplul <a href="#box-ex-k02-unif-estimatori" class="curs-ref">24</a> este un estimator de acest tip — și metoda verosimilității maxime (Cursul 9); verosimilitatea a apărut deja în <a href="#fig-k02-urna" class="quarto-xref">Figura&nbsp;1</a> și în Propoziția <a href="#box-prop-k02-dens-comuna" class="curs-ref">10</a>.</li>
 <li><strong>Există un estimator optim?</strong> Statistici suficiente, informația lui Fisher, inegalitatea Rao–Cramér (Cursul 7, Cursul 10, Cursul 11).</li>
 <li><strong>Cât de precisă este o estimare și cum luăm decizii?</strong> Intervale de încredere (Cursul 12, Cursul 13) și teste de ipoteze (Cursul 14), care generalizează calculele din Exemplele <a href="#box-ex-k02-trei" class="curs-ref">2</a> și <a href="#box-ex-k02-becuri-exact" class="curs-ref">20</a> și folosesc cantități pivotale ca în Exemplul <a href="#box-ex-k02-umplere" class="curs-ref">18</a>.</li>
-<li><strong>Ce facem când repartiția unei statistici nu se poate calcula?</strong> Repartițiile exacte pentru populații normale (<a href="05-esantionare-normala.html" class="curs-ref">Cursul 5</a>), rezultate asimptotice (Cursul 6) și simulare (<a href="04-simulare.html" class="curs-ref">Cursul 4</a>); pentru simulare avem nevoie, mai întâi, de existența șirurilor de variabile aleatoare independente (<a href="03-metode-selectie.html" class="curs-ref">Cursul 3</a>).</li>
+<li><strong>Ce facem când repartiția unei statistici nu se poate calcula?</strong> Repartițiile exacte pentru populații normale (<a href="05-esantionare-normala.html" class="curs-ref">Cursul 5</a>), rezultate asimptotice (<a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a>) și simulare (<a href="04-simulare.html" class="curs-ref">Cursul 4</a>); pentru simulare avem nevoie, mai întâi, de existența șirurilor de variabile aleatoare independente (<a href="03-metode-selectie.html" class="curs-ref">Cursul 3</a>).</li>
 </ol>
 </section>
 <section id="sec-k02-exercitii" class="level1" data-number="7">
@@ -1898,7 +1912,7 @@ De reținut
 </ul>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> Am văzut că pentru a vorbi despre eșantioane avem nevoie de variabile aleatoare independente cu o repartiție dată, iar pentru rezultatele asimptotice, de un șir infinit de astfel de variabile; în <a href="03-metode-selectie.html" class="curs-ref">Cursul 3</a> vom demonstra existența lor (cu ajutorul funcției cuantilă) și vom studia selecția din populații finite, cu și fără revenire, care generalizează Exercițiul <a href="#box-exr-k02-lot" class="curs-ref">1</a>. În <a href="04-simulare.html" class="curs-ref">Cursul 4</a> vom învăța să simulăm eșantioane din orice repartiție, pentru a aproxima repartițiile de eșantionare care nu se pot calcula exact. Repartițiile exacte ale statisticilor pentru populații normale (<span class="math inline">\(\chi^2\)</span>, Student, Fisher) sunt subiectul din <a href="05-esantionare-normala.html" class="curs-ref">Cursul 5</a>, iar statisticile de ordine și funcția de repartiție empirică, care generalizează minimul și maximul de astăzi, cel din Cursul 6. Întrebările despre calitatea estimatorilor, formulate în <a href="#sec-k02-estimatori" class="quarto-xref">Secțiunea&nbsp;6</a>, vor primi un răspuns sistematic începând cu Cursul 7.</p>
+<p><strong>Legătura cu cursurile următoare.</strong> Am văzut că pentru a vorbi despre eșantioane avem nevoie de variabile aleatoare independente cu o repartiție dată, iar pentru rezultatele asimptotice, de un șir infinit de astfel de variabile; în <a href="03-metode-selectie.html" class="curs-ref">Cursul 3</a> vom demonstra existența lor (cu ajutorul funcției cuantilă) și vom studia selecția din populații finite, cu și fără revenire, care generalizează Exercițiul <a href="#box-exr-k02-lot" class="curs-ref">1</a>. În <a href="04-simulare.html" class="curs-ref">Cursul 4</a> vom învăța să simulăm eșantioane din orice repartiție, pentru a aproxima repartițiile de eșantionare care nu se pot calcula exact. Repartițiile exacte ale statisticilor pentru populații normale (<span class="math inline">\(\chi^2\)</span>, Student, Fisher) sunt subiectul din <a href="05-esantionare-normala.html" class="curs-ref">Cursul 5</a>, iar statisticile de ordine și funcția de repartiție empirică, care generalizează minimul și maximul de astăzi, cel din <a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a>. Întrebările despre calitatea estimatorilor, formulate în <a href="#sec-k02-estimatori" class="quarto-xref">Secțiunea&nbsp;6</a>, vor primi un răspuns sistematic începând cu Cursul 7.</p>
 </section>
 <section id="bibliografie" class="level1 unnumbered">
 <h1 class="unnumbered">Bibliografie</h1>

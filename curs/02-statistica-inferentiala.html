@@ -292,6 +292,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/06-statistici-ordine.html">
  <span class="dropdown-text">Cursul 6 — Statistici de ordine. Funcția de repartiție empirică și cuantile empirice. Metoda Delta</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/07-estimatori.html">
+ <span class="dropdown-text">Cursul 7 — Estimatori și proprietățile lor</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Appendix/Appendix_A.html">
@@ -333,8 +337,8 @@ window.Quarto = {
  <span class="dropdown-text">Seminarul 5 — Metoda respingerii. Simulare prin transformări (fișă de lucru)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../laborator_nosols/06-statistica-descriptiva.html">
- <span class="dropdown-text">Seminarul 6 — Statistică descriptivă. Media, varianța și cuantilele eșantionului (fișă de lucru)</span></a>
+    <a class="dropdown-item" href="../laborator_nosols/07-esantionare-normala.html">
+ <span class="dropdown-text">Seminarul 7 — Eșantionare din populații normale (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -447,6 +451,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/06-statistici-ordine.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">6. Statistici de ordine. Funcția de repartiție empirică și cuantile empirice. Metoda Delta</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/07-estimatori.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Estimatori și proprietățile lor</span></a>
   </div>
 </li>
       </ul>
@@ -590,7 +600,7 @@ Rezultate din Cursul 1 folosite azi
 <p><em>Problema de statistică.</em> Am extras 20 de bile și am observat 5 bile roșii. Ce putem spune despre <span class="math inline">\(\theta\)</span>? Răspunsul natural este <strong>estimarea punctuală</strong> <span class="math inline">\(\hat\theta=5/20=0.25\)</span>, proporția bilelor roșii din eșantion. Ea se justifică și altfel: dintre toate valorile posibile ale lui <span class="math inline">\(\theta\)</span>, o alegem pe aceea care face rezultatul observat <em>cel mai probabil</em>. Probabilitatea observației, ca funcție de <span class="math inline">\(\theta\)</span>, este <span class="math inline">\(L(\theta)=\binom{20}{5}\theta^5(1-\theta)^{15}\)</span>, <span class="math inline">\(\theta\in[0,1]\)</span>, iar pentru <span class="math inline">\(\theta\in(0,1)\)</span> <span class="math display">\[
 (\ln L)'(\theta)=\frac5\theta-\frac{15}{1-\theta}=\frac{5(1-\theta)-15\theta}{\theta(1-\theta)}=\frac{5-20\theta}{\theta(1-\theta)} ,
 \]</span> unde am derivat <span class="math inline">\(\ln L(\theta)=\ln\binom{20}{5}+5\ln\theta+15\ln(1-\theta)\)</span> (logaritmul transformă produsul în sumă, iar constanta <span class="math inline">\(\ln\binom{20}{5}\)</span> dispare la derivare). Numitorul <span class="math inline">\(\theta(1-\theta)\)</span> este pozitiv, deci semnul este cel al numărătorului <span class="math inline">\(5-20\theta\)</span>: expresia este pozitivă pentru <span class="math inline">\(\theta&lt;0.25\)</span> și negativă pentru <span class="math inline">\(\theta&gt;0.25\)</span>. Deci <span class="math inline">\(L\)</span> (care are același sens de variație ca <span class="math inline">\(\ln L\)</span>) crește pe <span class="math inline">\((0,0.25]\)</span> și descrește pe <span class="math inline">\([0.25,1)\)</span>; cum <span class="math inline">\(L(0)=L(1)=0\)</span>, maximul lui <span class="math inline">\(L\)</span> pe <span class="math inline">\([0,1]\)</span> este atins în <span class="math inline">\(\hat\theta=0.25\)</span>, unde <span class="math inline">\(L(0.25)\approx0.2023\)</span>. Pentru comparație, <span class="math inline">\(L(0.23)\approx0.1979\)</span> (valoarea din problema de probabilități) și <span class="math inline">\(L(0.5)\approx0.0148\)</span>: observația „5 bile roșii din 20” este de aproape <span class="math inline">\(14\)</span> ori mai probabilă dacă <span class="math inline">\(\theta=0.25\)</span> decât dacă <span class="math inline">\(\theta=0.5\)</span>.</p>
-<p>Imediat apar întrebări noi: cât de precisă este această estimare (Cursul 7)? Putem da un <strong>interval</strong>, de forma <span class="math inline">\(0.25\pm\varepsilon\)</span>, care conține <span class="math inline">\(\theta\)</span> cu mare încredere (Cursul 12)? Sunt datele compatibile cu afirmația „urna conține la fel de multe bile roșii ca verzi”, adică <span class="math inline">\(\theta=0.5\)</span> (Cursul 14)? Le dăm un prim răspuns în Exemplul <a href="#box-ex-k02-trei" class="curs-ref">2</a>.</p>
+<p>Imediat apar întrebări noi: cât de precisă este această estimare (<a href="07-estimatori.html" class="curs-ref">Cursul 7</a>)? Putem da un <strong>interval</strong>, de forma <span class="math inline">\(0.25\pm\varepsilon\)</span>, care conține <span class="math inline">\(\theta\)</span> cu mare încredere (Cursul 12)? Sunt datele compatibile cu afirmația „urna conține la fel de multe bile roșii ca verzi”, adică <span class="math inline">\(\theta=0.5\)</span> (Cursul 14)? Le dăm un prim răspuns în Exemplul <a href="#box-ex-k02-trei" class="curs-ref">2</a>.</p>
 </div>
 </div>
 <p><a href="#fig-k02-urna" class="quarto-xref">Figura&nbsp;1</a> ilustrează cele două puncte de vedere. În stânga, <span class="math inline">\(\theta=0.23\)</span> este fixat și privim probabilitatea ca funcție de rezultatul <span class="math inline">\(k\)</span>; în dreapta, rezultatul <span class="math inline">\(k=5\)</span> este fixat și privim <strong>aceeași expresie</strong> <span class="math inline">\(\binom{20}{5}\theta^5(1-\theta)^{15}\)</span> ca funcție de parametrul <span class="math inline">\(\theta\)</span>. Această a doua funcție se numește <strong>funcția de verosimilitate</strong>; ea va juca un rol central în Cursul 9. Verosimilitatea nu este o densitate în <span class="math inline">\(\theta\)</span> (aria de sub graficul din dreapta nu este <span class="math inline">\(1\)</span>): ea compară doar valorile parametrului între ele.</p>
@@ -1034,7 +1044,7 @@ a=m-\sqrt{3v},\qquad b=m+\sqrt{3v} .
 </ol>
 </div>
 </div>
-<p>De ce insistăm asupra identificabilității? Fără ea, <strong>niciun</strong> șir de estimatori nu poate „învăța” parametrul, oricât de multe date am avea. Anticipăm aici noțiunea de consistență (Cursul 7): un șir de statistici <span class="math inline">\(T_n=h_n(X_1,\dots,X_n)\)</span> este <strong>consistent</strong> pentru <span class="math inline">\(\theta\)</span> dacă <span class="math inline">\(\PP_\theta(\|T_n-\theta\|&gt;\varepsilon)\to0\)</span> pentru orice <span class="math inline">\(\varepsilon&gt;0\)</span> și <strong>orice</strong> <span class="math inline">\(\theta\in\Theta\)</span>.</p>
+<p>De ce insistăm asupra identificabilității? Fără ea, <strong>niciun</strong> șir de estimatori nu poate „învăța” parametrul, oricât de multe date am avea. Anticipăm aici noțiunea de consistență (<a href="07-estimatori.html" class="curs-ref">Cursul 7</a>): un șir de statistici <span class="math inline">\(T_n=h_n(X_1,\dots,X_n)\)</span> este <strong>consistent</strong> pentru <span class="math inline">\(\theta\)</span> dacă <span class="math inline">\(\PP_\theta(\|T_n-\theta\|&gt;\varepsilon)\to0\)</span> pentru orice <span class="math inline">\(\varepsilon&gt;0\)</span> și <strong>orice</strong> <span class="math inline">\(\theta\in\Theta\)</span>.</p>
 <div id="box-prop-k02-identif-consistenta" class="curs-box propozitie">
 <div class="curs-box-title">
 <span class="curs-box-label">Propoziția 7</span> <span class="curs-box-name">(Fără identificabilitate nu există estimatori consistenți)</span>
@@ -1164,7 +1174,7 @@ f_{\mu,\sigma^2}(x_1,\dots,x_n)=(2\pi\sigma^2)^{-n/2}\exp\Big(-\frac{1}{2\sigma^
 f_\theta(x_1,\dots,x_n)=\frac{1}{\theta^n}\,\Ind_{\{\min_ix_i\ge0\}}\,\Ind_{\{\max_ix_i\le\theta\}} .
 \]</span> Ca funcție de <span class="math inline">\(\theta\)</span>, această expresie este nulă pentru <span class="math inline">\(\theta&lt;\max_ix_i\)</span> și descrescătoare după: informația despre <span class="math inline">\(\theta\)</span> este concentrată în maximul observațiilor.</p></li>
 </ol>
-<p>În (a)–(c) densitatea comună depinde de date numai prin suma <span class="math inline">\(s\)</span>, în (d) prin <span class="math inline">\((\bar x,\sum_i(x_i-\bar x)^2)\)</span>, iar în (e) prin extreme. Această observație stă la baza noțiunii de <strong>statistică suficientă</strong> (Cursul 7).</p>
+<p>În (a)–(c) densitatea comună depinde de date numai prin suma <span class="math inline">\(s\)</span>, în (d) prin <span class="math inline">\((\bar x,\sum_i(x_i-\bar x)^2)\)</span>, iar în (e) prin extreme. Această observație stă la baza noțiunii de <strong>statistică suficientă</strong> (<a href="07-estimatori.html" class="curs-ref">Cursul 7</a>).</p>
 </div>
 </div>
 <p>Privită ca funcție de <span class="math inline">\(\theta\)</span> pentru <span class="math inline">\(\bx\)</span> fixat, expresia (<a href="#eq-k02-dens-comuna" class="quarto-xref">4</a>) este <strong>funcția de verosimilitate</strong> <span class="math inline">\(L(\theta;\bx)\)</span>, obiectul central din Cursul 9; am întâlnit-o deja, pentru urnă, în <a href="#fig-k02-urna" class="quarto-xref">Figura&nbsp;1</a>.</p>
@@ -1606,7 +1616,7 @@ F_{X_{(3)}}(x)=x^3,\quad f_{X_{(3)}}(x)=3x^2,\qquad F_{X_{(1)}}(x)=1-(1-x)^3,\qu
 \E_\theta\big[(T_n-g(\theta))^2\big]&amp;=\E_\theta\big[\big((T_n-m)+b\big)^2\big]=\E_\theta\big[(T_n-m)^2\big]+2b\,\E_\theta[T_n-m]+b^2\\
 &amp;=\Var_\theta(T_n)+\big(\E_\theta[T_n]-g(\theta)\big)^2 ,
 \end{aligned}
-\]</span> deoarece, din liniaritatea mediei, <span class="math inline">\(\E_\theta[T_n-m]=\E_\theta[T_n]-m=0\)</span>, iar <span class="math inline">\(\E_\theta[(T_n-m)^2]=\Var_\theta(T_n)\)</span> prin definiție. (Identitatea este cea din Propoziția <a href="01-recapitulare-probabilitati.html#box-prop-k01-var-prop" class="curs-ref">25 din Cursul 1</a>, aplicată variabilei <span class="math inline">\(T_n\)</span> și constantei <span class="math inline">\(c=g(\theta)\)</span>.) Pentru un estimator cu media egală cu <span class="math inline">\(g(\theta)\)</span> (vom spune <em>nedeplasat</em>, Cursul 7), eroarea pătratică medie este chiar varianța.</p>
+\]</span> deoarece, din liniaritatea mediei, <span class="math inline">\(\E_\theta[T_n-m]=\E_\theta[T_n]-m=0\)</span>, iar <span class="math inline">\(\E_\theta[(T_n-m)^2]=\Var_\theta(T_n)\)</span> prin definiție. (Identitatea este cea din Propoziția <a href="01-recapitulare-probabilitati.html#box-prop-k01-var-prop" class="curs-ref">25 din Cursul 1</a>, aplicată variabilei <span class="math inline">\(T_n\)</span> și constantei <span class="math inline">\(c=g(\theta)\)</span>.) Pentru un estimator cu media egală cu <span class="math inline">\(g(\theta)\)</span> (vom spune <em>nedeplasat</em>, <a href="07-estimatori.html" class="curs-ref">Cursul 7</a>), eroarea pătratică medie este chiar varianța.</p>
 <p>Înainte de exemple, să fixăm pe un caz concret cuvintele din definiție. Pentru datele din Exemplul <a href="#box-ex-k02-becuri" class="curs-ref">4</a>, <strong>estimatorul</strong> <span class="math inline">\(\Xbar\)</span> al timpului mediu de funcționare <span class="math inline">\(\mu\)</span> este o regulă („adună observațiile și împarte la <span class="math inline">\(n\)</span>”), aplicabilă oricărui eșantion; <strong>estimația</strong> este numărul <span class="math inline">\(\bar x_{10}=1.28\)</span> obținut aplicând regula celor zece valori observate. Un alt eșantion de zece becuri ar da o altă estimație, cu aceeași regulă.</p>
 <div id="box-ex-k02-doi-estimatori" class="curs-box exemplu">
 <div class="curs-box-title">
@@ -1704,9 +1714,9 @@ Figura&nbsp;5: Repartițiile de eșantionare ale estimatorilor <span class="math
 </div>
 <p>Exemplele de astăzi ridică întrebările la care vom răspunde în restul semestrului.</p>
 <ol type="1">
-<li><strong>Ce este un estimator bun?</strong> Nedeplasare, eroare pătratică medie, consistență, normalitate asimptotică (Cursul 7); exemplele de mai sus arată că nedeplasarea singură nu este suficientă.</li>
+<li><strong>Ce este un estimator bun?</strong> Nedeplasare, eroare pătratică medie, consistență, normalitate asimptotică (<a href="07-estimatori.html" class="curs-ref">Cursul 7</a>); exemplele de mai sus arată că nedeplasarea singură nu este suficientă.</li>
 <li><strong>Cum construim estimatori?</strong> Metoda momentelor (Cursul 8) — <span class="math inline">\(2\Xbar\)</span> din Exemplul <a href="#box-ex-k02-unif-estimatori" class="curs-ref">24</a> este un estimator de acest tip — și metoda verosimilității maxime (Cursul 9); verosimilitatea a apărut deja în <a href="#fig-k02-urna" class="quarto-xref">Figura&nbsp;1</a> și în Propoziția <a href="#box-prop-k02-dens-comuna" class="curs-ref">10</a>.</li>
-<li><strong>Există un estimator optim?</strong> Statistici suficiente, informația lui Fisher, inegalitatea Rao–Cramér (Cursul 7, Cursul 10, Cursul 11).</li>
+<li><strong>Există un estimator optim?</strong> Statistici suficiente, informația lui Fisher, inegalitatea Rao–Cramér (<a href="07-estimatori.html" class="curs-ref">Cursul 7</a>, Cursul 10, Cursul 11).</li>
 <li><strong>Cât de precisă este o estimare și cum luăm decizii?</strong> Intervale de încredere (Cursul 12, Cursul 13) și teste de ipoteze (Cursul 14), care generalizează calculele din Exemplele <a href="#box-ex-k02-trei" class="curs-ref">2</a> și <a href="#box-ex-k02-becuri-exact" class="curs-ref">20</a> și folosesc cantități pivotale ca în Exemplul <a href="#box-ex-k02-umplere" class="curs-ref">18</a>.</li>
 <li><strong>Ce facem când repartiția unei statistici nu se poate calcula?</strong> Repartițiile exacte pentru populații normale (<a href="05-esantionare-normala.html" class="curs-ref">Cursul 5</a>), rezultate asimptotice (<a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a>) și simulare (<a href="04-simulare.html" class="curs-ref">Cursul 4</a>); pentru simulare avem nevoie, mai întâi, de existența șirurilor de variabile aleatoare independente (<a href="03-metode-selectie.html" class="curs-ref">Cursul 3</a>).</li>
 </ol>
@@ -1912,7 +1922,7 @@ De reținut
 </ul>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> Am văzut că pentru a vorbi despre eșantioane avem nevoie de variabile aleatoare independente cu o repartiție dată, iar pentru rezultatele asimptotice, de un șir infinit de astfel de variabile; în <a href="03-metode-selectie.html" class="curs-ref">Cursul 3</a> vom demonstra existența lor (cu ajutorul funcției cuantilă) și vom studia selecția din populații finite, cu și fără revenire, care generalizează Exercițiul <a href="#box-exr-k02-lot" class="curs-ref">1</a>. În <a href="04-simulare.html" class="curs-ref">Cursul 4</a> vom învăța să simulăm eșantioane din orice repartiție, pentru a aproxima repartițiile de eșantionare care nu se pot calcula exact. Repartițiile exacte ale statisticilor pentru populații normale (<span class="math inline">\(\chi^2\)</span>, Student, Fisher) sunt subiectul din <a href="05-esantionare-normala.html" class="curs-ref">Cursul 5</a>, iar statisticile de ordine și funcția de repartiție empirică, care generalizează minimul și maximul de astăzi, cel din <a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a>. Întrebările despre calitatea estimatorilor, formulate în <a href="#sec-k02-estimatori" class="quarto-xref">Secțiunea&nbsp;6</a>, vor primi un răspuns sistematic începând cu Cursul 7.</p>
+<p><strong>Legătura cu cursurile următoare.</strong> Am văzut că pentru a vorbi despre eșantioane avem nevoie de variabile aleatoare independente cu o repartiție dată, iar pentru rezultatele asimptotice, de un șir infinit de astfel de variabile; în <a href="03-metode-selectie.html" class="curs-ref">Cursul 3</a> vom demonstra existența lor (cu ajutorul funcției cuantilă) și vom studia selecția din populații finite, cu și fără revenire, care generalizează Exercițiul <a href="#box-exr-k02-lot" class="curs-ref">1</a>. În <a href="04-simulare.html" class="curs-ref">Cursul 4</a> vom învăța să simulăm eșantioane din orice repartiție, pentru a aproxima repartițiile de eșantionare care nu se pot calcula exact. Repartițiile exacte ale statisticilor pentru populații normale (<span class="math inline">\(\chi^2\)</span>, Student, Fisher) sunt subiectul din <a href="05-esantionare-normala.html" class="curs-ref">Cursul 5</a>, iar statisticile de ordine și funcția de repartiție empirică, care generalizează minimul și maximul de astăzi, cel din <a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a>. Întrebările despre calitatea estimatorilor, formulate în <a href="#sec-k02-estimatori" class="quarto-xref">Secțiunea&nbsp;6</a>, vor primi un răspuns sistematic începând cu <a href="07-estimatori.html" class="curs-ref">Cursul 7</a>.</p>
 </section>
 <section id="bibliografie" class="level1 unnumbered">
 <h1 class="unnumbered">Bibliografie</h1>

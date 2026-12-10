@@ -294,6 +294,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/06-statistici-ordine.html">
  <span class="dropdown-text">Cursul 6 — Statistici de ordine. Funcția de repartiție empirică și cuantile empirice. Metoda Delta</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/07-estimatori.html">
+ <span class="dropdown-text">Cursul 7 — Estimatori și proprietățile lor</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Appendix/Appendix_A.html">
@@ -335,8 +339,8 @@ window.Quarto = {
  <span class="dropdown-text">Seminarul 5 — Metoda respingerii. Simulare prin transformări (fișă de lucru)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../laborator_nosols/06-statistica-descriptiva.html">
- <span class="dropdown-text">Seminarul 6 — Statistică descriptivă. Media, varianța și cuantilele eșantionului (fișă de lucru)</span></a>
+    <a class="dropdown-item" href="../laborator_nosols/07-esantionare-normala.html">
+ <span class="dropdown-text">Seminarul 7 — Eșantionare din populații normale (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -449,6 +453,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/06-statistici-ordine.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">6. Statistici de ordine. Funcția de repartiție empirică și cuantile empirice. Metoda Delta</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/07-estimatori.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Estimatori și proprietățile lor</span></a>
   </div>
 </li>
       </ul>
@@ -569,7 +579,7 @@ Rezultate din cursurile anterioare folosite azi
 <p>Din <a href="04-simulare.html" class="curs-ref">Cursul 4</a>: <strong>criteriul de factorizare</strong> a densității comune (Lema <a href="04-simulare.html#box-lem-k04-factorizare" class="curs-ref">10 din Cursul 4</a>): dacă <span class="math inline">\((\mathbf U,\mathbf V)\)</span> are densitatea <span class="math inline">\(a(\mathbf u)\,b(\mathbf v)\)</span> pentru orice <span class="math inline">\((\mathbf u,\mathbf v)\)</span>, cu <span class="math inline">\(a,b\ge0\)</span>, atunci <span class="math inline">\(\mathbf U\indep\mathbf V\)</span>, iar <span class="math inline">\(f_{\mathbf U}=c_b\,a\)</span>, <span class="math inline">\(f_{\mathbf V}=c_a\,b\)</span>, unde <span class="math inline">\(c_a=\int a\)</span>, <span class="math inline">\(c_b=\int b\)</span> și <span class="math inline">\(c_ac_b=1\)</span>.</p>
 </div>
 </div>
-<p>Cursul are două părți. În prima (<a href="#sec-k05-momente" class="quarto-xref">Secțiunea&nbsp;2</a>) populația este oarecare și obținem <strong>momentele</strong> lui <span class="math inline">\(\Xbar\)</span> și <span class="math inline">\(S_n^2\)</span> și comportamentul lor asimptotic; acestea sunt suficiente pentru a discuta nedeplasarea (Cursul 7), dar nu pentru a calcula probabilități exacte de forma <span class="math inline">\(\PP(S_n^2&gt;c)\)</span>. În a doua parte (secțiunile <a href="#sec-k05-chi2" class="quarto-xref">3</a>–<a href="#sec-k05-student-fisher" class="quarto-xref">5</a>) presupunem că populația este normală; atunci repartițiile de eșantionare se pot calcula exact. În R, pentru fiecare repartiție există patru funcții: <code>d...</code> (densitatea), <code>p...</code> (funcția de repartiție), <code>q...</code> (cuantila) și <code>r...</code> (simulare). Toate cuantilele din curs sunt <strong>cuantile inferioare</strong>: <span class="math inline">\(z_p\)</span> = <code>qnorm(p)</code>, <span class="math inline">\(\chi^2_{\nu,p}\)</span> = <code>qchisq(p, nu)</code>, <span class="math inline">\(t_{\nu,p}\)</span> = <code>qt(p, nu)</code>, <span class="math inline">\(F_{\nu_1,\nu_2,p}\)</span> = <code>qf(p, nu1, nu2)</code>; de exemplu, <span class="math inline">\(\PP\big(\chisq{\nu}\le\chi^2_{\nu,p}\big)=p\)</span>.</p>
+<p>Cursul are două părți. În prima (<a href="#sec-k05-momente" class="quarto-xref">Secțiunea&nbsp;2</a>) populația este oarecare și obținem <strong>momentele</strong> lui <span class="math inline">\(\Xbar\)</span> și <span class="math inline">\(S_n^2\)</span> și comportamentul lor asimptotic; acestea sunt suficiente pentru a discuta nedeplasarea (<a href="07-estimatori.html" class="curs-ref">Cursul 7</a>), dar nu pentru a calcula probabilități exacte de forma <span class="math inline">\(\PP(S_n^2&gt;c)\)</span>. În a doua parte (secțiunile <a href="#sec-k05-chi2" class="quarto-xref">3</a>–<a href="#sec-k05-student-fisher" class="quarto-xref">5</a>) presupunem că populația este normală; atunci repartițiile de eșantionare se pot calcula exact. În R, pentru fiecare repartiție există patru funcții: <code>d...</code> (densitatea), <code>p...</code> (funcția de repartiție), <code>q...</code> (cuantila) și <code>r...</code> (simulare). Toate cuantilele din curs sunt <strong>cuantile inferioare</strong>: <span class="math inline">\(z_p\)</span> = <code>qnorm(p)</code>, <span class="math inline">\(\chi^2_{\nu,p}\)</span> = <code>qchisq(p, nu)</code>, <span class="math inline">\(t_{\nu,p}\)</span> = <code>qt(p, nu)</code>, <span class="math inline">\(F_{\nu_1,\nu_2,p}\)</span> = <code>qf(p, nu1, nu2)</code>; de exemplu, <span class="math inline">\(\PP\big(\chisq{\nu}\le\chi^2_{\nu,p}\big)=p\)</span>.</p>
 </section>
 <section id="sec-k05-momente" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Media și varianța eșantionului</h1>
@@ -744,7 +754,7 @@ V_n^2=\frac1n\sum_{i=1}^nX_i^2-\Xbar^2=\frac1n\sum_{i=1}^n(X_i-\mu)^2-(\Xbar-\mu
 \end{aligned}
 \]</span> unde în ultimul pas am folosit Propoziția <a href="#box-prop-k05-medie-prop" class="curs-ref">2</a>(a). Cum <span class="math inline">\(S_n^2=\frac{n}{n-1}V_n^2\)</span>, din liniaritate <span class="math inline">\(\E[S_n^2]=\frac{n}{n-1}\cdot\frac{n-1}{n}\sigma^2=\sigma^2\)</span>. Independența a intervenit doar prin formula <span class="math inline">\(\Var(\Xbar)=\sigma^2/n\)</span>.<span class="curs-qed">■</span></p>
 </div>
-<p>Așadar <span class="math inline">\(V_n^2\)</span> <strong>subestimează sistematic</strong> varianța populației, în medie cu <span class="math inline">\(\sigma^2-\frac{n-1}n\sigma^2=\sigma^2/n\)</span>, pe când <span class="math inline">\(S_n^2\)</span> este un estimator <em>nedeplasat</em> al lui <span class="math inline">\(\sigma^2\)</span> (noțiune studiată în Cursul 7). Intuitiv, abaterile se măsoară față de <span class="math inline">\(\Xbar\)</span>, care este chiar punctul ce minimizează suma pătratelor (Lema <a href="#box-lem-k05-descompunere" class="curs-ref">4</a>), deci <span class="math inline">\(\sum_i(X_i-\Xbar)^2\le\sum_i(X_i-\mu)^2\)</span>. Numărul <span class="math inline">\(n-1\)</span> se numește <strong>numărul de grade de libertate</strong> al sumei <span class="math inline">\(\sum_i(X_i-\Xbar)^2\)</span>: cele <span class="math inline">\(n\)</span> abateri <span class="math inline">\(X_i-\Xbar\)</span> verifică relația <span class="math inline">\(\sum_i(X_i-\Xbar)=0\)</span>, deci doar <span class="math inline">\(n-1\)</span> dintre ele sunt „libere”. Teorema lui Fisher (<a href="#sec-k05-fisher" class="quarto-xref">Secțiunea&nbsp;4</a>) va da acestei expresii un sens precis. O altă explicație a factorului <span class="math inline">\(\frac1{n-1}\)</span> apare în Exercițiul <a href="#box-exr-k05-perechi" class="curs-ref">2</a>: <span class="math inline">\(S_n^2\)</span> este media, peste toate perechile de observații distincte, a mărimii <span class="math inline">\(\frac12(X_i-X_j)^2\)</span>.</p>
+<p>Așadar <span class="math inline">\(V_n^2\)</span> <strong>subestimează sistematic</strong> varianța populației, în medie cu <span class="math inline">\(\sigma^2-\frac{n-1}n\sigma^2=\sigma^2/n\)</span>, pe când <span class="math inline">\(S_n^2\)</span> este un estimator <em>nedeplasat</em> al lui <span class="math inline">\(\sigma^2\)</span> (noțiune studiată în <a href="07-estimatori.html" class="curs-ref">Cursul 7</a>). Intuitiv, abaterile se măsoară față de <span class="math inline">\(\Xbar\)</span>, care este chiar punctul ce minimizează suma pătratelor (Lema <a href="#box-lem-k05-descompunere" class="curs-ref">4</a>), deci <span class="math inline">\(\sum_i(X_i-\Xbar)^2\le\sum_i(X_i-\mu)^2\)</span>. Numărul <span class="math inline">\(n-1\)</span> se numește <strong>numărul de grade de libertate</strong> al sumei <span class="math inline">\(\sum_i(X_i-\Xbar)^2\)</span>: cele <span class="math inline">\(n\)</span> abateri <span class="math inline">\(X_i-\Xbar\)</span> verifică relația <span class="math inline">\(\sum_i(X_i-\Xbar)=0\)</span>, deci doar <span class="math inline">\(n-1\)</span> dintre ele sunt „libere”. Teorema lui Fisher (<a href="#sec-k05-fisher" class="quarto-xref">Secțiunea&nbsp;4</a>) va da acestei expresii un sens precis. O altă explicație a factorului <span class="math inline">\(\frac1{n-1}\)</span> apare în Exercițiul <a href="#box-exr-k05-perechi" class="curs-ref">2</a>: <span class="math inline">\(S_n^2\)</span> este media, peste toate perechile de observații distincte, a mărimii <span class="math inline">\(\frac12(X_i-X_j)^2\)</span>.</p>
 <div class="curs-box atentie">
 <div class="curs-box-title">
 Atenție!
@@ -1988,7 +1998,7 @@ De reținut
 </ul>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> Metoda Delta din <a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a> va da aproximări pentru repartiția unor funcții de <span class="math inline">\(\Xbar\)</span> și <span class="math inline">\(S_n^2\)</span> (de exemplu, a abaterii standard <span class="math inline">\(S_n\)</span>) atunci când repartiția exactă nu este cunoscută. În Cursul 7 vom judeca <span class="math inline">\(S_n^2\)</span>, <span class="math inline">\(V_n^2\)</span> și <span class="math inline">\(S_n\)</span> ca estimatori (nedeplasare, eroare pătratică medie), folosind momentele calculate aici. Pivoții obținuți din teorema lui Fisher — <span class="math inline">\(\frac{\Xbar-\mu}{S_n/\sqrt n}\sim\Stud{n-1}\)</span>, <span class="math inline">\(\frac{(n-1)S_n^2}{\sigma^2}\sim\chisq{n-1}\)</span> și raportul varianțelor <span class="math inline">\(\sim\Fish{n_1-1}{n_2-1}\)</span> — conduc direct la intervalele de încredere pentru populații normale (Cursul 12, Cursul 13) și la testele <span class="math inline">\(t\)</span>, <span class="math inline">\(\chi^2\)</span> și <span class="math inline">\(F\)</span> (Cursul 14, Cursul 15).</p>
+<p><strong>Legătura cu cursurile următoare.</strong> Metoda Delta din <a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a> va da aproximări pentru repartiția unor funcții de <span class="math inline">\(\Xbar\)</span> și <span class="math inline">\(S_n^2\)</span> (de exemplu, a abaterii standard <span class="math inline">\(S_n\)</span>) atunci când repartiția exactă nu este cunoscută. În <a href="07-estimatori.html" class="curs-ref">Cursul 7</a> vom judeca <span class="math inline">\(S_n^2\)</span>, <span class="math inline">\(V_n^2\)</span> și <span class="math inline">\(S_n\)</span> ca estimatori (nedeplasare, eroare pătratică medie), folosind momentele calculate aici. Pivoții obținuți din teorema lui Fisher — <span class="math inline">\(\frac{\Xbar-\mu}{S_n/\sqrt n}\sim\Stud{n-1}\)</span>, <span class="math inline">\(\frac{(n-1)S_n^2}{\sigma^2}\sim\chisq{n-1}\)</span> și raportul varianțelor <span class="math inline">\(\sim\Fish{n_1-1}{n_2-1}\)</span> — conduc direct la intervalele de încredere pentru populații normale (Cursul 12, Cursul 13) și la testele <span class="math inline">\(t\)</span>, <span class="math inline">\(\chi^2\)</span> și <span class="math inline">\(F\)</span> (Cursul 14, Cursul 15).</p>
 </section>
 <section id="bibliografie" class="level1 unnumbered">
 <h1 class="unnumbered">Bibliografie</h1>

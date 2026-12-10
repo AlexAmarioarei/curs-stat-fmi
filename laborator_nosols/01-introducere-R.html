@@ -293,6 +293,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/06-statistici-ordine.html">
  <span class="dropdown-text">Cursul 6 — Statistici de ordine. Funcția de repartiție empirică și cuantile empirice. Metoda Delta</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/07-estimatori.html">
+ <span class="dropdown-text">Cursul 7 — Estimatori și proprietățile lor</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Appendix/Appendix_A.html">
@@ -334,8 +338,8 @@ window.Quarto = {
  <span class="dropdown-text">Seminarul 5 — Metoda respingerii. Simulare prin transformări (fișă de lucru)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../laborator_nosols/06-statistica-descriptiva.html">
- <span class="dropdown-text">Seminarul 6 — Statistică descriptivă. Media, varianța și cuantilele eșantionului (fișă de lucru)</span></a>
+    <a class="dropdown-item" href="../laborator_nosols/07-esantionare-normala.html">
+ <span class="dropdown-text">Seminarul 7 — Eșantionare din populații normale (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -446,8 +450,8 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../laborator_nosols/06-statistica-descriptiva.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6. Statistică descriptivă. Media, varianța și cuantilele eșantionului</span></a>
+  <a href="../laborator_nosols/07-esantionare-normala.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Eșantionare din populații normale</span></a>
   </div>
 </li>
       </ul>
@@ -665,7 +669,7 @@ Instrumente R folosite azi
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    medie varianta P_X_ge_1 </span></span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    1.002    1.008    0.703</span></span></code></pre></div><button title="Copiază codul" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Funcția <code>table</code> numără aparițiile fiecărei valori; împărțind la numărul de valori obținem frecvențele relative. Acestea sunt apropiate de probabilitățile <span class="math inline">\(0.1,0.2,0.3,0.4\)</span>, media și varianța valorilor simulate de <span class="math inline">\(\E[X]=1\)</span> și <span class="math inline">\(\Var(X)=1\)</span>, iar <code>mean(val &gt;= 1)</code> de <span class="math inline">\(\PP(X\ge1)=0.7\)</span>: este interpretarea frecvențială a probabilității, justificată de legea numerelor mari (Teorema <a href="..\curs\01-recapitulare-probabilitati.html#box-thm-k01-lnm-tare" class="curs-ref">61 din Cursul 1</a>). (Funcția <code>var</code> împarte suma pătratelor abaterilor la <span class="math inline">\(n-1\)</span>, nu la <span class="math inline">\(n\)</span>; diferența va fi discutată la estimatori, în Cursul 7.)</p>
+<p>Funcția <code>table</code> numără aparițiile fiecărei valori; împărțind la numărul de valori obținem frecvențele relative. Acestea sunt apropiate de probabilitățile <span class="math inline">\(0.1,0.2,0.3,0.4\)</span>, media și varianța valorilor simulate de <span class="math inline">\(\E[X]=1\)</span> și <span class="math inline">\(\Var(X)=1\)</span>, iar <code>mean(val &gt;= 1)</code> de <span class="math inline">\(\PP(X\ge1)=0.7\)</span>: este interpretarea frecvențială a probabilității, justificată de legea numerelor mari (Teorema <a href="..\curs\01-recapitulare-probabilitati.html#box-thm-k01-lnm-tare" class="curs-ref">61 din Cursul 1</a>). (Funcția <code>var</code> împarte suma pătratelor abaterilor la <span class="math inline">\(n-1\)</span>, nu la <span class="math inline">\(n\)</span>; diferența va fi discutată la estimatori, în <a href="..\curs\07-estimatori.html" class="curs-ref">Cursul 7</a>.)</p>
 <p><em>Cum se citesc <code>table</code> și <code>mean(conditie)</code>.</em> Rezultatul lui <code>table</code> este afișat, sub numele vectorului (<code>val</code>), pe două rânduri: sus sunt valorile distincte întâlnite (în ordine crescătoare), iar jos numărul de apariții al fiecăreia; împărțirea la <code>length(val)</code> se face element cu element, deci rândul de jos devine rândul frecvențelor relative (mai sus: valoarea <span class="math inline">\(-1\)</span> a apărut în <span class="math inline">\(10.31\%\)</span> dintre extrageri, valoarea <span class="math inline">\(0\)</span> în <span class="math inline">\(19.39\%\)</span> ș.a.m.d.). O condiție aplicată unui vector dă un vector logic de aceeași lungime; <code>sum</code> numără valorile <code>TRUE</code>, iar <code>mean</code> împarte acest număr la lungimea vectorului. Dacă restrângem mai întâi vectorul la pozițiile care îndeplinesc o condiție <code>B</code>, media devine o frecvență <strong>condiționată</strong>: <code>mean(A[B])</code> este proporția valorilor cu proprietatea <code>A</code> printre cele cu proprietatea <code>B</code>, adică o estimare a lui <span class="math inline">\(\PP(A\mid B)\)</span>.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">9</span>)                <span class="co"># un vector mic, ca să urmărim calculul</span></span>

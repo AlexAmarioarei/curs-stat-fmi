@@ -89,7 +89,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../laborator_nosols/06-statistica-descriptiva.html" rel="next">
+<link href="../laborator_nosols/07-esantionare-normala.html" rel="next">
 <link href="../laborator_nosols/04-simulare-inversa.html" rel="prev">
 <link href="../images/stat_sticker.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -288,6 +288,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/06-statistici-ordine.html">
  <span class="dropdown-text">Cursul 6 — Statistici de ordine. Funcția de repartiție empirică și cuantile empirice. Metoda Delta</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/07-estimatori.html">
+ <span class="dropdown-text">Cursul 7 — Estimatori și proprietățile lor</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Appendix/Appendix_A.html">
@@ -329,8 +333,8 @@ window.Quarto = {
  <span class="dropdown-text">Seminarul 5 — Metoda respingerii. Simulare prin transformări (fișă de lucru)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../laborator_nosols/06-statistica-descriptiva.html">
- <span class="dropdown-text">Seminarul 6 — Statistică descriptivă. Media, varianța și cuantilele eșantionului (fișă de lucru)</span></a>
+    <a class="dropdown-item" href="../laborator_nosols/07-esantionare-normala.html">
+ <span class="dropdown-text">Seminarul 7 — Eșantionare din populații normale (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -441,8 +445,8 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../laborator_nosols/06-statistica-descriptiva.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6. Statistică descriptivă. Media, varianța și cuantilele eșantionului</span></a>
+  <a href="../laborator_nosols/07-esantionare-normala.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Eșantionare din populații normale</span></a>
   </div>
 </li>
       </ul>
@@ -516,7 +520,7 @@ window.Quarto = {
 Planul seminarului și laboratorului
 </div>
 <div class="curs-box-body">
-<p>Ședința continuă simularea începută în <a href="04-simulare-inversa.html" class="curs-ref">Seminarul 4</a>. Acolo am folosit metoda inversă, care cere o funcție cuantilă explicită; azi exersăm cele două metode din a doua parte a <a href="..\curs\04-simulare.html" class="curs-ref">Cursul 4</a> care ocolesc această cerință. <strong>Metoda respingerii</strong> produce observații dintr-o repartiție condiționată (uniforma pe o mulțime, o repartiție trunchiată) sau dintr-o densitate cunoscută, eventual doar până la o constantă multiplicativă. <strong>Simularea prin transformări</strong> obține variabila dorită ca funcție de variabile pe care știm deja să le simulăm; repartiția ei se calculează cu Teorema schimbării de variabilă din <a href="..\curs\01-recapitulare-probabilitati.html" class="curs-ref">Cursul 1</a>, iar independența componentelor se citește din forma densității comune (criteriul de factorizare). Fiecare exercițiu are o rezolvare matematică (<em>Seminar</em>) și una în R (<em>Laborator</em>); funcțiile R scrise pe parcurs (repartiția condiționată, distanța Kolmogorov, generatorul Box–Muller) sunt refolosite de la un exercițiu la altul. Formula schimbării de variabilă și factorizarea vor fi folosite din nou în <a href="..\curs\05-esantionare-normala.html" class="curs-ref">Cursul 5</a> și Seminarul 7, pentru eșantioanele din populații normale.</p>
+<p>Ședința continuă simularea începută în <a href="04-simulare-inversa.html" class="curs-ref">Seminarul 4</a>. Acolo am folosit metoda inversă, care cere o funcție cuantilă explicită; azi exersăm cele două metode din a doua parte a <a href="..\curs\04-simulare.html" class="curs-ref">Cursul 4</a> care ocolesc această cerință. <strong>Metoda respingerii</strong> produce observații dintr-o repartiție condiționată (uniforma pe o mulțime, o repartiție trunchiată) sau dintr-o densitate cunoscută, eventual doar până la o constantă multiplicativă. <strong>Simularea prin transformări</strong> obține variabila dorită ca funcție de variabile pe care știm deja să le simulăm; repartiția ei se calculează cu Teorema schimbării de variabilă din <a href="..\curs\01-recapitulare-probabilitati.html" class="curs-ref">Cursul 1</a>, iar independența componentelor se citește din forma densității comune (criteriul de factorizare). Fiecare exercițiu are o rezolvare matematică (<em>Seminar</em>) și una în R (<em>Laborator</em>); funcțiile R scrise pe parcurs (repartiția condiționată, distanța Kolmogorov, generatorul Box–Muller) sunt refolosite de la un exercițiu la altul. Formula schimbării de variabilă și factorizarea vor fi folosite din nou în <a href="..\curs\05-esantionare-normala.html" class="curs-ref">Cursul 5</a> și <a href="07-esantionare-normala.html" class="curs-ref">Seminarul 7</a>, pentru eșantioanele din populații normale.</p>
 <p><strong>Obiective.</strong> La sfârșitul ședinței studentul trebuie să poată:</p>
 <ol type="1">
 <li>alege, pentru o densitate țintă dată, o propunere potrivită, verifica mărginirea raportului <span class="math inline">\(f/g\)</span>, calcula constanta optimă <span class="math inline">\(c^*=\sup f/g\)</span> prin studiul unei funcții de o variabilă, simplifica condiția de acceptare și evalua costul (<span class="math inline">\(T\sim\Geom(1/c)\)</span>), inclusiv optimizând după parametrul propunerii;</li>
@@ -1747,8 +1751,8 @@ Robert, Christian P., and George Casella. 2004. <em>Monte Carlo Statistical Meth
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../laborator_nosols/06-statistica-descriptiva.html" class="pagination-link" aria-label="6. Statistică descriptivă. Media, varianța și cuantilele eșantionului">
-        <span class="nav-page-text">6. Statistică descriptivă. Media, varianța și cuantilele eșantionului</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../laborator_nosols/07-esantionare-normala.html" class="pagination-link" aria-label="7. Eșantionare din populații normale">
+        <span class="nav-page-text">7. Eșantionare din populații normale</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -89,6 +89,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../curs/07-estimatori.html" rel="next">
 <link href="../curs/05-esantionare-normala.html" rel="prev">
 <link href="../images/stat_sticker.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -293,6 +294,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/06-statistici-ordine.html">
  <span class="dropdown-text">Cursul 6 — Statistici de ordine. Funcția de repartiție empirică și cuantile empirice. Metoda Delta</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/07-estimatori.html">
+ <span class="dropdown-text">Cursul 7 — Estimatori și proprietățile lor</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Appendix/Appendix_A.html">
@@ -334,8 +339,8 @@ window.Quarto = {
  <span class="dropdown-text">Seminarul 5 — Metoda respingerii. Simulare prin transformări (fișă de lucru)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../laborator_nosols/06-statistica-descriptiva.html">
- <span class="dropdown-text">Seminarul 6 — Statistică descriptivă. Media, varianța și cuantilele eșantionului (fișă de lucru)</span></a>
+    <a class="dropdown-item" href="../laborator_nosols/07-esantionare-normala.html">
+ <span class="dropdown-text">Seminarul 7 — Eșantionare din populații normale (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -448,6 +453,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/06-statistici-ordine.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">6. Statistici de ordine. Funcția de repartiție empirică și cuantile empirice. Metoda Delta</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/07-estimatori.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Estimatori și proprietățile lor</span></a>
   </div>
 </li>
       </ul>
@@ -586,7 +597,7 @@ F\big(F^{-1}(u)-\big)\le u\le F\big(F^{-1}(u)\big),\qquad u\in(0,1),
 </section>
 <section id="sec-k06-ordine" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Statistici de ordine</h1>
-<p>În <a href="02-statistica-inferentiala.html" class="curs-ref">Cursul 2</a> am determinat repartițiile minimului și maximului unui eșantion. Ele sunt cazurile extreme ale unei familii întregi de statistici, obținute prin <strong>ordonarea</strong> observațiilor, care apar peste tot în statistică: mediana și cuartilele descriu robust poziția și împrăștierea datelor, maximul este estimatorul natural al capătului unei repartiții uniforme (Cursul 7), iar funcția de repartiție empirică și cuantilele empirice din secțiunile următoare se exprimă direct prin ele.</p>
+<p>În <a href="02-statistica-inferentiala.html" class="curs-ref">Cursul 2</a> am determinat repartițiile minimului și maximului unui eșantion. Ele sunt cazurile extreme ale unei familii întregi de statistici, obținute prin <strong>ordonarea</strong> observațiilor, care apar peste tot în statistică: mediana și cuartilele descriu robust poziția și împrăștierea datelor, maximul este estimatorul natural al capătului unei repartiții uniforme (<a href="07-estimatori.html" class="curs-ref">Cursul 7</a>), iar funcția de repartiție empirică și cuantilele empirice din secțiunile următoare se exprimă direct prin ele.</p>
 <section id="definiție-și-primele-exemple" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="definiție-și-primele-exemple"><span class="header-section-number">2.1</span> Definiție și primele exemple</h2>
 <p>Dacă aranjăm valorile observate <span class="math inline">\(x_1,\dots,x_n\)</span> în ordine crescătoare, obținem un nou șir <span class="math inline">\(x_{(1)}\le x_{(2)}\le\dots\le x_{(n)}\)</span>. De exemplu, pentru <span class="math inline">\(n=5\)</span> și valorile <span class="math inline">\(3.2,\ 1.7,\ 4.5,\ 1.7,\ 2.9\)</span> avem <span class="math inline">\(x_{(1)}=x_{(2)}=1.7\)</span>, <span class="math inline">\(x_{(3)}=2.9\)</span>, <span class="math inline">\(x_{(4)}=3.2\)</span>, <span class="math inline">\(x_{(5)}=4.5\)</span>. Aplicând această operație variabilelor aleatoare <span class="math inline">\(X_1,\dots,X_n\)</span> obținem noi variabile aleatoare.</p>
@@ -809,7 +820,7 @@ B(k,n-k+1)=\frac{\Gamma(k)\,\Gamma(n-k+1)}{\Gamma(n+1)}=\frac{(k-1)!\,(n-k)!}{n!
 Observație
 </div>
 <div class="curs-box-body">
-<p>Varianța <span class="math inline">\(\frac{k(n-k+1)}{(n+1)^2(n+2)}\)</span> este maximă pentru <span class="math inline">\(k\)</span> la mijloc (<span class="math inline">\(k\approx\frac{n+1}2\)</span>), unde este aproximativ <span class="math inline">\(\frac{1}{4n}\)</span>, și minimă la capete (<span class="math inline">\(k=1\)</span> sau <span class="math inline">\(k=n\)</span>), unde este <span class="math inline">\(\frac{n}{(n+1)^2(n+2)}\approx\frac1{n^2}\)</span>. Statisticile de ordine extreme fluctuează deci cu ordinul <span class="math inline">\(1/n\)</span>, iar cele centrale cu ordinul <span class="math inline">\(1/\sqrt n\)</span>; această diferență de viteză va reapărea în Cursul 7 (estimarea capătului unei repartiții uniforme cu <span class="math inline">\(X_{(n)}\)</span> are viteza <span class="math inline">\(1/n\)</span>) și în Teorema <a href="#box-thm-k06-cuantila-asimpt" class="curs-ref">17</a> (cuantilele centrale au viteza <span class="math inline">\(1/\sqrt n\)</span>).</p>
+<p>Varianța <span class="math inline">\(\frac{k(n-k+1)}{(n+1)^2(n+2)}\)</span> este maximă pentru <span class="math inline">\(k\)</span> la mijloc (<span class="math inline">\(k\approx\frac{n+1}2\)</span>), unde este aproximativ <span class="math inline">\(\frac{1}{4n}\)</span>, și minimă la capete (<span class="math inline">\(k=1\)</span> sau <span class="math inline">\(k=n\)</span>), unde este <span class="math inline">\(\frac{n}{(n+1)^2(n+2)}\approx\frac1{n^2}\)</span>. Statisticile de ordine extreme fluctuează deci cu ordinul <span class="math inline">\(1/n\)</span>, iar cele centrale cu ordinul <span class="math inline">\(1/\sqrt n\)</span>; această diferență de viteză va reapărea în <a href="07-estimatori.html" class="curs-ref">Cursul 7</a> (estimarea capătului unei repartiții uniforme cu <span class="math inline">\(X_{(n)}\)</span> are viteza <span class="math inline">\(1/n\)</span>) și în Teorema <a href="#box-thm-k06-cuantila-asimpt" class="curs-ref">17</a> (cuantilele centrale au viteza <span class="math inline">\(1/\sqrt n\)</span>).</p>
 </div>
 </div>
 <p><a href="#fig-k06-beta" class="quarto-xref">Figura&nbsp;1</a> arată densitățile <span class="math inline">\(\BetaD(k,n-k+1)\)</span> pentru <span class="math inline">\(n=9\)</span>: fiecare <span class="math inline">\(U_{(k)}\)</span> este concentrată în jurul mediei <span class="math inline">\(\frac k{10}\)</span>, densitățile extremelor (<span class="math inline">\(k=1\)</span> și <span class="math inline">\(k=9\)</span>) sunt înghesuite lângă capetele intervalului, iar cea a medianei (<span class="math inline">\(k=5\)</span>) este simetrică și cea mai împrăștiată, în acord cu observația de mai sus.</p>
@@ -1041,7 +1052,7 @@ U=X_{(n)}-X_{(1)}=\theta\big(W_{(n)}-W_{(1)}\big)=\theta R_n,
 <p><em>Densitatea.</em> Din Exemplul <a href="#box-ex-k06-amplitudine-unif" class="curs-ref">6</a>, <span class="math inline">\(R_n\sim\BetaD(n-1,2)\)</span>, cu densitatea <span class="math inline">\(f_{R_n}(r)=n(n-1)r^{n-2}(1-r)\)</span> pe <span class="math inline">\((0,1)\)</span>. Din Propoziția <a href="01-recapitulare-probabilitati.html#box-prop-k01-normala-afina" class="curs-ref">18(a) din Cursul 1</a> (cu <span class="math inline">\(a=0\)</span>, <span class="math inline">\(b=\theta\)</span>), <span class="math display">\[
 f_U(u)=\frac1\theta f_{R_n}\Big(\frac u\theta\Big)=\frac{n(n-1)}{\theta}\Big(\frac u\theta\Big)^{n-2}\Big(1-\frac u\theta\Big)=\frac{n(n-1)}{\theta^n}\,u^{n-2}(\theta-u),\qquad 0&lt;u&lt;\theta,
 \]</span> și <span class="math inline">\(f_U(u)=0\)</span> în rest.</p>
-<p><em>Funcția <span class="math inline">\(g\)</span>.</em> Din același exemplu, <span class="math inline">\(\E[R_n]=\frac{n-1}{n+1}\)</span>, deci <span class="math inline">\(\E_\theta[U]=\theta\,\E[R_n]=\frac{n-1}{n+1}\,\theta\)</span>. Din liniaritatea mediei, funcția <span class="math inline">\(g(u)=\frac{n+1}{n-1}\,u\)</span> verifică <span class="math inline">\(\E_\theta[g(U)]=\frac{n+1}{n-1}\cdot\frac{n-1}{n+1}\,\theta=\theta\)</span> pentru orice <span class="math inline">\(\theta&gt;0\)</span> (aici folosim <span class="math inline">\(n\ge2\)</span>). În limbajul din Cursul 7, <span class="math inline">\(\frac{n+1}{n-1}\,U\)</span> este un estimator nedeplasat al lui <span class="math inline">\(\theta\)</span>; de exemplu, pentru <span class="math inline">\(n=5\)</span> și amplitudinea observată <span class="math inline">\(u=1.8\)</span>, estimarea este <span class="math inline">\(\frac64\cdot1.8=2.7\)</span>.</p>
+<p><em>Funcția <span class="math inline">\(g\)</span>.</em> Din același exemplu, <span class="math inline">\(\E[R_n]=\frac{n-1}{n+1}\)</span>, deci <span class="math inline">\(\E_\theta[U]=\theta\,\E[R_n]=\frac{n-1}{n+1}\,\theta\)</span>. Din liniaritatea mediei, funcția <span class="math inline">\(g(u)=\frac{n+1}{n-1}\,u\)</span> verifică <span class="math inline">\(\E_\theta[g(U)]=\frac{n+1}{n-1}\cdot\frac{n-1}{n+1}\,\theta=\theta\)</span> pentru orice <span class="math inline">\(\theta&gt;0\)</span> (aici folosim <span class="math inline">\(n\ge2\)</span>). În limbajul din <a href="07-estimatori.html" class="curs-ref">Cursul 7</a>, <span class="math inline">\(\frac{n+1}{n-1}\,U\)</span> este un estimator nedeplasat al lui <span class="math inline">\(\theta\)</span>; de exemplu, pentru <span class="math inline">\(n=5\)</span> și amplitudinea observată <span class="math inline">\(u=1.8\)</span>, estimarea este <span class="math inline">\(\frac64\cdot1.8=2.7\)</span>.</p>
 </div>
 </div>
 </section>
@@ -1616,7 +1627,7 @@ F(\theta-x)&amp;=\PP(X-\theta\le-x)=\PP(\theta-X\le-x)=\PP(X\ge\theta+x)\\
 \sqrt n(\Xbar-\theta)\dto\Norm(0,\sigma^2),\qquad \sqrt n(\hat q_{n,1/2}-\theta)\dto\Norm\Big(0,\ \frac1{4f(\theta)^2}\Big).
 \]</span> Raportul varianțelor asimptotice, <span class="math display">\[
 \mathrm{ERA}(\text{mediană},\,\text{medie})=\frac{\sigma^2}{1/(4f(\theta)^2)}=4\sigma^2f(\theta)^2,
-\]</span> se numește <strong>eficiența relativă asimptotică</strong> a medianei față de medie (noțiune generală în Cursul 7): o valoare subunitară înseamnă că media este preferabilă, una supraunitară că mediana este preferabilă.</p>
+\]</span> se numește <strong>eficiența relativă asimptotică</strong> a medianei față de medie (noțiune generală în <a href="07-estimatori.html" class="curs-ref">Cursul 7</a>): o valoare subunitară înseamnă că media este preferabilă, una supraunitară că mediana este preferabilă.</p>
 <div id="box-ex-k06-med-normal" class="curs-box exemplu">
 <div class="curs-box-title">
 <span class="curs-box-label">Exemplul 15</span> <span class="curs-box-name">(Populația normală)</span>
@@ -2066,7 +2077,7 @@ De reținut
 </ul>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> În Cursul 7 comparăm estimatori prin EPM și eficiența relativă asimptotică (media versus mediana, estimatorii capătului repartiției <span class="math inline">\(\Unif(0,\theta)\)</span> construiți din <span class="math inline">\(X_{(n)}\)</span>). În Cursul 8 metoda Delta dă normalitatea asimptotică a estimatorilor prin metoda momentelor pentru un parametru, iar în Cursul 11 repartiția asimptotică a funcțiilor de EVM. În Cursul 12 transformările stabilizatoare de varianță și statisticile de ordine produc intervale de încredere, iar în Cursul 16 statistica Kolmogorov devine statistica testului Kolmogorov–Smirnov.</p>
+<p><strong>Legătura cu cursurile următoare.</strong> În <a href="07-estimatori.html" class="curs-ref">Cursul 7</a> comparăm estimatori prin EPM și eficiența relativă asimptotică (media versus mediana, estimatorii capătului repartiției <span class="math inline">\(\Unif(0,\theta)\)</span> construiți din <span class="math inline">\(X_{(n)}\)</span>). În Cursul 8 metoda Delta dă normalitatea asimptotică a estimatorilor prin metoda momentelor pentru un parametru, iar în Cursul 11 repartiția asimptotică a funcțiilor de EVM. În Cursul 12 transformările stabilizatoare de varianță și statisticile de ordine produc intervale de încredere, iar în Cursul 16 statistica Kolmogorov devine statistica testului Kolmogorov–Smirnov.</p>
 </section>
 <section id="sec-k06-complemente" class="level1" data-number="7">
 <h1 data-number="7"><span class="header-section-number">7</span> Complemente: demonstrații complete</h1>
@@ -2692,6 +2703,9 @@ Vaart, Aad W. van der. 1998. <em>Asymptotic Statistics</em>. Cambridge Universit
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../curs/07-estimatori.html" class="pagination-link" aria-label="7. Estimatori și proprietățile lor">
+        <span class="nav-page-text">7. Estimatori și proprietățile lor</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

@@ -298,6 +298,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/07-estimatori.html">
  <span class="dropdown-text">Cursul 7 — Estimatori și proprietățile lor</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/08-metoda-momentelor.html">
+ <span class="dropdown-text">Cursul 8 — Metoda momentelor</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Appendix/Appendix_A.html">
@@ -341,6 +345,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../laborator_nosols/07-esantionare-normala.html">
  <span class="dropdown-text">Seminarul 7 — Eșantionare din populații normale (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/08-statistici-ordine.html">
+ <span class="dropdown-text">Seminarul 8 — Statistici de ordine, funcția de repartiție empirică, cuantile empirice. Metoda Delta (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -459,6 +467,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/07-estimatori.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">7. Estimatori și proprietățile lor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/08-metoda-momentelor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8. Metoda momentelor</span></a>
   </div>
 </li>
       </ul>
@@ -871,7 +885,7 @@ f_M(u)=\frac{5!}{2!\,2!}\,u^{2}(1-u)^{2}=30\,u^2(1-u)^2,\qquad 0&lt;u&lt;1 .
 <p>Legătura cu un eșantion oarecare se face prin <strong>transformarea cuantilă</strong>. Reamintim funcția cuantilă <span class="math inline">\(F^{-1}(u)=\inf\{x\in\R:F(x)\ge u\}\)</span>, <span class="math inline">\(u\in(0,1)\)</span> (Definiția <a href="03-metode-selectie.html#box-def-k03-cuantila" class="curs-ref">7 din Cursul 3</a>), care este nedescrescătoare (Propoziția <a href="03-metode-selectie.html#box-prop-k03-cuantila-prop" class="curs-ref">9 din Cursul 3</a>), și universalitatea repartiției uniforme (Teorema <a href="03-metode-selectie.html#box-thm-k03-universalitate" class="curs-ref">12 din Cursul 3</a>): dacă <span class="math inline">\(U\sim\Unif(0,1)\)</span>, atunci <span class="math inline">\(F^{-1}(U)\sim F\)</span>. Cum <span class="math inline">\(F^{-1}\)</span> păstrează ordinea, rezultă <span id="eq-k06-transf-cuantila"><span class="math display">\[
 \big(X_{(1)},\dots,X_{(n)}\big)\eqd\big(F^{-1}(U_{(1)}),\dots,F^{-1}(U_{(n)})\big).
 \tag{4}\]</span></span> Justificăm în detaliu această relație. Fie <span class="math inline">\(U_1,\dots,U_n\sim\Unif(0,1)\)</span> independente și <span class="math inline">\(X_i'=F^{-1}(U_i)\)</span>. Variabilele <span class="math inline">\(X_1',\dots,X_n'\)</span> sunt independente (funcții de variabile independente) și au fiecare funcția de repartiție <span class="math inline">\(F\)</span>, deci vectorul <span class="math inline">\((X_1',\dots,X_n')\)</span> are aceeași repartiție ca <span class="math inline">\((X_1,\dots,X_n)\)</span>; aplicând ambilor vectori aceeași funcție măsurabilă (sortarea <span class="math inline">\((h_1,\dots,h_n)\)</span>), vectorii ordonați au și ei aceeași repartiție. Pe de altă parte, <span class="math inline">\(F^{-1}\)</span> este nedescrescătoare, deci <span class="math inline">\(U_i\le U_j\Rightarrow X_i'\le X_j'\)</span>: dacă permutarea <span class="math inline">\(\pi\)</span> ordonează valorile <span class="math inline">\(U_i\)</span>, ea ordonează și valorile <span class="math inline">\(X_i'\)</span>, iar a <span class="math inline">\(k\)</span>-a cea mai mică valoare dintre <span class="math inline">\(X_1',\dots,X_n'\)</span> este <span class="math inline">\(F^{-1}(U_{(k)})\)</span>. Aceasta dă (<a href="#eq-k06-transf-cuantila" class="quarto-xref">4</a>).</p>
-<p>Mai mult, dacă <span class="math inline">\(F\)</span> este continuă, atunci variabilele <span class="math inline">\(V_i=F(X_i)\)</span>, <span class="math inline">\(i=1,\dots,n\)</span>, sunt independente (funcții de variabile independente) și <span class="math inline">\(V_i\sim\Unif(0,1)\)</span> (a doua afirmație a Teoremei <a href="03-metode-selectie.html#box-thm-k03-universalitate" class="curs-ref">12 din Cursul 3</a>), deci <span class="math inline">\(V_1,\dots,V_n\)</span> este un eșantion uniform. Cum <span class="math inline">\(F\)</span> este nedescrescătoare, din <span class="math inline">\(X_{(1)}\le\dots\le X_{(n)}\)</span> rezultă <span class="math inline">\(F(X_{(1)})\le\dots\le F(X_{(n)})\)</span>, iar aceste <span class="math inline">\(n\)</span> valori sunt exact valorile <span class="math inline">\(V_1,\dots,V_n\)</span> aranjate crescător; deci <span class="math inline">\(F(X_{(k)})=V_{(k)}\)</span> este a <span class="math inline">\(k\)</span>-a statistică de ordine a eșantionului uniform <span class="math inline">\(V_1,\dots,V_n\)</span> și, din Propoziția <a href="#box-prop-k06-unif-beta" class="curs-ref">4</a>, <span class="math inline">\(F(X_{(k)})\sim\BetaD(k,n-k+1)\)</span>; în particular <span class="math inline">\(\E[F(X_{(k)})]=\frac{k}{n+1}\)</span>. (Pentru <span class="math inline">\(F\)</span> discontinuă, <span class="math inline">\(F(X_i)\)</span> nu mai este uniformă — de exemplu, pentru <span class="math inline">\(X\sim\Bern(1/2)\)</span>, <span class="math inline">\(F(X)\)</span> ia doar valorile <span class="math inline">\(\frac12\)</span> și <span class="math inline">\(1\)</span>.) Această relație stă la baza diagramelor cuantilă–cuantilă (Seminarul 8) și a intervalelor de încredere neparametrice pentru cuantile (Exercițiul <a href="#box-exr-k06-e-ic-mediana" class="curs-ref">1</a>).</p>
+<p>Mai mult, dacă <span class="math inline">\(F\)</span> este continuă, atunci variabilele <span class="math inline">\(V_i=F(X_i)\)</span>, <span class="math inline">\(i=1,\dots,n\)</span>, sunt independente (funcții de variabile independente) și <span class="math inline">\(V_i\sim\Unif(0,1)\)</span> (a doua afirmație a Teoremei <a href="03-metode-selectie.html#box-thm-k03-universalitate" class="curs-ref">12 din Cursul 3</a>), deci <span class="math inline">\(V_1,\dots,V_n\)</span> este un eșantion uniform. Cum <span class="math inline">\(F\)</span> este nedescrescătoare, din <span class="math inline">\(X_{(1)}\le\dots\le X_{(n)}\)</span> rezultă <span class="math inline">\(F(X_{(1)})\le\dots\le F(X_{(n)})\)</span>, iar aceste <span class="math inline">\(n\)</span> valori sunt exact valorile <span class="math inline">\(V_1,\dots,V_n\)</span> aranjate crescător; deci <span class="math inline">\(F(X_{(k)})=V_{(k)}\)</span> este a <span class="math inline">\(k\)</span>-a statistică de ordine a eșantionului uniform <span class="math inline">\(V_1,\dots,V_n\)</span> și, din Propoziția <a href="#box-prop-k06-unif-beta" class="curs-ref">4</a>, <span class="math inline">\(F(X_{(k)})\sim\BetaD(k,n-k+1)\)</span>; în particular <span class="math inline">\(\E[F(X_{(k)})]=\frac{k}{n+1}\)</span>. (Pentru <span class="math inline">\(F\)</span> discontinuă, <span class="math inline">\(F(X_i)\)</span> nu mai este uniformă — de exemplu, pentru <span class="math inline">\(X\sim\Bern(1/2)\)</span>, <span class="math inline">\(F(X)\)</span> ia doar valorile <span class="math inline">\(\frac12\)</span> și <span class="math inline">\(1\)</span>.) Această relație stă la baza diagramelor cuantilă–cuantilă (<a href="..\laborator_nosols\08-statistici-ordine.html" class="curs-ref">Seminarul 8</a>) și a intervalelor de încredere neparametrice pentru cuantile (Exercițiul <a href="#box-exr-k06-e-ic-mediana" class="curs-ref">1</a>).</p>
 </section>
 <section id="sec-k06-comune" class="level2" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="sec-k06-comune"><span class="header-section-number">2.4</span> Densitatea comună a statisticilor de ordine</h2>
@@ -2077,7 +2091,7 @@ De reținut
 </ul>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> În <a href="07-estimatori.html" class="curs-ref">Cursul 7</a> comparăm estimatori prin EPM și eficiența relativă asimptotică (media versus mediana, estimatorii capătului repartiției <span class="math inline">\(\Unif(0,\theta)\)</span> construiți din <span class="math inline">\(X_{(n)}\)</span>). În Cursul 8 metoda Delta dă normalitatea asimptotică a estimatorilor prin metoda momentelor pentru un parametru, iar în Cursul 11 repartiția asimptotică a funcțiilor de EVM. În Cursul 12 transformările stabilizatoare de varianță și statisticile de ordine produc intervale de încredere, iar în Cursul 16 statistica Kolmogorov devine statistica testului Kolmogorov–Smirnov.</p>
+<p><strong>Legătura cu cursurile următoare.</strong> În <a href="07-estimatori.html" class="curs-ref">Cursul 7</a> comparăm estimatori prin EPM și eficiența relativă asimptotică (media versus mediana, estimatorii capătului repartiției <span class="math inline">\(\Unif(0,\theta)\)</span> construiți din <span class="math inline">\(X_{(n)}\)</span>). În <a href="08-metoda-momentelor.html" class="curs-ref">Cursul 8</a> metoda Delta dă normalitatea asimptotică a estimatorilor prin metoda momentelor pentru un parametru, iar în Cursul 11 repartiția asimptotică a funcțiilor de EVM. În Cursul 12 transformările stabilizatoare de varianță și statisticile de ordine produc intervale de încredere, iar în Cursul 16 statistica Kolmogorov devine statistica testului Kolmogorov–Smirnov.</p>
 </section>
 <section id="sec-k06-complemente" class="level1" data-number="7">
 <h1 data-number="7"><span class="header-section-number">7</span> Complemente: demonstrații complete</h1>

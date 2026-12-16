@@ -89,6 +89,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../curs/08-metoda-momentelor.html" rel="next">
 <link href="../curs/06-statistici-ordine.html" rel="prev">
 <link href="../images/stat_sticker.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -297,6 +298,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/07-estimatori.html">
  <span class="dropdown-text">Cursul 7 — Estimatori și proprietățile lor</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/08-metoda-momentelor.html">
+ <span class="dropdown-text">Cursul 8 — Metoda momentelor</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Appendix/Appendix_A.html">
@@ -340,6 +345,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../laborator_nosols/07-esantionare-normala.html">
  <span class="dropdown-text">Seminarul 7 — Eșantionare din populații normale (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/08-statistici-ordine.html">
+ <span class="dropdown-text">Seminarul 8 — Statistici de ordine, funcția de repartiție empirică, cuantile empirice. Metoda Delta (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -460,6 +469,12 @@ window.Quarto = {
  <span class="menu-text">7. Estimatori și proprietățile lor</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/08-metoda-momentelor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8. Metoda momentelor</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="px-0"><hr class="sidebar-divider hi "></li>
@@ -548,7 +563,7 @@ window.Quarto = {
 Planul cursului
 </div>
 <div class="curs-box-body">
-<p>Cu acest curs începem <strong>estimarea punctuală</strong>. Până acum am studiat statisticile de eșantion ca variabile aleatoare, cu repartițiile lor de eșantionare (<a href="02-statistica-inferentiala.html" class="curs-ref">Cursul 2</a>, <a href="05-esantionare-normala.html" class="curs-ref">Cursul 5</a>, <a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a>). Acum întoarcem problema: pornind de la un eșantion dintr-o populație <span class="math inline">\(F_\theta\)</span> al cărei parametru <span class="math inline">\(\theta\)</span> este necunoscut, vrem să <strong>aproximăm</strong> <span class="math inline">\(\theta\)</span> printr-o funcție de eșantion și să spunem <strong>cât de bună</strong> este aproximarea. Pentru același parametru există de regulă mulți candidați, deci avem nevoie de criterii de calitate. Construcția efectivă a estimatorilor (metoda momentelor, metoda verosimilității maxime) face obiectul cursurilor următoare (Cursul 8, Cursul 9); azi stabilim <strong>criteriile</strong> după care îi vom judeca și arătăm cum poate fi <strong>îmbunătățit</strong> un estimator dat.</p>
+<p>Cu acest curs începem <strong>estimarea punctuală</strong>. Până acum am studiat statisticile de eșantion ca variabile aleatoare, cu repartițiile lor de eșantionare (<a href="02-statistica-inferentiala.html" class="curs-ref">Cursul 2</a>, <a href="05-esantionare-normala.html" class="curs-ref">Cursul 5</a>, <a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a>). Acum întoarcem problema: pornind de la un eșantion dintr-o populație <span class="math inline">\(F_\theta\)</span> al cărei parametru <span class="math inline">\(\theta\)</span> este necunoscut, vrem să <strong>aproximăm</strong> <span class="math inline">\(\theta\)</span> printr-o funcție de eșantion și să spunem <strong>cât de bună</strong> este aproximarea. Pentru același parametru există de regulă mulți candidați, deci avem nevoie de criterii de calitate. Construcția efectivă a estimatorilor (metoda momentelor, metoda verosimilității maxime) face obiectul cursurilor următoare (<a href="08-metoda-momentelor.html" class="curs-ref">Cursul 8</a>, Cursul 9); azi stabilim <strong>criteriile</strong> după care îi vom judeca și arătăm cum poate fi <strong>îmbunătățit</strong> un estimator dat.</p>
 <p>Obiectivele cursului sunt următoarele:</p>
 <ol type="1">
 <li>să definim estimatorul și estimația și să înțelegem că un estimator este o variabilă aleatoare, cu o repartiție de eșantionare;</li>
@@ -2060,7 +2075,7 @@ De reținut
 </ul>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> Criteriile din acest curs spun cum judecăm un estimator, dar nu cum îl construim. În Cursul 8 construim estimatori prin <strong>metoda momentelor</strong> (egalând momentele teoretice cu cele empirice) și le studiem consistența și normalitatea asimptotică cu instrumentele de azi (LNM, TLC, metoda Delta); în Cursul 9 introducem <strong>metoda verosimilității maxime</strong>, care produce estimatori funcții de statisticile suficiente și are o formă deosebit de simplă în familia exponențială cu un parametru. În Cursul 10 vom răspunde la întrebarea „cât de mică poate fi varianța unui estimator nedeplasat?” prin <strong>inegalitatea Rao–Cramér</strong>, iar în Cursul 11 vom vedea că EVM are, asimptotic, cea mai mică varianță posibilă. Statisticile suficiente și familia exponențială reapar în Cursul 14: testele optimale (Neyman–Pearson, Karlin–Rubin) depind de date numai prin statistica suficientă a modelului.</p>
+<p><strong>Legătura cu cursurile următoare.</strong> Criteriile din acest curs spun cum judecăm un estimator, dar nu cum îl construim. În <a href="08-metoda-momentelor.html" class="curs-ref">Cursul 8</a> construim estimatori prin <strong>metoda momentelor</strong> (egalând momentele teoretice cu cele empirice) și le studiem consistența și normalitatea asimptotică cu instrumentele de azi (LNM, TLC, metoda Delta); în Cursul 9 introducem <strong>metoda verosimilității maxime</strong>, care produce estimatori funcții de statisticile suficiente și are o formă deosebit de simplă în familia exponențială cu un parametru. În Cursul 10 vom răspunde la întrebarea „cât de mică poate fi varianța unui estimator nedeplasat?” prin <strong>inegalitatea Rao–Cramér</strong>, iar în Cursul 11 vom vedea că EVM are, asimptotic, cea mai mică varianță posibilă. Statisticile suficiente și familia exponențială reapar în Cursul 14: testele optimale (Neyman–Pearson, Karlin–Rubin) depind de date numai prin statistica suficientă a modelului.</p>
 </section>
 <section id="bibliografie" class="level1 unnumbered">
 <h1 class="unnumbered">Bibliografie</h1>
@@ -2515,6 +2530,9 @@ Kupper, Lawrence L., Brian H. Neelon, and Sean M. O’Brien. 2013. <em>Exercises
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../curs/08-metoda-momentelor.html" class="pagination-link" aria-label="8. Metoda momentelor">
+        <span class="nav-page-text">8. Metoda momentelor</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

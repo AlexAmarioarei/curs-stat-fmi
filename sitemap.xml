@@ -1,16 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/slides/laborator_nosols/seminar07.html</loc>
-    <lastmod>2026-11-06T06:35:28.639Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/slides/laborator_nosols/seminar08.html</loc>
+    <lastmod>2026-11-06T06:35:29.051Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/slides/laborator_nosols/seminar04.html</loc>
-    <lastmod>2026-11-06T06:35:27.554Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/slides/laborator_nosols/seminar05.html</loc>
+    <lastmod>2026-11-06T06:35:27.894Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/slides/laborator_nosols/seminar02.html</loc>
-    <lastmod>2026-11-06T06:35:26.838Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/slides/laborator_nosols/seminar03.html</loc>
+    <lastmod>2026-11-06T06:35:27.254Z</lastmod>
+  </url>
+  <url>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/slides/laborator_nosols/seminar01.html</loc>
+    <lastmod>2026-11-06T06:35:26.524Z</lastmod>
   </url>
   <url>
     <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/slides/curs/curs07.html</loc>
@@ -33,24 +37,28 @@
     <lastmod>2026-10-06T13:00:37.572Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/laborator_nosols/07-esantionare-normala.html</loc>
-    <lastmod>2026-11-06T06:17:12.718Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/laborator_nosols/08-statistici-ordine.html</loc>
+    <lastmod>2026-11-06T06:17:13.018Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/laborator_nosols/04-simulare-inversa.html</loc>
-    <lastmod>2026-11-06T06:17:11.805Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/laborator_nosols/05-simulare-respingere.html</loc>
+    <lastmod>2026-11-06T06:17:12.126Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/laborator_nosols/02-probabilitati-R.html</loc>
-    <lastmod>2026-11-06T06:17:11.184Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/laborator_nosols/03-modele-esantionare.html</loc>
+    <lastmod>2026-11-06T06:17:11.483Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/laborator/index.html</loc>
-    <lastmod>2026-12-10T17:11:40.210Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/laborator_nosols/01-introducere-R.html</loc>
+    <lastmod>2026-11-06T06:17:10.865Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/curs/index.html</loc>
-    <lastmod>2026-12-10T17:11:40.205Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/index.html</loc>
+    <lastmod>2026-10-06T13:42:46.694Z</lastmod>
+  </url>
+  <url>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/curs/08-metoda-momentelor.html</loc>
+    <lastmod>2026-11-06T06:15:52.391Z</lastmod>
   </url>
   <url>
     <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/curs/06-statistici-ordine.html</loc>
@@ -173,20 +181,24 @@
     <lastmod>2026-11-06T06:15:52.051Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/index.html</loc>
-    <lastmod>2026-10-06T13:42:46.694Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/curs/index.html</loc>
+    <lastmod>2026-12-16T02:15:52.777Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/laborator_nosols/01-introducere-R.html</loc>
-    <lastmod>2026-11-06T06:17:10.865Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/laborator/index.html</loc>
+    <lastmod>2026-12-16T02:15:52.780Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/laborator_nosols/03-modele-esantionare.html</loc>
-    <lastmod>2026-11-06T06:17:11.483Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/laborator_nosols/02-probabilitati-R.html</loc>
+    <lastmod>2026-11-06T06:17:11.184Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/laborator_nosols/05-simulare-respingere.html</loc>
-    <lastmod>2026-11-06T06:17:12.126Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/laborator_nosols/04-simulare-inversa.html</loc>
+    <lastmod>2026-11-06T06:17:11.805Z</lastmod>
+  </url>
+  <url>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/laborator_nosols/07-esantionare-normala.html</loc>
+    <lastmod>2026-11-06T06:17:12.718Z</lastmod>
   </url>
   <url>
     <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/proiect/proiect_301.html</loc>
@@ -209,15 +221,19 @@
     <lastmod>2026-11-06T06:34:28.025Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/slides/laborator_nosols/seminar01.html</loc>
-    <lastmod>2026-11-06T06:35:26.524Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/slides/curs/curs08.html</loc>
+    <lastmod>2026-11-06T06:35:17.874Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/slides/laborator_nosols/seminar03.html</loc>
-    <lastmod>2026-11-06T06:35:27.254Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/slides/laborator_nosols/seminar02.html</loc>
+    <lastmod>2026-11-06T06:35:26.838Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/slides/laborator_nosols/seminar05.html</loc>
-    <lastmod>2026-11-06T06:35:27.894Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/slides/laborator_nosols/seminar04.html</loc>
+    <lastmod>2026-11-06T06:35:27.554Z</lastmod>
+  </url>
+  <url>
+    <loc>https://AlexAmarioarei.github.io/curs-stat-fmi/slides/laborator_nosols/seminar07.html</loc>
+    <lastmod>2026-11-06T06:35:28.639Z</lastmod>
   </url>
 </urlset>

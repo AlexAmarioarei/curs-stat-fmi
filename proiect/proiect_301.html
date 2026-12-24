@@ -65,6 +65,9 @@ div.csl-indent {
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-85396fc4e9508fdaf20c3ab2d6d9429d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -191,6 +194,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../css/site_style.css">
 <meta property="og:title" content="Proiect de laborator – Curs&nbsp;Statistică 2026-2027">
 <meta property="og:description" content="Grupa: 301">
+<meta property="og:image" content="proiect_301_files/figure-html/fig-prj301-bete-1.png">
 <meta property="og:site_name" content="Curs&nbsp;Statistică 2026-2027">
 </head>
 
@@ -265,6 +269,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/08-metoda-momentelor.html">
  <span class="dropdown-text">Cursul 8 — Metoda momentelor</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/09-verosimilitate-maxima.html">
+ <span class="dropdown-text">Cursul 9 — Metoda verosimilității maxime</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Appendix/Appendix_A.html">
@@ -313,6 +321,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../laborator_nosols/08-statistici-ordine.html">
  <span class="dropdown-text">Seminarul 8 — Statistici de ordine, funcția de repartiție empirică, cuantile empirice. Metoda Delta (fișă de lucru)</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/09-proprietati-estimatori.html">
+ <span class="dropdown-text">Seminarul 9 — Proprietăți ale estimatorilor. Suficiență. Metoda bootstrap (fișă de lucru)</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -323,9 +335,9 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-proiect-de-laborator">    
         <li>
-    <a class="dropdown-item" href="../proiect/proiect_gol.html"><i class="bi bi-gear" role="img">
+    <a class="dropdown-item" href="../proiect/proiect_301.html"><i class="bi bi-gear" role="img">
 </i> 
- <span class="dropdown-text">Proiect</span></a>
+ <span class="dropdown-text">Proiect grupa 301</span></a>
   </li>  
     </ul>
   </li>
@@ -357,6 +369,9 @@ window.Quarto = {
 </div>
       </div> <!-- /container-fluid -->
     </nav>
+  <div id="quarto-announcement" data-announcement-id="706998c02f949854c68085b2c2808715" class="alert alert-info hidden"><i class="bi bi-calendar-check quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>Noutăți!</strong> A fost adăugat <a href="../proiect/proiect_301.html">proiectul de laborator</a> de la grupa 301.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
@@ -386,10 +401,11 @@ window.Quarto = {
   <ul>
   <li><a href="#subiect" id="toc-subiect" class="nav-link active" data-scroll-target="#subiect">Subiect</a>
   <ul class="collapse">
-  <li><a href="#metoda-1---monte-carlo-clasic-naiv" id="toc-metoda-1---monte-carlo-clasic-naiv" class="nav-link" data-scroll-target="#metoda-1---monte-carlo-clasic-naiv">Metoda 1 - Monte Carlo clasic (naiv)</a></li>
-  <li><a href="#metoda-2---variabile-antitetice" id="toc-metoda-2---variabile-antitetice" class="nav-link" data-scroll-target="#metoda-2---variabile-antitetice">Metoda 2 - variabile antitetice</a></li>
-  <li><a href="#metoda-3---variabile-de-control" id="toc-metoda-3---variabile-de-control" class="nav-link" data-scroll-target="#metoda-3---variabile-de-control">Metoda 3 - variabile de control</a></li>
-  <li><a href="#metoda-4" id="toc-metoda-4" class="nav-link" data-scroll-target="#metoda-4">Metoda 4</a></li>
+  <li><a href="#segmente-rupte-puncte-aleatoare-și-acul-lui-buffon-probabilități-geometrice-și-metode-de-simulare" id="toc-segmente-rupte-puncte-aleatoare-și-acul-lui-buffon-probabilități-geometrice-și-metode-de-simulare" class="nav-link" data-scroll-target="#segmente-rupte-puncte-aleatoare-și-acul-lui-buffon-probabilități-geometrice-și-metode-de-simulare">Segmente rupte, puncte aleatoare și acul lui Buffon: probabilități geometrice și metode de simulare</a></li>
+  <li><a href="#partea-i---segmentul-rupt-în-n-bucăți" id="toc-partea-i---segmentul-rupt-în-n-bucăți" class="nav-link" data-scroll-target="#partea-i---segmentul-rupt-în-n-bucăți">Partea I - Segmentul rupt în <span class="math inline">\(n\)</span> bucăți</a></li>
+  <li><a href="#partea-ii---triunghiul-n3" id="toc-partea-ii---triunghiul-n3" class="nav-link" data-scroll-target="#partea-ii---triunghiul-n3">Partea II - Triunghiul (<span class="math inline">\(n=3\)</span>)</a></li>
+  <li><a href="#partea-iii---ruperea-în-punctele-unui-proces-poisson" id="toc-partea-iii---ruperea-în-punctele-unui-proces-poisson" class="nav-link" data-scroll-target="#partea-iii---ruperea-în-punctele-unui-proces-poisson">Partea III - Ruperea în punctele unui proces Poisson</a></li>
+  <li><a href="#partea-iv---puncte-aleatoare-în-disc-și-acul-lui-buffon" id="toc-partea-iv---puncte-aleatoare-în-disc-și-acul-lui-buffon" class="nav-link" data-scroll-target="#partea-iv---puncte-aleatoare-în-disc-și-acul-lui-buffon">Partea IV - Puncte aleatoare în disc și acul lui Buffon</a></li>
   </ul></li>
   <li><a href="#referințe" id="toc-referințe" class="nav-link" data-scroll-target="#referințe">Referințe</a></li>
   </ul>
@@ -402,7 +418,7 @@ window.Quarto = {
 
 
 
-<p>Mai jos regăsiți subiectele pentru proiectul de laborator pentru cursul de <em>Statistică</em>.</p>
+<p>Mai jos regăsiți subiectul pentru proiectul de laborator pentru cursul de <em>Statistică</em>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -414,7 +430,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li><p>Fiecare echipa (care conține maxim 2 persoane) va încărca proiectul (toți membrii echipei, chiar dacă se vor repeta) prin intermediul platformei Teams, unde am să fac o temă (un assignment) corespunzătoare grupei. Documentația proiectului trebuie scrisă folosind pachetul <code>Rmarkdown</code>/<code>Quarto</code> din <code>R</code>. Informații introductive despre modul de folosire a acestor pachete pot fi găsite <a href="https://rmarkdown.rstudio.com/lesson-1.html">aici</a>, <a href="https://rmarkdown.rstudio.com/authoring_quick_tour.html">aici</a> sau <a href="https://quarto.org/docs/guide/">aici</a> iar pentru mai multe detalii se poate consulta cartea <a href="https://bookdown.org/yihui/rmarkdown/">R Markdown: The definitive guide</a>. Toate simulările, figurile și codurile folosite trebuie incluse în raport. Se va folosi doar limbajul <code>R</code>. Documentația trimisă trebuie să conțină pe lângă fișierul generat (<em>HTML</em>, <em>Microsoft Word</em> sau <em>PDF</em>+<span class="math inline">\(\LaTeX\)</span>) și fișierul <code>.Rmd</code>/<code>.qmd</code> care conține codul sursă (comentat!).</p></li>
+<li><p>Fiecare echipă (care conține maxim 2 persoane) va încărca proiectul (toți membrii echipei, chiar dacă se vor repeta) prin intermediul platformei Teams, unde am să fac o temă (un assignment) corespunzătoare grupei. Documentația proiectului trebuie scrisă folosind pachetul <code>Rmarkdown</code>/<code>Quarto</code> din <code>R</code>. Informații introductive despre modul de folosire a acestor pachete pot fi găsite <a href="https://rmarkdown.rstudio.com/lesson-1.html">aici</a>, <a href="https://rmarkdown.rstudio.com/authoring_quick_tour.html">aici</a> sau <a href="https://quarto.org/docs/guide/">aici</a> iar pentru mai multe detalii se poate consulta cartea <a href="https://bookdown.org/yihui/rmarkdown/">R Markdown: The definitive guide</a>. Toate simulările, figurile și codurile folosite trebuie incluse în raport. Se va folosi doar limbajul <code>R</code>. Documentația trimisă trebuie să conțină pe lângă fișierul generat (<em>HTML</em>, <em>Microsoft Word</em> sau <em>PDF</em>+LaTeX) și fișierul <code>.Rmd</code>/<code>.qmd</code> care conține codul sursă (comentat!).</p></li>
 <li><p>Documentația proiectului trebuie să conțină, pe prima pagină, numele membrilor echipei, liderul echipei și grupa din care face parte fiecare. Pentru fiecare exercițiu în parte documentația trebuie să conțină:</p>
 <ul>
 <li><strong>Calculele matematice solicitate</strong> (pot fi tehnoredactate sau scrise de mână și scanate, însă dacă apelați la ultima variantă vă rog să vă asigurați că ați scris citeț, fără ștersături sau zone scanate deficitar)</li>
@@ -436,115 +452,97 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Data de predare a proiectului este <strong>3 februarie 2026 ora 22:00</strong>.</p>
+<p>Data de predare a proiectului este <strong>xxx februarie 2027 ora 22:00</strong>.</p>
 </div>
 </div>
 <section id="subiect" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="subiect">Subiect</h2>
-<p>Fie <span class="math inline">\(X\)</span> și <span class="math inline">\(Y\)</span> două variabile aleatoare reale independente astfel încât:</p>
-<ul>
-<li><span class="math inline">\(X\)</span> este repartizată <span class="math inline">\(\Gamma(\alpha,\theta)\)</span> cu densitatea</li>
-</ul>
+<section id="segmente-rupte-puncte-aleatoare-și-acul-lui-buffon-probabilități-geometrice-și-metode-de-simulare" class="level3">
+<h3 class="anchored" data-anchor-id="segmente-rupte-puncte-aleatoare-și-acul-lui-buffon-probabilități-geometrice-și-metode-de-simulare">Segmente rupte, puncte aleatoare și acul lui Buffon: probabilități geometrice și metode de simulare</h3>
+<p>Un segment de lungime <span class="math inline">\(1\)</span> este rupt în <span class="math inline">\(n\geq2\)</span> bucăți, în <span class="math inline">\(n-1\)</span> puncte alese la întâmplare. Ne interesează repartiția lungimilor bucăților (de exemplu: pot forma bucățile un poligon? cât de lungă este cea mai lungă bucată?), modul în care putem simula eficient aceste lungimi și câteva probleme înrudite de probabilități geometrice. Toate calculele trebuie însoțite de verificări prin simulare. <strong>Funcțiile <code>R</code> care generează direct repartițiile folosite</strong> (<code>rbeta</code>, <code>rgamma</code>, <code>rpois</code>, <code>rexp</code>) <strong>pot fi folosite doar pentru comparații</strong>; generatoarele cerute se construiesc plecând de la variabile uniforme (<code>runif</code>).</p>
+<p>În cele ce urmează, <span class="math inline">\(U_1,\ldots,U_{n-1}\)</span> sunt variabile aleatoare i.i.d. <span class="math inline">\(\mathcal{U}([0,1])\)</span>, <span class="math inline">\(U_{(1)}\le\cdots\le U_{(n-1)}\)</span> sunt statisticile de ordine corespunzătoare, iar lungimile celor <span class="math inline">\(n\)</span> bucăți (<em>spațiile</em>) sunt</p>
 <p><span class="math display">\[
-f_{X}(x)=\frac{1}{\Gamma(\alpha) \theta^\alpha} x^{\alpha-1} \exp \left(-\frac{x}{\theta}\right), \, x\in\mathbb{R}^{*}_{+}
+D_1=U_{(1)},\quad D_k=U_{(k)}-U_{(k-1)}\ (2\le k\le n-1),\quad D_n=1-U_{(n-1)},\qquad D_1+\cdots+D_n=1 .
 \]</span></p>
-<p>unde <span class="math inline">\(\alpha&gt;0\)</span> și <span class="math inline">\(\theta&gt;0\)</span> sunt parametrii cunoscuți</p>
-<ul>
-<li><span class="math inline">\(Y\)</span> admite densitatea de repartiție</li>
-</ul>
-<p><span class="math display">\[
-f_{Y}(y)=\frac{y-\mu+2 b}{4 b^2} \mathbb{1}_{\{y \in[\mu-2 b, \mu]\}}+\frac{1}{2 b} \exp \left(-\frac{y-\mu}{b}\right) \mathbb{1}_{\{y&gt;\mu\}}, \, x\in\mathbb{R}
-\]</span></p>
-<p>unde <span class="math inline">\(\mu\in\mathbb{R}\)</span> și <span class="math inline">\(b&gt;0\)</span> sunt parametrii cunoscuți.</p>
-<p>Obiectivul acestei probleme este de a estima probabilitatea</p>
-<p><span class="math display">\[
-\delta=\mathbb{P}[X+Y&gt;t]
-\]</span></p>
-<p>pentru un <span class="math inline">\(t\)</span> dat. În cele ce urmează putem considera că <span class="math inline">\(\alpha = 3\)</span>, <span class="math inline">\(\theta = 2\)</span>, <span class="math inline">\(\mu = -13\)</span>, <span class="math inline">\(b = 2\)</span> și <span class="math inline">\(t = 0\)</span> dar calculele pot fi făcute pentru cazul general.</p>
-<section id="metoda-1---monte-carlo-clasic-naiv" class="level3">
-<h3 class="anchored" data-anchor-id="metoda-1---monte-carlo-clasic-naiv">Metoda 1 - Monte Carlo clasic (naiv)</h3>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-prj301-bete" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-prj301-bete-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="proiect_301_files/figure-html/fig-prj301-bete-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1: Un segment rupt în n=6 bucăți (sus) și 5000 de realizări ale lui (D_1,D_2) pentru n=3 (jos): în albastru, punctele pentru care cele trei bucăți formează un triunghi"><img src="proiect_301_files/figure-html/fig-prj301-bete-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-prj301-bete-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Un segment rupt în <span class="math inline">\(n=6\)</span> bucăți (sus) și <span class="math inline">\(5000\)</span> de realizări ale lui <span class="math inline">\((D_1,D_2)\)</span> pentru <span class="math inline">\(n=3\)</span> (jos): în albastru, punctele pentru care cele trei bucăți formează un triunghi
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="partea-i---segmentul-rupt-în-n-bucăți" class="level3">
+<h3 class="anchored" data-anchor-id="partea-i---segmentul-rupt-în-n-bucăți">Partea I - Segmentul rupt în <span class="math inline">\(n\)</span> bucăți</h3>
 <ol type="1">
-<li><p>Calculați exact probabilitatea <span class="math inline">\(\delta\)</span>. Comparați cu rezultatul obținut prin aplicarea funcției <code>integrate</code>.</p></li>
-<li><p>Descrieți o metodă de simulare a unor observații din repartiția vectorului <span class="math inline">\((X,Y)\)</span> și scrieți codul <code>R</code> corespunzător. Precizați eventualele calcule efectuate.</p></li>
-<li><p>Verificați grafic (e.g.&nbsp;prin intermediul unor histograme) că metoda propusă de simulare și codul sunt corecte.</p></li>
-<li><p>Descrieți estimatorul Monte Carlo naiv <span class="math inline">\(\hat{p}_n\)</span> a lui <span class="math inline">\(\delta\)</span> folosind un eșantion <span class="math inline">\(\left(X_k, Y_k\right)_{k \geq 1}\)</span> i.i.d. de volum <span class="math inline">\(n\)</span> din repartiția vectorului <span class="math inline">\((X,Y)\)</span>.</p></li>
-<li><p>Scrieți un cod <code>R</code> care să returneze pentru o valoare a lui <span class="math inline">\(n\)</span> (e.g.&nbsp;<span class="math inline">\(n = 10000\)</span>) valoarea estimatorului <span class="math inline">\(\hat{p}_n\)</span> și eroarea pătratică medie a lui <span class="math inline">\(\hat{p}_n\)</span>.</p></li>
-<li><p>Notăm cu <span class="math inline">\(F_X\)</span> funcția de repartiție a lui <span class="math inline">\(X\)</span>. Arătați că</p></li>
+<li><p>Arătați că vectorul <span class="math inline">\((D_1,\ldots,D_{n-1})\)</span> are densitatea constantă egală cu <span class="math inline">\((n-1)!\)</span> pe simplexul <span class="math inline">\(\Delta_{n-1}=\left\{(d_1,\ldots,d_{n-1}):\ d_i\ge0,\ \sum_{i=1}^{n-1}d_i\le1\right\}\)</span>, adică vectorul <span class="math inline">\((D_1,\ldots,D_n)\)</span> este repartizat uniform pe simplex. Deduceți că repartiția lui <span class="math inline">\((D_1,\ldots,D_n)\)</span> nu se schimbă prin permutarea coordonatelor și că <span class="math inline">\(D_i\sim\mathcal{B}e(1,n-1)\)</span> pentru orice <span class="math inline">\(i\)</span>. Care este lungimea medie a unei bucăți?</p></li>
+<li><p>Fie <span class="math inline">\(E_1,\ldots,E_n\)</span> variabile aleatoare i.i.d. <span class="math inline">\(\mathrm{Exp}(1)\)</span> și <span class="math inline">\(S=E_1+\cdots+E_n\)</span>. Arătați că vectorul <span class="math inline">\(\left(\frac{E_1}{S},\ldots,\frac{E_n}{S}\right)\)</span> are aceeași repartiție ca <span class="math inline">\((D_1,\ldots,D_n)\)</span> și că este independent de <span class="math inline">\(S\)</span>. Scrieți două funcții <code>R</code> care generează <span class="math inline">\(N\)</span> realizări ale vectorului <span class="math inline">\((D_1,\ldots,D_n)\)</span>: una bazată pe sortarea unor uniforme și una bazată pe variabile exponențiale (generate prin metoda inversă). Verificați grafic corectitudinea lor (de exemplu, histograma lui <span class="math inline">\(D_1\)</span> comparată cu densitatea <span class="math inline">\(\mathcal{B}e(1,n-1)\)</span>) și comparați timpii de execuție pentru <span class="math inline">\(n\in\{3,10,100\}\)</span>.</p></li>
+<li><p>Arătați că bucățile pot forma un poligon (nedegenerat) cu <span class="math inline">\(n\)</span> laturi dacă și numai dacă <span class="math inline">\(\max_iD_i&lt;\frac12\)</span> și deduceți că</p></li>
 </ol>
 <p><span class="math display">\[
-\delta=\mathbb{E}\left[1-F_X(t-Y)\right],
-\]</span> și găsiți un estimator <span class="math inline">\(\hat{\delta}_n\)</span> a lui <span class="math inline">\(\delta\)</span> plecând de la un eșantion <span class="math inline">\(U_1, U_2,\ldots, U_n\sim\mathcal{U}([0,1])\)</span> de volum <span class="math inline">\(n\)</span>.</p>
+p_n=\mathbb{P}\left(\text{bucățile formează un poligon}\right)=1-\frac{n}{2^{\,n-1}} .
+\]</span></p>
+<p>Verificați rezultatul prin simulare pentru <span class="math inline">\(n\in\{3,4,\ldots,10\}\)</span> și reprezentați grafic valorile exacte și cele estimate.</p>
+<ol start="4" type="1">
+<li>Fie <span class="math inline">\(L_n=\max_iD_i\)</span> și <span class="math inline">\(\ell_n=\min_iD_i\)</span> lungimile celei mai lungi și celei mai scurte bucăți. Arătați că, pentru <span class="math inline">\(0\le x\le1\)</span> și <span class="math inline">\(1\le k\le n\)</span>, <span class="math inline">\(\mathbb{P}\left(D_{i_1}&gt;x,\ldots,D_{i_k}&gt;x\right)=\left(1-kx\right)_+^{\,n-1}\)</span>, unde <span class="math inline">\(t_+=\max(t,0)\)</span>, și deduceți</li>
+</ol>
+<p><span class="math display">\[
+\mathbb{P}(L_n\le x)=\sum_{k=0}^{n}(-1)^k\binom nk\left(1-kx\right)_+^{\,n-1},\qquad \mathbb{P}(\ell_n&gt;x)=\left(1-nx\right)_+^{\,n-1}.
+\]</span></p>
+<p>Calculați <span class="math inline">\(\mathbb{E}[\ell_n]\)</span> și arătați că <span class="math inline">\(\mathbb{E}[L_n]=\frac1n\left(1+\frac12+\cdots+\frac1n\right)\)</span>. Comparați aceste formule cu rezultatele unor simulări pentru <span class="math inline">\(n\in\{3,5,10\}\)</span> (funcțiile de repartiție empirice și teoretice ale lui <span class="math inline">\(L_n\)</span> pe același grafic, mediile empirice și teoretice într-un <code>data.frame</code>).</p>
+</section>
+<section id="partea-ii---triunghiul-n3" class="level3">
+<h3 class="anchored" data-anchor-id="partea-ii---triunghiul-n3">Partea II - Triunghiul (<span class="math inline">\(n=3\)</span>)</h3>
+<p>Pentru <span class="math inline">\(n=3\)</span>, notăm cu <span class="math inline">\(T\)</span> evenimentul ca bucățile să formeze un triunghi și cu <span class="math inline">\(A\)</span> aria acestuia (pe <span class="math inline">\(T\)</span>).</p>
+<ol start="5" type="1">
+<li><p>Arătați că, știind <span class="math inline">\(T\)</span>, vectorul <span class="math inline">\((D_1,D_2,D_3)\)</span> este repartizat uniform pe mulțimea <span class="math inline">\(\{d_i\le\frac12,\ d_1+d_2+d_3=1\}\)</span> și că, dacă <span class="math inline">\((X_1,X_2,X_3)\)</span> este repartizat uniform pe simplex (punctul 1), atunci <span class="math inline">\(\left(\frac{1-X_1}{2},\frac{1-X_2}{2},\frac{1-X_3}{2}\right)\)</span> are repartiția lui <span class="math inline">\((D_1,D_2,D_3)\)</span> condiționată de <span class="math inline">\(T\)</span>. Deduceți două metode de simulare a triunghiurilor: prin respingere (generăm <span class="math inline">\((D_1,D_2,D_3)\)</span> până când se formează un triunghi) și direct, prin transformarea de mai sus. Care este numărul mediu de uniforme necesare pentru un triunghi în fiecare dintre cele două metode?</p></li>
+<li><p>Folosind formula lui Heron, <span class="math inline">\(A^2=s(s-D_1)(s-D_2)(s-D_3)\)</span> cu <span class="math inline">\(s=\frac12\)</span>, și formula</p></li>
+</ol>
+<p><span class="math display">\[
+\iint_{\{u,v\ge0,\ u+v\le1\}}u^{p-1}v^{q-1}(1-u-v)^{r-1}\,du\,dv=\frac{\Gamma(p)\Gamma(q)\Gamma(r)}{\Gamma(p+q+r)},\qquad p,q,r&gt;0,
+\]</span></p>
+<p>calculați <span class="math inline">\(\mathbb{E}\left[A^2\mid T\right]\)</span> și <span class="math inline">\(\mathbb{E}[A\mid T]\)</span>. Estimați prin metoda Monte Carlo <span class="math inline">\(\mathbb{E}\left[A^2\mid T\right]\)</span>, <span class="math inline">\(\mathbb{E}[A\mid T]\)</span> și <span class="math inline">\(\mathbb{P}\left(A&gt;\frac{1}{40}\ \middle|\ T\right)\)</span> cu ambele metode de la punctul 5, folosind de fiecare dată același număr total de variabile uniforme (<span class="math inline">\(3\cdot10^5\)</span>). Estimați prin repetarea experimentului eroarea pătratică medie a estimatorilor și comparați eficiența celor două metode. Reprezentați grafic histograma ariei.</p>
 <ol start="7" type="1">
-<li><p>Implementați un cod <code>R</code> care să returneze pentru o valoare a lui <span class="math inline">\(n\)</span> (e.g.&nbsp;<span class="math inline">\(n = 10000\)</span>) valoarea estimatorului <span class="math inline">\(\hat{\delta}_n\)</span> și eroarea pătratică medie a lui <span class="math inline">\(\hat{\delta}_n\)</span>.</p></li>
-<li><p>Plecând de la aceste rezultate, putem spune că estimatorul <span class="math inline">\(\hat{\delta}_n\)</span> este mai bun decât estimatorul <span class="math inline">\(\hat{p}_n\)</span> în termeni de varianță? Dacă da, atunci arătați că are loc inegalitatea <span class="math inline">\(\operatorname{Var}\left[\widehat{\delta}_n\right] \leq \operatorname{Var}\left[\widehat{p}_n\right]\)</span></p></li>
+<li>Ce puteți spune despre probabilitatea ca cele trei bucăți să formeze un triunghi obtuzunghic? Justificați atât teoretic, cât și prin simulare.</li>
+</ol>
+<p>Ne întrebăm acum ce se întâmplă cu probabilitatea formării unui triunghi dacă cele două puncte de ruptură nu mai sunt alese simultan și independent (<em>procedura 1</em>, folosită până acum), ci succesiv, după una dintre următoarele două proceduri.</p>
+<ol start="8" type="1">
+<li><p><strong>Procedura 2.</strong> Alegem pentru început un punct de ruptură <span class="math inline">\(X\)</span> repartizat uniform <span class="math inline">\(\mathcal{U}([0,1])\)</span> și, dintre cele două segmente formate, îl alegem pe cel mai lung, pe care alegem un al doilea punct de ruptură <span class="math inline">\(Y\)</span>, repartizat uniform pe acest segment.</p>
+<ol type="a">
+<li><p>Plecând de la <span class="math inline">\(N=5000\)</span> de realizări independente ale cuplului <span class="math inline">\((X,Y)\)</span>, estimați probabilitatea ca cele trei bucăți obținute să formeze un triunghi. Găsiți această probabilitate teoretic și comparați-o cu estimarea obținută și cu probabilitatea <span class="math inline">\(p_3=\frac14\)</span> de la punctul 3.</p></li>
+<li><p>Pentru a ilustra grafic regiunea determinată de perechile care formează un triunghi, considerăm o variabilă aleatoare <span class="math inline">\(Z\)</span> repartizată uniform pe <span class="math inline">\([0,1]\)</span>, independentă de <span class="math inline">\(X\)</span>, și exprimăm lungimile celor trei bucăți în funcție de <span class="math inline">\(X\)</span> și <span class="math inline">\(Z\)</span>. Plecând de la <span class="math inline">\(5000\)</span> de realizări independente ale cuplului <span class="math inline">\((X,Z)\)</span>, reprezentați grafic, cu albastru, punctele <span class="math inline">\((X_i,Z_i)\)</span> din pătratul <span class="math inline">\([0,1]^2\)</span> care determină trei bucăți cu ajutorul cărora putem forma un triunghi și, cu roșu, pe celelalte.</p></li>
+</ol></li>
+<li><p><strong>Procedura 3.</strong> Alegem pentru început un punct de ruptură <span class="math inline">\(X\)</span> repartizat uniform <span class="math inline">\(\mathcal{U}([0,1])\)</span>, care împarte segmentul <span class="math inline">\([0,1]\)</span> în două. Aruncăm, independent, o monedă echilibrată și alegem, în funcție de rezultatul aruncării, segmentul din stânga (cap) sau pe cel din dreapta (pajură). Pe segmentul selectat alegem un al doilea punct de ruptură <span class="math inline">\(Y\)</span>, repartizat uniform pe acest segment. Reluați cerințele a. și b. de la punctul 8.</p></li>
 </ol>
 </section>
-<section id="metoda-2---variabile-antitetice" class="level3">
-<h3 class="anchored" data-anchor-id="metoda-2---variabile-antitetice">Metoda 2 - variabile antitetice</h3>
-<p>Metoda bazată pe <em>variabile antitetice</em> are ca scop propunerea unui estimator a cărui varianță este mai redusă decât cea a estimatorului Monte Carlo naiv. Metoda ține cont de simetria problemei. Astfel, dacă <span class="math inline">\(X\)</span> este o variabilă aleatoare (sau vector aleator), <span class="math inline">\(h:\mathbb{R}(\mathbb{R}^d)\to\mathbb{R}\)</span> o funcție măsurabilă iar scopul este de a estima <span class="math inline">\(\mathbb{E}[h(X)]\)</span> atunci dacă există o transformare măsurabilă <span class="math inline">\(T:\mathbb{R}(\mathbb{R}^d)\to\mathbb{R}(\mathbb{R}^d)\)</span> pentru care <span class="math inline">\(T(X)\)</span> are aceeași repartiție cu <span class="math inline">\(X\)</span> (<span class="math inline">\(T(X)\)</span> se numește variabilă antitetică pentru <span class="math inline">\(X\)</span>), estimatorul obținut prin metoda variabilelor antitetice este:</p>
-<p><span class="math display">\[
-\hat{\delta}_n^{A} = \frac{1}{n}\sum_{i=1}^{n}\frac{h(X_i) + h(T(X_i))}{2}
-\]</span></p>
-<p>unde <span class="math inline">\(X_1,\ldots,X_n\)</span> sunt variabile aleatoare i.i.d. cu repartiția lui <span class="math inline">\(X\)</span>. Se poate arăta cu ușurință că estimatorul astfel obținut este nedeplasat și are varianța mai mică decât a estimatorului Monte Carlo naiv dacă și numai dacă <span class="math inline">\(\operatorname{Cov}(h(X),h(T(X)))\leq 0\)</span><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. Pentru mai multe detalii referitoare la metoda variabilelor antitetice se poate consulta <span class="citation" data-cites="ross2022simulation">(<a href="#ref-ross2022simulation" role="doc-biblioref">Ross 2022</a>, capitolul 9)</span>.</p>
-<ol start="9" type="1">
-<li><p>Folosind metoda variabilelor antitetice, propuneți un estimator <span class="math inline">\(\hat{\delta}_n^{A}\)</span> a lui <span class="math inline">\(\delta\)</span>. Arătați că <span class="math inline">\(\operatorname{Var}\left[\hat{\delta}_n^{A}\right] \leq \operatorname{Var}\left[\hat{\delta}_n\right]\)</span>.</p></li>
-<li><p>Implementați în <code>R</code> un cod care să returneze pentru o valoare a lui <span class="math inline">\(n\)</span> (e.g.&nbsp;<span class="math inline">\(n = 10000\)</span>) valoarea estimatorului <span class="math inline">\(\hat{\delta}_n^{A}\)</span> și eroarea pătratică medie a lui <span class="math inline">\(\hat{\delta}_n^{A}\)</span>.</p></li>
+<section id="partea-iii---ruperea-în-punctele-unui-proces-poisson" class="level3">
+<h3 class="anchored" data-anchor-id="partea-iii---ruperea-în-punctele-unui-proces-poisson">Partea III - Ruperea în punctele unui proces Poisson</h3>
+<p>Fie <span class="math inline">\(\lambda&gt;0\)</span>, <span class="math inline">\((\tau_k)_{k\ge1}\)</span> variabile aleatoare i.i.d. <span class="math inline">\(\mathrm{Exp}(\lambda)\)</span>, <span class="math inline">\(T_k=\tau_1+\cdots+\tau_k\)</span> și <span class="math inline">\(N=\max\{k\ge0:\ T_k\le1\}\)</span> (cu <span class="math inline">\(T_0=0\)</span>). Punctele <span class="math inline">\(T_1&lt;\cdots&lt;T_N\)</span> din <span class="math inline">\([0,1]\)</span> formează un proces Poisson de intensitate <span class="math inline">\(\lambda\)</span> pe <span class="math inline">\([0,1]\)</span>; rupem segmentul în aceste puncte, obținând <span class="math inline">\(N+1\)</span> bucăți.</p>
+<ol start="10" type="1">
+<li><p>Arătați că <span class="math inline">\(N\sim\mathrm{Pois}(\lambda)\)</span> și că, știind <span class="math inline">\(N=m\ge1\)</span>, vectorul <span class="math inline">\((T_1,\ldots,T_m)\)</span> are densitatea <span class="math inline">\(m!\)</span> pe <span class="math inline">\(\{0&lt;t_1&lt;\cdots&lt;t_m&lt;1\}\)</span>, adică are aceeași repartiție ca statisticile de ordine ale unui eșantion de volum <span class="math inline">\(m\)</span> din <span class="math inline">\(\mathcal{U}([0,1])\)</span>. Scrieți o funcție <code>R</code> care simulează punctele procesului (cu <span class="math inline">\(\tau_k=-\frac1\lambda\ln V_k\)</span>, <span class="math inline">\(V_k\sim\mathcal{U}([0,1])\)</span>) și verificați prin simulare cele două afirmații (de exemplu pentru <span class="math inline">\(\lambda=5\)</span>: diagrama frecvențelor lui <span class="math inline">\(N\)</span> comparată cu <span class="math inline">\(\mathrm{Pois}(5)\)</span>, histograma lui <span class="math inline">\(T_1\)</span> știind <span class="math inline">\(N=3\)</span> comparată cu densitatea <span class="math inline">\(\mathcal{B}e(1,3)\)</span>).</p></li>
+<li><p>Folosind punctele 3 și 10, arătați că probabilitatea ca bucățile obținute să formeze un poligon este</p></li>
 </ol>
+<p><span class="math display">\[
+\pi(\lambda)=1-e^{-\lambda/2}\left(1+\frac\lambda2\right).
+\]</span></p>
+<p>Verificați formula prin simulare pentru <span class="math inline">\(\lambda\in\{1,2,\ldots,10\}\)</span> și reprezentați grafic rezultatele. Calculați și estimați numărul mediu de bucăți.</p>
 </section>
-<section id="metoda-3---variabile-de-control" class="level3">
-<h3 class="anchored" data-anchor-id="metoda-3---variabile-de-control">Metoda 3 - variabile de control</h3>
-<p>O altă metodă de reducere a varianței unui estimator este metoda bazată pe o <em>variabilă de control</em>. Metoda presupune găsirea unei funcții <span class="math inline">\(g\)</span> mai <em>simplă</em> astfel încât <span class="math inline">\(f\approx g\)</span> și pentru care să putem calcula analitic <span class="math inline">\(\mathbb{E}[g(X)]\)</span>. Astfel, dacă <span class="math inline">\(g:\mathbb{R}(\mathbb{R}^d)\to\mathbb{R}\)</span> este o funcție măsurabilă pentru care <span class="math inline">\(\mathbb{E}[g(X)]=m\)</span> este ușor de calculat și <span class="math inline">\(\operatorname{Var}(g(X))&lt;\infty\)</span> atunci definim estimatorul obținut prin metoda variabilei de control ca fiind</p>
-<p><span class="math display">\[
-\widehat{\delta}_n(b)=\frac{1}{n} \sum_{i=1}^n\left[h\left(X_i\right)-b\left(g\left(X_i\right)-m\right)\right]
-\]</span></p>
-<p>unde <span class="math inline">\(X_1,\ldots,X_n\)</span> sunt variabile aleatoare i.i.d. cu repartiția lui <span class="math inline">\(X\)</span>, iar <span class="math inline">\(b\)</span> este un parametru real. Se poate arăta cu ușurință că estimatorul obținut este nedeplasat și are varianța mai mică decât a estimatorului Monte Carlo clasic dacă variabilele <span class="math inline">\(h(X)\)</span> și <span class="math inline">\(g(X)\)</span> sunt necorelate. Pentru mai multe detalii referitoare la metoda variabilelor antitetice se poate consulta <span class="citation" data-cites="ross2022simulation">(<a href="#ref-ross2022simulation" role="doc-biblioref">Ross 2022</a>, capitolul 9)</span>.</p>
-<p>Notăm cu <span class="math inline">\(x_{p}\)</span> cuantila de ordin <span class="math inline">\(p\)</span> a repartiției variabilei aleatoare <span class="math inline">\(X\)</span> și definim funcțiile <span class="math inline">\(h_1, h_2:\mathbb{R}\to\mathbb{R}\)</span> prin <span class="math inline">\(h_1(y) = y\)</span> și respectiv <span class="math inline">\(h_2(y) = \mathbb{1}_{\left\{y \geq t-x_p\right\}}\)</span>. În cele ce urmează considerăm <span class="math inline">\(p = 0.6\)</span>.</p>
-<ol start="11" type="1">
-<li><p>Între <span class="math inline">\(h_1\)</span> și <span class="math inline">\(h_2\)</span> ce funcție este de preferat pentru a reduce varianța estimatorului <span class="math inline">\(\hat{\delta}_n\)</span> prin intermediul metodei variabilei de control? Notăm acest estimator cu <span class="math inline">\(\hat{\delta}_n^{c}\)</span>.</p></li>
-<li><p>Implementați un cod <code>R</code> care să returneze pentru o valoare a lui <span class="math inline">\(n\)</span> (e.g.&nbsp;<span class="math inline">\(n = 10000\)</span>) valoarea estimatorului <span class="math inline">\(\hat{\delta}_n^{c}\)</span> și eroarea pătratică medie a lui <span class="math inline">\(\hat{\delta}_n^{c}\)</span>.</p></li>
+<section id="partea-iv---puncte-aleatoare-în-disc-și-acul-lui-buffon" class="level3">
+<h3 class="anchored" data-anchor-id="partea-iv---puncte-aleatoare-în-disc-și-acul-lui-buffon">Partea IV - Puncte aleatoare în disc și acul lui Buffon</h3>
+<ol start="12" type="1">
+<li><p>Fie <span class="math inline">\((V_1,V_2)\)</span> uniform pe pătratul <span class="math inline">\([0,1]^2\)</span>. Arătați că, știind <span class="math inline">\(V_1^2+V_2^2\le1\)</span>, punctul <span class="math inline">\((V_1,V_2)\)</span> este uniform pe sfertul de disc <span class="math inline">\(Q=\{v_1,v_2\ge0,\ v_1^2+v_2^2\le1\}\)</span> și că, în coordonate polare <span class="math inline">\((R,\Theta)\)</span>, variabilele <span class="math inline">\(R\)</span> și <span class="math inline">\(\Theta\)</span> sunt independente, cu <span class="math inline">\(\Theta\sim\mathcal{U}\left([0,\frac\pi2]\right)\)</span> și <span class="math inline">\(R\)</span> de densitate <span class="math inline">\(2r\)</span> pe <span class="math inline">\([0,1]\)</span>. Care este probabilitatea de acceptare? Deduceți o metodă de simulare a lui <span class="math inline">\(\sin\Theta\)</span> (și a lui <span class="math inline">\(\cos\Theta\)</span>) care <strong>nu folosește</strong> valoarea lui <span class="math inline">\(\pi\)</span> și nici funcțiile trigonometrice, precum și o metodă de simulare a unui punct uniform în <span class="math inline">\(Q\)</span> care nu folosește respingerea.</p></li>
+<li><p><strong>Acul lui Buffon.</strong> Pe un plan sunt trasate drepte paralele la distanța <span class="math inline">\(d\)</span> una de alta; aruncăm la întâmplare un ac de lungime <span class="math inline">\(\ell\le d\)</span>. Notăm cu <span class="math inline">\(X\)</span> distanța de la mijlocul acului la cea mai apropiată dreaptă și cu <span class="math inline">\(\Theta\)</span> unghiul ascuțit dintre ac și direcția dreptelor; presupunem <span class="math inline">\(X\sim\mathcal{U}\left([0,\frac d2]\right)\)</span> și <span class="math inline">\(\Theta\sim\mathcal{U}\left([0,\frac\pi2]\right)\)</span> independente. Arătați că probabilitatea ca acul să intersecteze o dreaptă este <span class="math inline">\(p=\frac{2\ell}{\pi d}\)</span>. Simulați aruncarea acului folosind metoda de la punctul 12 pentru <span class="math inline">\(\sin\Theta\)</span> (deci fără a folosi <span class="math inline">\(\pi\)</span>) și construiți un estimator <span class="math inline">\(\hat\pi_n^{B}\)</span> al lui <span class="math inline">\(\pi\)</span> pe baza a <span class="math inline">\(n\)</span> aruncări. Reprezentați grafic evoluția lui <span class="math inline">\(\hat\pi_n^{B}\)</span> în funcție de <span class="math inline">\(n\)</span> (pentru câteva traiectorii) și justificați convergența.</p></li>
+<li><p>În simularea de la punctul 13, rata de acceptare a algoritmului de respingere de la punctul 12 dă un al doilea estimator al lui <span class="math inline">\(\pi\)</span>, <span class="math inline">\(\hat\pi_n^{Q}=4\cdot\frac{\text{numărul de puncte acceptate}}{\text{numărul de puncte propuse}}\)</span>. Comparați prin simulare (pentru <span class="math inline">\(\ell=d=1\)</span> și <span class="math inline">\(n\in\{10^2,10^3,10^4\}\)</span> aruncări) erorile pătratice medii ale celor doi estimatori. Care este mai precis? (<em>Opțional:</em> calculați varianțele lor asimptotice cu ajutorul teoremei limită centrale și al metodei delta.)</p></li>
+<li><p>Pe baza rezultatelor obținute în proiect, comentați avantajele și dezavantajele metodelor de simulare folosite (statistici de ordine, normalizarea unor variabile exponențiale, respingere, transformări directe, alegerea succesivă a punctelor de ruptură, metoda inversă, procesul Poisson), din punctul de vedere al corectitudinii, al costului (numărul de variabile uniforme și timpul de execuție) și al ușurinței de implementare.</p></li>
 </ol>
-<p>Pentru un șir <span class="math inline">\(\left(Y_k\right)_{k \geq 1}\)</span> de variabile aleatoare i.i.d. din repartiția <span class="math inline">\(f_Y\)</span>, ne propunem să construim cel mai bun estimator de forma</p>
-<p><span class="math display">\[
-\widehat{\delta}_n(\beta)=1-\frac{1}{n} \sum_{k=1}^n\left[F\left(t-Y_k\right)-&lt;\beta,\binom{Y_k-\mathbb{E}[Y]}{\mathbb{1}_{\left\{Y_k \geq t-x_p\right\}}-\mathbb{P}\left[Y \geq t-x_p\right]}&gt;\right], \quad \text { cu } \quad \beta=\binom{\beta_1}{\beta_2} \in \mathbb{R}^2
-\]</span></p>
-<p>unde <span class="math inline">\(&lt;\cdot,\cdot&gt;\)</span> este produsul scalar din <span class="math inline">\(\mathbb{R}^2\)</span>, i.e.&nbsp;<span class="math inline">\(&lt;u,v&gt;=u^{\intercal} v\)</span>.</p>
-<ol start="13" type="1">
-<li>Arătați că</li>
-</ol>
-<p><span class="math display">\[
-\operatorname{Var}\left[\widehat{\delta}_n(\beta)\right]=\operatorname{Var}\left[\widehat{\delta}_n\right]-\frac{1}{n}(2&lt;\beta, C&gt;-&lt;\beta, \Sigma \beta&gt;)
-\]</span></p>
-<p>unde</p>
-<p><span class="math display">\[
-C=\binom{\operatorname{Cov}[F_X(t-Y), Y]}{\operatorname{Cov}\left[F_X(t-Y), \mathbb{1}_{\left\{Y \geq t-x_p\right\}}\right]} \quad \text { și } \quad \Sigma=\left(\begin{array}{cc}
-\operatorname{Var}[Y] &amp; \operatorname{Cov}\left[Y, \mathbb{1}_{\left\{Y \geq t-x_p\right\}}\right] \\
-\operatorname{Cov}\left[Y, \mathbb{1}_{\left\{Y \geq t-x_p\right\}}\right] &amp; \operatorname{Var}\left[\mathbb{1}_{\left\{Y \geq t-x_p\right\}}\right]
-\end{array}\right) .
-\]</span></p>
-<ol start="14" type="1">
-<li><p>Calculați explicit <span class="math inline">\(\Sigma\)</span> și verificați dacă este inversabilă.</p></li>
-<li><p>Demonstrați că</p></li>
-</ol>
-<p><span class="math display">\[
-\beta^{\star}=\underset{\beta \in \mathbb{R}^2}{\operatorname{argmin}} \operatorname{Var}\left[\widehat{\delta}_n(\beta)\right]=\Sigma^{-1} C \quad \text { și } \quad \operatorname{Var}\left[\widehat{\delta}_n\left(\beta^{\star}\right)\right] \leq \operatorname{Var}\left[\widehat{\delta}_n\right] .
-\]</span></p>
-<ol start="16" type="1">
-<li>Implementați un cod <code>R</code> care să returneze pentru o valoare a lui <span class="math inline">\(n\)</span> (e.g.&nbsp;<span class="math inline">\(n = 10000\)</span>) valoarea estimatorului <span class="math inline">\(\widehat{\delta}_n(\beta^{\star})\)</span> și eroarea pătratică medie a lui <span class="math inline">\(\widehat{\delta}_n(\beta^{\star})\)</span>.</li>
-</ol>
-</section>
-<section id="metoda-4" class="level3">
-<h3 class="anchored" data-anchor-id="metoda-4">Metoda 4</h3>
-<ol start="17" type="1">
-<li>Fie <span class="math inline">\(h\in L^2([0,1])\)</span>. Arătați că pentru un șir <span class="math inline">\(\left(U_k\right)_{k \geq 1}\)</span> de variabile aleatoare i.i.d repartizate <span class="math inline">\(\mathcal{U}([0,1])\)</span> are loc relația</li>
-</ol>
-<p><span class="math display">\[
-\operatorname{Var}\left[\frac{1}{n} \sum_{k=1}^n h\left(\frac{k-1+U_k}{n}\right)\right] \leq \operatorname{Var}\left[\frac{1}{n} \sum_{k=1}^n h\left(U_k\right)\right]
-\]</span></p>
-<ol start="18" type="1">
-<li><p>Deduceți un estimator <span class="math inline">\(\widehat{\Delta}_n\)</span> a lui <span class="math inline">\(\delta\)</span>. Cum puteți interpreta acest estimator?</p></li>
-<li><p>Implementați un cod <code>R</code> care să returneze pentru o valoare a lui <span class="math inline">\(n\)</span> (e.g.&nbsp;<span class="math inline">\(n = 10000\)</span>) valoarea estimatorului <span class="math inline">\(\widehat{\Delta}_n\)</span> și eroarea pătratică medie a lui <span class="math inline">\(\widehat{\Delta}_n\)</span>.</p></li>
-<li><p>Comparați eficacitatea relativă a estimatorilor lui <span class="math inline">\(\delta\)</span> propuși în punctele anterioare.</p></li>
-</ol>
+<p>Pentru metodele de simulare și pentru problemele de probabilități geometrice se pot consulta <span class="citation" data-cites="ross2022simulation">(<a href="#ref-ross2022simulation" role="doc-biblioref">Ross 2022</a>)</span> și <span class="citation" data-cites="devroye1986">(<a href="#ref-devroye1986" role="doc-biblioref">Devroye 1986</a>)</span>.</p>
 </section>
 </section>
 <section id="referințe" class="level2">
@@ -554,17 +552,14 @@ C=\binom{\operatorname{Cov}[F_X(t-Y), Y]}{\operatorname{Cov}\left[F_X(t-Y), \mat
 
 </section>
 
-
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Referințe</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-devroye1986" class="csl-entry" role="listitem">
+Devroye, Luc. 1986. <em>Non-Uniform Random Variate Generation</em>. Springer.
+</div>
 <div id="ref-ross2022simulation" class="csl-entry" role="listitem">
 Ross, Sheldon M. 2022. <em>Simulation</em>. Academic press.
 </div>
-</div></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Note de subsol</h2>
-
-<ol>
-<li id="fn1"><p>Atenție la volumul eșantionului: dacă <span class="math inline">\(\bar{\delta}_n\)</span> este estimatorul Monte Carlo clasic a lui <span class="math inline">\(\delta\)</span> atunci <span class="math inline">\(\operatorname{Cov}[h(X), h(T(X))]&lt;0 \quad \Longleftrightarrow \quad \operatorname{Var}\left[\widehat{\delta}_n\right]&lt;\frac{1}{2} \operatorname{Var}\left[\bar{\delta}_n\right]=\operatorname{Var}\left[\bar{\delta}_{2 n}\right].\)</span><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section></div></main> <!-- /main -->
+</div></section></div></main> <!-- /main -->
 <!-- Buton „Înapoi sus”: apare după ce pagina a fost derulată -->
 <button id="curs-to-top" type="button" aria-label="Înapoi la începutul paginii" title="Înapoi sus">
   <i class="bi bi-arrow-up"></i>
@@ -657,7 +652,7 @@ Ross, Sheldon M. 2022. <em>Simulation</em>. Academic press.
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/AlexAmarioarei\.github\.io\/curs-stat-fmi\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -998,6 +993,38 @@ Ross, Sheldon M. 2022. <em>Simulation</em>. Academic press.
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

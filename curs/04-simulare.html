@@ -225,10 +225,8 @@ window.Quarto = {
 <link rel="stylesheet" href="../css/site_style.css">
 <meta property="og:title" content="Cursul 4. Simulare: metoda Monte Carlo, metoda inversă, metoda respingerii, transformări – Curs&nbsp;Statistică 2026-2027">
 <meta property="og:description" content="">
-<meta property="og:image" content="https://AlexAmarioarei.github.io/curs-stat-fmi/curs/04-simulare_files/figure-html/fig-k04-pi-1.png">
+<meta property="og:image" content="04-simulare_files/figure-html/fig-k04-pi-1.png">
 <meta property="og:site_name" content="Curs&nbsp;Statistică 2026-2027">
-<meta property="og:image:height" content="403">
-<meta property="og:image:width" content="864">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light">
@@ -302,6 +300,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/08-metoda-momentelor.html">
  <span class="dropdown-text">Cursul 8 — Metoda momentelor</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/09-verosimilitate-maxima.html">
+ <span class="dropdown-text">Cursul 9 — Metoda verosimilității maxime</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Appendix/Appendix_A.html">
@@ -350,6 +352,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../laborator_nosols/08-statistici-ordine.html">
  <span class="dropdown-text">Seminarul 8 — Statistici de ordine, funcția de repartiție empirică, cuantile empirice. Metoda Delta (fișă de lucru)</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/09-proprietati-estimatori.html">
+ <span class="dropdown-text">Seminarul 9 — Proprietăți ale estimatorilor. Suficiență. Metoda bootstrap (fișă de lucru)</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -360,9 +366,9 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-proiect-de-laborator">    
         <li>
-    <a class="dropdown-item" href="../proiect/proiect_gol.html"><i class="bi bi-gear" role="img">
+    <a class="dropdown-item" href="../proiect/proiect_301.html"><i class="bi bi-gear" role="img">
 </i> 
- <span class="dropdown-text">Proiect</span></a>
+ <span class="dropdown-text">Proiect grupa 301</span></a>
   </li>  
     </ul>
   </li>
@@ -404,6 +410,9 @@ window.Quarto = {
         </a>
     </div>
   </nav>
+  <div id="quarto-announcement" data-announcement-id="706998c02f949854c68085b2c2808715" class="alert alert-info hidden"><i class="bi bi-calendar-check quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>Noutăți!</strong> A fost adăugat <a href="../proiect/proiect_301.html">proiectul de laborator</a> de la grupa 301.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -473,6 +482,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/08-metoda-momentelor.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">8. Metoda momentelor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/09-verosimilitate-maxima.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9. Metoda verosimilității maxime</span></a>
   </div>
 </li>
       </ul>
@@ -2161,7 +2176,7 @@ Robert, Christian P., and George Casella. 2004. <em>Monte Carlo Statistical Meth
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/AlexAmarioarei\.github\.io\/curs-stat-fmi\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

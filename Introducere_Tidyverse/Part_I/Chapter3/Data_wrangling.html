@@ -229,10 +229,8 @@ window.Quarto = {
 <link rel="stylesheet" href="../../../css/site_style.css">
 <meta property="og:title" content="Curs&nbsp;Statistică 2026-2027">
 <meta property="og:description" content="">
-<meta property="og:image" content="https://AlexAmarioarei.github.io/curs-stat-fmi/Introducere_Tidyverse/images/tidy/tidy-1.png">
+<meta property="og:image" content="../../images/tidy/tidy-1.png">
 <meta property="og:site_name" content="Curs&nbsp;Statistică 2026-2027">
-<meta property="og:image:height" content="600">
-<meta property="og:image:width" content="1920">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light">
@@ -306,6 +304,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../../../curs/08-metoda-momentelor.html">
  <span class="dropdown-text">Cursul 8 — Metoda momentelor</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../../curs/09-verosimilitate-maxima.html">
+ <span class="dropdown-text">Cursul 9 — Metoda verosimilității maxime</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../../../Appendix/Appendix_A.html">
@@ -354,6 +356,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../../../laborator_nosols/08-statistici-ordine.html">
  <span class="dropdown-text">Seminarul 8 — Statistici de ordine, funcția de repartiție empirică, cuantile empirice. Metoda Delta (fișă de lucru)</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../../laborator_nosols/09-proprietati-estimatori.html">
+ <span class="dropdown-text">Seminarul 9 — Proprietăți ale estimatorilor. Suficiență. Metoda bootstrap (fișă de lucru)</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -364,9 +370,9 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-proiect-de-laborator">    
         <li>
-    <a class="dropdown-item" href="../../../proiect/proiect_gol.html"><i class="bi bi-gear" role="img">
+    <a class="dropdown-item" href="../../../proiect/proiect_301.html"><i class="bi bi-gear" role="img">
 </i> 
- <span class="dropdown-text">Proiect</span></a>
+ <span class="dropdown-text">Proiect grupa 301</span></a>
   </li>  
     </ul>
   </li>
@@ -408,6 +414,9 @@ window.Quarto = {
         </a>
     </div>
   </nav>
+  <div id="quarto-announcement" data-announcement-id="706998c02f949854c68085b2c2808715" class="alert alert-info hidden"><i class="bi bi-calendar-check quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>Noutăți!</strong> A fost adăugat <a href="../../../proiect/proiect_301.html">proiectul de laborator</a> de la grupa 301.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -1776,7 +1785,7 @@ Tabelul&nbsp;4: Tabelul rescris sub forma a două tabele.
 <div aria-describedby="tbl-data-wrangling-tab4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="tbl-data-wrangling-tab4" style="flex-basis: 50.0%;justify-content: center;">
-<div id="tbl-data-wrangling-tab4-1" class="table quarto-float quarto-figure quarto-figure-center anchored" data-quarto-postprocess="true" style="margin-left: auto; margin-right: auto;">
+<div id="tbl-data-wrangling-tab4-1" class="table quarto-float quarto-figure quarto-figure-center anchored" style="margin-left: auto; margin-right: auto;" data-quarto-postprocess="true">
 <figure class="quarto-float quarto-subfloat-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-tbl" id="tbl-data-wrangling-tab4-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) Tabelul rescris care conține doar populația.
@@ -1818,7 +1827,7 @@ Tabelul&nbsp;4: Tabelul rescris sub forma a două tabele.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="tbl-data-wrangling-tab4" style="flex-basis: 50.0%;justify-content: center;">
-<div id="tbl-data-wrangling-tab4-2" class="table quarto-float quarto-figure quarto-figure-center anchored" data-quarto-postprocess="true" style="margin-left: auto; margin-right: auto;">
+<div id="tbl-data-wrangling-tab4-2" class="table quarto-float quarto-figure quarto-figure-center anchored" style="margin-left: auto; margin-right: auto;" data-quarto-postprocess="true">
 <figure class="quarto-float quarto-subfloat-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-tbl" id="tbl-data-wrangling-tab4-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) Tabelul rescris care conține doar durata de viață.
@@ -1871,7 +1880,7 @@ Tabelul&nbsp;4: Tabelul rescris sub forma a două tabele.
 </ul>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-tidy-p1-c3-fig1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" data-fig-align="center">
+<div id="fig-tidy-p1-c3-fig1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tidy-p1-c3-fig1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../../images/tidy/tidy-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1: Ilustrarea principiului de date tidy conform [@Wickham2014]"><img src="../../images/tidy/tidy-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" data-fig-pos="H" width="960"></a>
@@ -2131,7 +2140,7 @@ Tabelul&nbsp;6: Cele două seturi de date de test
 <div aria-describedby="tbl-data-wrangling-tab6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="tbl-data-wrangling-tab6" style="flex-basis: 50.0%;justify-content: center;">
-<div id="tbl-data-wrangling-tab6-1" class="table quarto-float quarto-figure quarto-figure-center anchored" data-quarto-postprocess="true" style="margin-left: auto; margin-right: auto;">
+<div id="tbl-data-wrangling-tab6-1" class="table quarto-float quarto-figure quarto-figure-center anchored" style="margin-left: auto; margin-right: auto;" data-quarto-postprocess="true">
 <figure class="quarto-float quarto-subfloat-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-tbl" id="tbl-data-wrangling-tab6-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) Setul de date `df_x`
@@ -2183,7 +2192,7 @@ Tabelul&nbsp;6: Cele două seturi de date de test
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="tbl-data-wrangling-tab6" style="flex-basis: 50.0%;justify-content: center;">
-<div id="tbl-data-wrangling-tab6-2" class="table quarto-float quarto-figure quarto-figure-center anchored" data-quarto-postprocess="true" style="margin-left: auto; margin-right: auto;">
+<div id="tbl-data-wrangling-tab6-2" class="table quarto-float quarto-figure quarto-figure-center anchored" style="margin-left: auto; margin-right: auto;" data-quarto-postprocess="true">
 <figure class="quarto-float quarto-subfloat-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-tbl" id="tbl-data-wrangling-tab6-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) Setul de date `df_y`
@@ -3000,7 +3009,7 @@ Wickham, Hadley, and Lionel Henry. 2020. <em>Tidyr: Tidy Messy Data</em>. <a hre
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/AlexAmarioarei\.github\.io\/curs-stat-fmi\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

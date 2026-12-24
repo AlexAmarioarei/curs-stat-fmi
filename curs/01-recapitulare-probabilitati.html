@@ -224,10 +224,8 @@ window.Quarto = {
 <link rel="stylesheet" href="../css/site_style.css">
 <meta property="og:title" content="Cursul 1. Noțiuni fundamentale de probabilități (recapitulare) – Curs&nbsp;Statistică 2026-2027">
 <meta property="og:description" content="">
-<meta property="og:image" content="https://AlexAmarioarei.github.io/curs-stat-fmi/curs/01-recapitulare-probabilitati_files/figure-html/fig-k01-transf-neinj-1.png">
+<meta property="og:image" content="01-recapitulare-probabilitati_files/figure-html/fig-k01-transf-neinj-1.png">
 <meta property="og:site_name" content="Curs&nbsp;Statistică 2026-2027">
-<meta property="og:image:height" content="302">
-<meta property="og:image:width" content="864">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light">
@@ -301,6 +299,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/08-metoda-momentelor.html">
  <span class="dropdown-text">Cursul 8 — Metoda momentelor</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/09-verosimilitate-maxima.html">
+ <span class="dropdown-text">Cursul 9 — Metoda verosimilității maxime</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Appendix/Appendix_A.html">
@@ -349,6 +351,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../laborator_nosols/08-statistici-ordine.html">
  <span class="dropdown-text">Seminarul 8 — Statistici de ordine, funcția de repartiție empirică, cuantile empirice. Metoda Delta (fișă de lucru)</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/09-proprietati-estimatori.html">
+ <span class="dropdown-text">Seminarul 9 — Proprietăți ale estimatorilor. Suficiență. Metoda bootstrap (fișă de lucru)</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -359,9 +365,9 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-proiect-de-laborator">    
         <li>
-    <a class="dropdown-item" href="../proiect/proiect_gol.html"><i class="bi bi-gear" role="img">
+    <a class="dropdown-item" href="../proiect/proiect_301.html"><i class="bi bi-gear" role="img">
 </i> 
- <span class="dropdown-text">Proiect</span></a>
+ <span class="dropdown-text">Proiect grupa 301</span></a>
   </li>  
     </ul>
   </li>
@@ -403,6 +409,9 @@ window.Quarto = {
         </a>
     </div>
   </nav>
+  <div id="quarto-announcement" data-announcement-id="706998c02f949854c68085b2c2808715" class="alert alert-info hidden"><i class="bi bi-calendar-check quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>Noutăți!</strong> A fost adăugat <a href="../proiect/proiect_301.html">proiectul de laborator</a> de la grupa 301.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -472,6 +481,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/08-metoda-momentelor.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">8. Metoda momentelor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/09-verosimilitate-maxima.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9. Metoda verosimilității maxime</span></a>
   </div>
 </li>
       </ul>
@@ -2056,7 +2071,7 @@ f_U(u)=\int f(u,v)\dd v=a(u)\int b(v)\dd v=c_b\,a(u),\qquad f_V(v)=\int f(u,v)\d
 </ol>
 <p><span class="curs-qed">■</span></p>
 </div>
-<p>Vezi și <span class="citation" data-cites="jacod2004 hogg2019">(<a href="#ref-jacod2004" role="doc-biblioref">Jacod and Protter 2004</a>, cap. 12; <a href="#ref-hogg2019" role="doc-biblioref">Hogg et al. 2019, sec. 2.4</a>)</span>. Punctul (c) permite citirea independenței direct din forma densității comune, care trebuie să fie un produs <strong>pe tot spațiul</strong> (indicatorii domeniilor fac parte din factori): în Exemplul <a href="#box-ex-k01-vector-ex" class="curs-ref">25</a>(a), <span class="math inline">\(f(x,y)=\Ind_{[0,1]}(x)\cdot\frac12\Ind_{[0,2]}(y)\)</span>, deci <span class="math inline">\(X\)</span> și <span class="math inline">\(Y\)</span> sunt independente; în (b) nu sunt, deoarece <span class="math inline">\(\PP(X\le0.3,\ Y&gt;0.6)=0\ne\PP(X\le0.3)\,\PP(Y&gt;0.6)\)</span>. Din (b), <strong>densitatea comună a unui eșantion</strong> <span class="math inline">\(X_1,\dots,X_n\)</span> i.i.d. cu densitatea <span class="math inline">\(f\)</span> este <span class="math inline">\(\prod_{i=1}^nf(x_i)\)</span>; de exemplu, pentru o populație <span class="math inline">\(\Exp(\lambda)\)</span>, <span class="math inline">\(\lambda^ne^{-\lambda\sum_ix_i}\)</span> pe <span class="math inline">\((0,\infty)^n\)</span>. Această formulă stă la baza metodei verosimilității maxime (Cursul 9).</p>
+<p>Vezi și <span class="citation" data-cites="jacod2004 hogg2019">(<a href="#ref-jacod2004" role="doc-biblioref">Jacod and Protter 2004</a>, cap. 12; <a href="#ref-hogg2019" role="doc-biblioref">Hogg et al. 2019, sec. 2.4</a>)</span>. Punctul (c) permite citirea independenței direct din forma densității comune, care trebuie să fie un produs <strong>pe tot spațiul</strong> (indicatorii domeniilor fac parte din factori): în Exemplul <a href="#box-ex-k01-vector-ex" class="curs-ref">25</a>(a), <span class="math inline">\(f(x,y)=\Ind_{[0,1]}(x)\cdot\frac12\Ind_{[0,2]}(y)\)</span>, deci <span class="math inline">\(X\)</span> și <span class="math inline">\(Y\)</span> sunt independente; în (b) nu sunt, deoarece <span class="math inline">\(\PP(X\le0.3,\ Y&gt;0.6)=0\ne\PP(X\le0.3)\,\PP(Y&gt;0.6)\)</span>. Din (b), <strong>densitatea comună a unui eșantion</strong> <span class="math inline">\(X_1,\dots,X_n\)</span> i.i.d. cu densitatea <span class="math inline">\(f\)</span> este <span class="math inline">\(\prod_{i=1}^nf(x_i)\)</span>; de exemplu, pentru o populație <span class="math inline">\(\Exp(\lambda)\)</span>, <span class="math inline">\(\lambda^ne^{-\lambda\sum_ix_i}\)</span> pe <span class="math inline">\((0,\infty)^n\)</span>. Această formulă stă la baza metodei verosimilității maxime (<a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a>).</p>
 <div id="box-prop-k01-functii-indep" class="curs-box propozitie">
 <div class="curs-box-title">
 <span class="curs-box-label">Propoziția 39</span> <span class="curs-box-name">(Funcții de variabile independente)</span>
@@ -3648,7 +3663,7 @@ Vaart, Aad W. van der. 1998. <em>Asymptotic Statistics</em>. Cambridge Universit
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/AlexAmarioarei\.github\.io\/curs-stat-fmi\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

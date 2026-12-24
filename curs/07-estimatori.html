@@ -225,10 +225,8 @@ window.Quarto = {
 <link rel="stylesheet" href="../css/site_style.css">
 <meta property="og:title" content="Cursul 7. Estimatori și proprietățile lor – Curs&nbsp;Statistică 2026-2027">
 <meta property="og:description" content="">
-<meta property="og:image" content="https://AlexAmarioarei.github.io/curs-stat-fmi/curs/07-estimatori_files/figure-html/fig-k07-trei-1.png">
+<meta property="og:image" content="07-estimatori_files/figure-html/fig-k07-trei-1.png">
 <meta property="og:site_name" content="Curs&nbsp;Statistică 2026-2027">
-<meta property="og:image:height" content="302">
-<meta property="og:image:width" content="864">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light">
@@ -302,6 +300,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/08-metoda-momentelor.html">
  <span class="dropdown-text">Cursul 8 — Metoda momentelor</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/09-verosimilitate-maxima.html">
+ <span class="dropdown-text">Cursul 9 — Metoda verosimilității maxime</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Appendix/Appendix_A.html">
@@ -350,6 +352,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../laborator_nosols/08-statistici-ordine.html">
  <span class="dropdown-text">Seminarul 8 — Statistici de ordine, funcția de repartiție empirică, cuantile empirice. Metoda Delta (fișă de lucru)</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/09-proprietati-estimatori.html">
+ <span class="dropdown-text">Seminarul 9 — Proprietăți ale estimatorilor. Suficiență. Metoda bootstrap (fișă de lucru)</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -360,9 +366,9 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-proiect-de-laborator">    
         <li>
-    <a class="dropdown-item" href="../proiect/proiect_gol.html"><i class="bi bi-gear" role="img">
+    <a class="dropdown-item" href="../proiect/proiect_301.html"><i class="bi bi-gear" role="img">
 </i> 
- <span class="dropdown-text">Proiect</span></a>
+ <span class="dropdown-text">Proiect grupa 301</span></a>
   </li>  
     </ul>
   </li>
@@ -404,6 +410,9 @@ window.Quarto = {
         </a>
     </div>
   </nav>
+  <div id="quarto-announcement" data-announcement-id="706998c02f949854c68085b2c2808715" class="alert alert-info hidden"><i class="bi bi-calendar-check quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>Noutăți!</strong> A fost adăugat <a href="../proiect/proiect_301.html">proiectul de laborator</a> de la grupa 301.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -473,6 +482,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/08-metoda-momentelor.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">8. Metoda momentelor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/09-verosimilitate-maxima.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9. Metoda verosimilității maxime</span></a>
   </div>
 </li>
       </ul>
@@ -563,7 +578,7 @@ window.Quarto = {
 Planul cursului
 </div>
 <div class="curs-box-body">
-<p>Cu acest curs începem <strong>estimarea punctuală</strong>. Până acum am studiat statisticile de eșantion ca variabile aleatoare, cu repartițiile lor de eșantionare (<a href="02-statistica-inferentiala.html" class="curs-ref">Cursul 2</a>, <a href="05-esantionare-normala.html" class="curs-ref">Cursul 5</a>, <a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a>). Acum întoarcem problema: pornind de la un eșantion dintr-o populație <span class="math inline">\(F_\theta\)</span> al cărei parametru <span class="math inline">\(\theta\)</span> este necunoscut, vrem să <strong>aproximăm</strong> <span class="math inline">\(\theta\)</span> printr-o funcție de eșantion și să spunem <strong>cât de bună</strong> este aproximarea. Pentru același parametru există de regulă mulți candidați, deci avem nevoie de criterii de calitate. Construcția efectivă a estimatorilor (metoda momentelor, metoda verosimilității maxime) face obiectul cursurilor următoare (<a href="08-metoda-momentelor.html" class="curs-ref">Cursul 8</a>, Cursul 9); azi stabilim <strong>criteriile</strong> după care îi vom judeca și arătăm cum poate fi <strong>îmbunătățit</strong> un estimator dat.</p>
+<p>Cu acest curs începem <strong>estimarea punctuală</strong>. Până acum am studiat statisticile de eșantion ca variabile aleatoare, cu repartițiile lor de eșantionare (<a href="02-statistica-inferentiala.html" class="curs-ref">Cursul 2</a>, <a href="05-esantionare-normala.html" class="curs-ref">Cursul 5</a>, <a href="06-statistici-ordine.html" class="curs-ref">Cursul 6</a>). Acum întoarcem problema: pornind de la un eșantion dintr-o populație <span class="math inline">\(F_\theta\)</span> al cărei parametru <span class="math inline">\(\theta\)</span> este necunoscut, vrem să <strong>aproximăm</strong> <span class="math inline">\(\theta\)</span> printr-o funcție de eșantion și să spunem <strong>cât de bună</strong> este aproximarea. Pentru același parametru există de regulă mulți candidați, deci avem nevoie de criterii de calitate. Construcția efectivă a estimatorilor (metoda momentelor, metoda verosimilității maxime) face obiectul cursurilor următoare (<a href="08-metoda-momentelor.html" class="curs-ref">Cursul 8</a>, <a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a>); azi stabilim <strong>criteriile</strong> după care îi vom judeca și arătăm cum poate fi <strong>îmbunătățit</strong> un estimator dat.</p>
 <p>Obiectivele cursului sunt următoarele:</p>
 <ol type="1">
 <li>să definim estimatorul și estimația și să înțelegem că un estimator este o variabilă aleatoare, cu o repartiție de eșantionare;</li>
@@ -1666,7 +1681,7 @@ f_\theta(\bx)=\PP_\theta(\bX=\bx)&amp;=\PP_\theta(\bX=\bx,\ T=t)=\PP_\theta(T=t)
 \]</span> Dacă <span class="math inline">\(\PP_\theta(T=t)=0\)</span>, aceeași incluziune dă <span class="math inline">\(f_\theta(\bx)=\PP_\theta(\bX=\bx)\le\PP_\theta(T=t)=0\)</span>, iar <span class="math inline">\(g(T(\bx);\theta)\,h(\bx)=0\cdot h(\bx)=0\)</span>: egalitatea are loc și în acest caz. Deci (<a href="#eq-k07-factorizare" class="quarto-xref">4</a>) are loc pentru orice <span class="math inline">\(\bx\)</span> și orice <span class="math inline">\(\theta\)</span>.</p>
 <p><em>Cazul continuu.</em> Ideea este aceeași, cu densități în locul probabilităților. De exemplu, pentru „<span class="math inline">\(\Leftarrow\)</span>”, cu <span class="math inline">\(\Psi=(T,U)\)</span> ca mai sus, densitatea lui <span class="math inline">\((T,U)\)</span> dată de Teorema <a href="01-recapitulare-probabilitati.html#box-thm-k01-transf-vect" class="curs-ref">52 din Cursul 1</a> are forma <span class="math inline">\(f_{T,U}(t,u;\theta)=g(t;\theta)\,r(t,u)\)</span>, cu <span class="math inline">\(r(t,u)=h\big(\Psi^{-1}(t,u)\big)\,|J_{\Psi^{-1}}(t,u)|\)</span> independentă de <span class="math inline">\(\theta\)</span> (punctul <span class="math inline">\(\Psi^{-1}(t,u)\)</span> are <span class="math inline">\(T=t\)</span>); integrând în <span class="math inline">\(u\)</span>, <span class="math inline">\(f_T(t;\theta)=g(t;\theta)\,m(t)\)</span>, cu <span class="math inline">\(m(t)=\int r(t,u)\dd u\)</span>, iar raportul <span class="math inline">\(f_{U\mid T}(u\mid t)=r(t,u)/m(t)\)</span> nu depinde de <span class="math inline">\(\theta\)</span>, factorul <span class="math inline">\(g(t;\theta)\)</span> simplificându-se exact ca în cazul discret. Demonstrația completă în cazul continuu și în cazul general (de exemplu pentru <span class="math inline">\(T=X_{(n)}\)</span>, pentru care nu am construit o completare netedă) folosește media condiționată în raport cu o σ-algebră; o admitem <span class="citation" data-cites="billingsley1995 knight2000">(<a href="#ref-billingsley1995" role="doc-biblioref">Billingsley 1995, sec. 34</a>; <a href="#ref-knight2000" role="doc-biblioref">Knight 2000, sec. 4.3</a>)</span>. În cazul continuu, densitatea fiind determinată doar până la o mulțime de măsură nulă, factorizarea din „<span class="math inline">\(\Rightarrow\)</span>” are loc pentru o versiune convenabilă a densității.<span class="curs-qed">■</span></p>
 </div>
-<p>Criteriul arată că suficiența este o proprietate a <strong>formei</strong> verosimilității <span class="math inline">\(L(\theta;\bx)=f_\theta(\bx)\)</span>: <span class="math inline">\(T\)</span> este suficientă dacă, privită ca funcție de <span class="math inline">\(\theta\)</span>, verosimilitatea depinde de date doar prin <span class="math inline">\(T(\bx)\)</span>, până la un factor care nu depinde de <span class="math inline">\(\theta\)</span>. În particular, estimatorul de verosimilitate maximă (Cursul 9), care maximizează <span class="math inline">\(g(T(\bx);\theta)\)</span> în <span class="math inline">\(\theta\)</span>, este (când este unic) o funcție de orice statistică suficientă. Orice funcție bijectivă <span class="math inline">\(\psi(T)\)</span> a unei statistici suficiente este tot suficientă (factorizarea se rescrie cu <span class="math inline">\(\tilde g(s;\theta)=g(\psi^{-1}(s);\theta)\)</span>); de exemplu, <span class="math inline">\(\sum_iX_i\)</span> și <span class="math inline">\(\Xbar\)</span> sunt simultan suficiente sau nu.</p>
+<p>Criteriul arată că suficiența este o proprietate a <strong>formei</strong> verosimilității <span class="math inline">\(L(\theta;\bx)=f_\theta(\bx)\)</span>: <span class="math inline">\(T\)</span> este suficientă dacă, privită ca funcție de <span class="math inline">\(\theta\)</span>, verosimilitatea depinde de date doar prin <span class="math inline">\(T(\bx)\)</span>, până la un factor care nu depinde de <span class="math inline">\(\theta\)</span>. În particular, estimatorul de verosimilitate maximă (<a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a>), care maximizează <span class="math inline">\(g(T(\bx);\theta)\)</span> în <span class="math inline">\(\theta\)</span>, este (când este unic) o funcție de orice statistică suficientă. Orice funcție bijectivă <span class="math inline">\(\psi(T)\)</span> a unei statistici suficiente este tot suficientă (factorizarea se rescrie cu <span class="math inline">\(\tilde g(s;\theta)=g(\psi^{-1}(s);\theta)\)</span>); de exemplu, <span class="math inline">\(\sum_iX_i\)</span> și <span class="math inline">\(\Xbar\)</span> sunt simultan suficiente sau nu.</p>
 <p><em>Rețeta de aplicare.</em> (1) Scriem densitatea comună ca produs de <span class="math inline">\(n\)</span> densități, <strong>cu indicatorii suportului</strong>; (2) grupăm factorii care conțin <span class="math inline">\(\theta\)</span>; (3) citim din ei funcția de date <span class="math inline">\(T(\bx)\)</span> prin care intervin; tot ce rămâne (fără <span class="math inline">\(\theta\)</span>) formează <span class="math inline">\(h\)</span>.</p>
 <div id="box-ex-k07-suf-exemple" class="curs-box exemplu">
 <div class="curs-box-title">
@@ -2075,7 +2090,7 @@ De reținut
 </ul>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> Criteriile din acest curs spun cum judecăm un estimator, dar nu cum îl construim. În <a href="08-metoda-momentelor.html" class="curs-ref">Cursul 8</a> construim estimatori prin <strong>metoda momentelor</strong> (egalând momentele teoretice cu cele empirice) și le studiem consistența și normalitatea asimptotică cu instrumentele de azi (LNM, TLC, metoda Delta); în Cursul 9 introducem <strong>metoda verosimilității maxime</strong>, care produce estimatori funcții de statisticile suficiente și are o formă deosebit de simplă în familia exponențială cu un parametru. În Cursul 10 vom răspunde la întrebarea „cât de mică poate fi varianța unui estimator nedeplasat?” prin <strong>inegalitatea Rao–Cramér</strong>, iar în Cursul 11 vom vedea că EVM are, asimptotic, cea mai mică varianță posibilă. Statisticile suficiente și familia exponențială reapar în Cursul 14: testele optimale (Neyman–Pearson, Karlin–Rubin) depind de date numai prin statistica suficientă a modelului.</p>
+<p><strong>Legătura cu cursurile următoare.</strong> Criteriile din acest curs spun cum judecăm un estimator, dar nu cum îl construim. În <a href="08-metoda-momentelor.html" class="curs-ref">Cursul 8</a> construim estimatori prin <strong>metoda momentelor</strong> (egalând momentele teoretice cu cele empirice) și le studiem consistența și normalitatea asimptotică cu instrumentele de azi (LNM, TLC, metoda Delta); în <a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a> introducem <strong>metoda verosimilității maxime</strong>, care produce estimatori funcții de statisticile suficiente și are o formă deosebit de simplă în familia exponențială cu un parametru. În Cursul 10 vom răspunde la întrebarea „cât de mică poate fi varianța unui estimator nedeplasat?” prin <strong>inegalitatea Rao–Cramér</strong>, iar în Cursul 11 vom vedea că EVM are, asimptotic, cea mai mică varianță posibilă. Statisticile suficiente și familia exponențială reapar în Cursul 14: testele optimale (Neyman–Pearson, Karlin–Rubin) depind de date numai prin statistica suficientă a modelului.</p>
 </section>
 <section id="bibliografie" class="level1 unnumbered">
 <h1 class="unnumbered">Bibliografie</h1>
@@ -2196,7 +2211,7 @@ Kupper, Lawrence L., Brian H. Neelon, and Sean M. O’Brien. 2013. <em>Exercises
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/AlexAmarioarei\.github\.io\/curs-stat-fmi\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

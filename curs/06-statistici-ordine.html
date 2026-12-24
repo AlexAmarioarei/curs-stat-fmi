@@ -225,10 +225,8 @@ window.Quarto = {
 <link rel="stylesheet" href="../css/site_style.css">
 <meta property="og:title" content="Cursul 6. Statistici de ordine. Funcția de repartiție empirică și cuantile empirice. Metoda Delta – Curs&nbsp;Statistică 2026-2027">
 <meta property="og:description" content="">
-<meta property="og:image" content="https://AlexAmarioarei.github.io/curs-stat-fmi/curs/06-statistici-ordine_files/figure-html/fig-k06-beta-1.png">
+<meta property="og:image" content="06-statistici-ordine_files/figure-html/fig-k06-beta-1.png">
 <meta property="og:site_name" content="Curs&nbsp;Statistică 2026-2027">
-<meta property="og:image:height" content="374">
-<meta property="og:image:width" content="864">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light">
@@ -302,6 +300,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/08-metoda-momentelor.html">
  <span class="dropdown-text">Cursul 8 — Metoda momentelor</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/09-verosimilitate-maxima.html">
+ <span class="dropdown-text">Cursul 9 — Metoda verosimilității maxime</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Appendix/Appendix_A.html">
@@ -350,6 +352,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../laborator_nosols/08-statistici-ordine.html">
  <span class="dropdown-text">Seminarul 8 — Statistici de ordine, funcția de repartiție empirică, cuantile empirice. Metoda Delta (fișă de lucru)</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/09-proprietati-estimatori.html">
+ <span class="dropdown-text">Seminarul 9 — Proprietăți ale estimatorilor. Suficiență. Metoda bootstrap (fișă de lucru)</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -360,9 +366,9 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-proiect-de-laborator">    
         <li>
-    <a class="dropdown-item" href="../proiect/proiect_gol.html"><i class="bi bi-gear" role="img">
+    <a class="dropdown-item" href="../proiect/proiect_301.html"><i class="bi bi-gear" role="img">
 </i> 
- <span class="dropdown-text">Proiect</span></a>
+ <span class="dropdown-text">Proiect grupa 301</span></a>
   </li>  
     </ul>
   </li>
@@ -404,6 +410,9 @@ window.Quarto = {
         </a>
     </div>
   </nav>
+  <div id="quarto-announcement" data-announcement-id="706998c02f949854c68085b2c2808715" class="alert alert-info hidden"><i class="bi bi-calendar-check quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>Noutăți!</strong> A fost adăugat <a href="../proiect/proiect_301.html">proiectul de laborator</a> de la grupa 301.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -473,6 +482,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/08-metoda-momentelor.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">8. Metoda momentelor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/09-verosimilitate-maxima.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9. Metoda verosimilității maxime</span></a>
   </div>
 </li>
       </ul>
@@ -1651,7 +1666,7 @@ F(\theta-x)&amp;=\PP(X-\theta\le-x)=\PP(\theta-X\le-x)=\PP(X\ge\theta+x)\\
 \frac1{4f(\theta)^2}=\frac{1}{4\cdot\frac{1}{2\pi\sigma^2}}=\frac{2\pi\sigma^2}{4}=\frac{\pi\sigma^2}2
 \]</span> și <span class="math display">\[
 \sqrt n(\hat q_{n,1/2}-\theta)\dto\Norm\Big(0,\ \frac{\pi\sigma^2}2\Big),\qquad \mathrm{ERA}=\frac{\sigma^2}{\pi\sigma^2/2}=\frac2\pi\approx0.637 .
-\]</span> Varianța asimptotică a medianei este cu aproximativ 57% mai mare decât a mediei: pentru aceeași precizie, mediana are nevoie de un eșantion de circa <span class="math inline">\(\pi/2\approx1.57\)</span> ori mai mare (dacă mediana folosește <span class="math inline">\(m\)</span> observații și media <span class="math inline">\(n\)</span>, varianțele aproximative <span class="math inline">\(\frac{\pi\sigma^2}{2m}\)</span> și <span class="math inline">\(\frac{\sigma^2}n\)</span> sunt egale pentru <span class="math inline">\(m=\frac\pi2n\)</span>). Pentru o populație normală preferăm deci media (care este, de altfel, EVM, Cursul 9).</p>
+\]</span> Varianța asimptotică a medianei este cu aproximativ 57% mai mare decât a mediei: pentru aceeași precizie, mediana are nevoie de un eșantion de circa <span class="math inline">\(\pi/2\approx1.57\)</span> ori mai mare (dacă mediana folosește <span class="math inline">\(m\)</span> observații și media <span class="math inline">\(n\)</span>, varianțele aproximative <span class="math inline">\(\frac{\pi\sigma^2}{2m}\)</span> și <span class="math inline">\(\frac{\sigma^2}n\)</span> sunt egale pentru <span class="math inline">\(m=\frac\pi2n\)</span>). Pentru o populație normală preferăm deci media (care este, de altfel, EVM, <a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a>).</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">34</span>); n <span class="ot">&lt;-</span> <span class="dv">100</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">20000</span>, { x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
@@ -1675,7 +1690,7 @@ F(\theta-x)&amp;=\PP(X-\theta\le-x)=\PP(\theta-X\le-x)=\PP(X\ge\theta+x)\\
 \sigma^2=\int_{-\infty}^\infty(x-\theta)^2\,\frac12e^{-|x-\theta|}\dd x=\int_{-\infty}^\infty y^2\,\frac12e^{-|y|}\dd y=2\cdot\frac12\int_0^\infty y^2e^{-y}\dd y=\Gamma(3)=2 .
 \]</span></p>
 <p><em>Cele două varianțe asimptotice.</em> Din TLC, <span class="math inline">\(\sqrt n(\Xbar-\theta)\dto\Norm(0,2)\)</span>. Ipotezele Teoremei <a href="#box-thm-k06-cuantila-asimpt" class="curs-ref">17</a> sunt îndeplinite (discuția de mai sus), iar <span class="math inline">\(\frac1{4f(\theta)^2}=\frac1{4\cdot\frac14}=1\)</span>, deci <span class="math inline">\(\sqrt n(\hat q_{n,1/2}-\theta)\dto\Norm(0,1)\)</span>.</p>
-<p><em>Concluzia.</em> <span class="math inline">\(\mathrm{ERA}=4\sigma^2f(\theta)^2=4\cdot2\cdot\frac14=2\)</span>: varianța asimptotică a medianei este de două ori mai mică decât a mediei, deci mediana are nevoie de un eșantion de două ori mai mic pentru aceeași precizie. (Mediana este, de altfel, EVM pentru parametrul de locație al repartiției Laplace, Cursul 9.) Pentru repartiția Cauchy, <span class="math inline">\(f(x)=\frac1{\pi(1+(x-\theta)^2)}\)</span>, situația este și mai clară: media nici măcar nu există, în timp ce mediana empirică este asimptotic normală cu varianța <span class="math inline">\(\frac1{4f(\theta)^2}=\frac{1}{4/\pi^2}=\frac{\pi^2}{4}\approx2.47\)</span> (Exercițiul <a href="#box-exr-k06-e-cauchy" class="curs-ref">3</a>).</p>
+<p><em>Concluzia.</em> <span class="math inline">\(\mathrm{ERA}=4\sigma^2f(\theta)^2=4\cdot2\cdot\frac14=2\)</span>: varianța asimptotică a medianei este de două ori mai mică decât a mediei, deci mediana are nevoie de un eșantion de două ori mai mic pentru aceeași precizie. (Mediana este, de altfel, EVM pentru parametrul de locație al repartiției Laplace, <a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a>.) Pentru repartiția Cauchy, <span class="math inline">\(f(x)=\frac1{\pi(1+(x-\theta)^2)}\)</span>, situația este și mai clară: media nici măcar nu există, în timp ce mediana empirică este asimptotic normală cu varianța <span class="math inline">\(\frac1{4f(\theta)^2}=\frac{1}{4/\pi^2}=\frac{\pi^2}{4}\approx2.47\)</span> (Exercițiul <a href="#box-exr-k06-e-cauchy" class="curs-ref">3</a>).</p>
 </div>
 </div>
 <p>Pe măsură ce cozile repartiției devin mai grele, eficiența relativă a medianei crește. Pentru repartiția uniformă pe <span class="math inline">\((\theta-\frac12,\theta+\frac12)\)</span>, fără cozi, <span class="math inline">\(\sigma^2=\frac1{12}\)</span> și <span class="math inline">\(f(\theta)=1\)</span>, deci <span class="math inline">\(\mathrm{ERA}=4\cdot\frac1{12}\cdot1=\frac13\)</span>. Pentru repartiția Student cu <span class="math inline">\(\nu\ge3\)</span> grade de libertate, din Propoziția <a href="05-esantionare-normala.html#box-prop-k05-student-prop" class="curs-ref">19 din Cursul 5</a>, <span class="math inline">\(\sigma^2=\frac{\nu}{\nu-2}\)</span> și <span class="math inline">\(f(0)=\frac{\Gamma(\frac{\nu+1}2)}{\sqrt{\nu\pi}\,\Gamma(\frac\nu2)}\)</span>; pentru <span class="math inline">\(\nu=3\)</span>, cu <span class="math inline">\(\Gamma(2)=1\)</span> și <span class="math inline">\(\Gamma\big(\frac32\big)=\frac{\sqrt\pi}2\)</span>, <span class="math inline">\(f(0)=\frac{1}{\sqrt{3\pi}\cdot\sqrt\pi/2}=\frac{2}{\pi\sqrt3}\)</span> și <span class="math inline">\(\mathrm{ERA}=4\cdot3\cdot\frac{4}{3\pi^2}=\frac{16}{\pi^2}\approx1.62\)</span>, iar pentru <span class="math inline">\(\nu=5\)</span> un calcul analog dă <span class="math inline">\(\mathrm{ERA}=\frac{256}{27\pi^2}\approx0.96\)</span>. Concluzia practică: media este optimă pentru date „aproape normale”, dar pierde rapid din eficiență în prezența cozilor grele sau a valorilor aberante, unde mediana (robustă) este preferabilă.</p>
@@ -1730,7 +1745,7 @@ Observație
 <span class="curs-box-label">Exemplul 17</span> <span class="curs-box-name">(Rata unei repartiții exponențiale)</span>
 </div>
 <div class="curs-box-body">
-<p>Fie <span class="math inline">\(X_1,\dots,X_n\sim\Exp(\lambda)\)</span>, cu media <span class="math inline">\(\mu=1/\lambda\)</span> și varianța <span class="math inline">\(\sigma^2=1/\lambda^2\)</span>. Estimatorul natural al ratei (estimatorul prin metoda momentelor și, totodată, EVM, Cursul 9) este <span class="math inline">\(\hat\lambda_n=1/\Xbar\)</span>.</p>
+<p>Fie <span class="math inline">\(X_1,\dots,X_n\sim\Exp(\lambda)\)</span>, cu media <span class="math inline">\(\mu=1/\lambda\)</span> și varianța <span class="math inline">\(\sigma^2=1/\lambda^2\)</span>. Estimatorul natural al ratei (estimatorul prin metoda momentelor și, totodată, EVM, <a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a>) este <span class="math inline">\(\hat\lambda_n=1/\Xbar\)</span>.</p>
 <p><em>Repartiția asimptotică.</em> Din TLC, <span class="math inline">\(\sqrt n(\Xbar-1/\lambda)\dto\Norm(0,1/\lambda^2)\)</span>. Funcția <span class="math inline">\(g(x)=1/x\)</span> este derivabilă în <span class="math inline">\(a=1/\lambda&gt;0\)</span>, cu <span class="math display">\[
 g'(x)=-\frac1{x^2},\qquad g'\Big(\frac1\lambda\Big)=-\lambda^2,\qquad g'\Big(\frac1\lambda\Big)^2\sigma^2=\lambda^4\cdot\frac1{\lambda^2}=\lambda^2 .
 \]</span> Aplicând (<a href="#eq-k06-delta" class="quarto-xref">12</a>), <span class="math display">\[
@@ -2383,7 +2398,7 @@ Vaart, Aad W. van der. 1998. <em>Asymptotic Statistics</em>. Cambridge Universit
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/AlexAmarioarei\.github\.io\/curs-stat-fmi\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

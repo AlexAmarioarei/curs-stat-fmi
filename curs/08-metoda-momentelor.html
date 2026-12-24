@@ -89,6 +89,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../curs/09-verosimilitate-maxima.html" rel="next">
 <link href="../curs/07-estimatori.html" rel="prev">
 <link href="../images/stat_sticker.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -224,10 +225,8 @@ window.Quarto = {
 <link rel="stylesheet" href="../css/site_style.css">
 <meta property="og:title" content="Cursul 8. Metoda momentelor – Curs&nbsp;Statistică 2026-2027">
 <meta property="og:description" content="">
-<meta property="og:image" content="https://AlexAmarioarei.github.io/curs-stat-fmi/curs/08-metoda-momentelor_files/figure-html/fig-k08-momente-1.png">
+<meta property="og:image" content="08-metoda-momentelor_files/figure-html/fig-k08-momente-1.png">
 <meta property="og:site_name" content="Curs&nbsp;Statistică 2026-2027">
-<meta property="og:image:height" content="316">
-<meta property="og:image:width" content="864">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light">
@@ -301,6 +300,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/08-metoda-momentelor.html">
  <span class="dropdown-text">Cursul 8 — Metoda momentelor</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/09-verosimilitate-maxima.html">
+ <span class="dropdown-text">Cursul 9 — Metoda verosimilității maxime</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Appendix/Appendix_A.html">
@@ -349,6 +352,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../laborator_nosols/08-statistici-ordine.html">
  <span class="dropdown-text">Seminarul 8 — Statistici de ordine, funcția de repartiție empirică, cuantile empirice. Metoda Delta (fișă de lucru)</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/09-proprietati-estimatori.html">
+ <span class="dropdown-text">Seminarul 9 — Proprietăți ale estimatorilor. Suficiență. Metoda bootstrap (fișă de lucru)</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -359,9 +366,9 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-proiect-de-laborator">    
         <li>
-    <a class="dropdown-item" href="../proiect/proiect_gol.html"><i class="bi bi-gear" role="img">
+    <a class="dropdown-item" href="../proiect/proiect_301.html"><i class="bi bi-gear" role="img">
 </i> 
- <span class="dropdown-text">Proiect</span></a>
+ <span class="dropdown-text">Proiect grupa 301</span></a>
   </li>  
     </ul>
   </li>
@@ -403,6 +410,9 @@ window.Quarto = {
         </a>
     </div>
   </nav>
+  <div id="quarto-announcement" data-announcement-id="706998c02f949854c68085b2c2808715" class="alert alert-info hidden"><i class="bi bi-calendar-check quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>Noutăți!</strong> A fost adăugat <a href="../proiect/proiect_301.html">proiectul de laborator</a> de la grupa 301.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -472,6 +482,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/08-metoda-momentelor.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">8. Metoda momentelor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/09-verosimilitate-maxima.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9. Metoda verosimilității maxime</span></a>
   </div>
 </li>
       </ul>
@@ -554,7 +570,7 @@ window.Quarto = {
 Planul cursului
 </div>
 <div class="curs-box-body">
-<p>În <a href="07-estimatori.html" class="curs-ref">Cursul 7</a> am stabilit <em>criteriile</em> după care judecăm un estimator: deplasarea, eroarea pătratică medie, consistența, normalitatea asimptotică și eficiența relativă asimptotică. Criteriile nu spun însă <em>cum</em> găsim, pentru un model statistic dat, un estimator rezonabil al parametrului necunoscut. Astăzi studiem prima metodă generală de construcție, cea mai veche și cea mai intuitivă: <strong>metoda momentelor</strong> (MM). Ideea ei este simplă: momentele teoretice ale populației sunt funcții de parametru, momentele empirice ale eșantionului le aproximează (legea numerelor mari), deci egalăm momentele teoretice cu cele empirice și rezolvăm ecuația (sistemul) obținută în raport cu parametrul. A doua metodă generală, a verosimilității maxime, face obiectul Cursul 9.</p>
+<p>În <a href="07-estimatori.html" class="curs-ref">Cursul 7</a> am stabilit <em>criteriile</em> după care judecăm un estimator: deplasarea, eroarea pătratică medie, consistența, normalitatea asimptotică și eficiența relativă asimptotică. Criteriile nu spun însă <em>cum</em> găsim, pentru un model statistic dat, un estimator rezonabil al parametrului necunoscut. Astăzi studiem prima metodă generală de construcție, cea mai veche și cea mai intuitivă: <strong>metoda momentelor</strong> (MM). Ideea ei este simplă: momentele teoretice ale populației sunt funcții de parametru, momentele empirice ale eșantionului le aproximează (legea numerelor mari), deci egalăm momentele teoretice cu cele empirice și rezolvăm ecuația (sistemul) obținută în raport cu parametrul. A doua metodă generală, a verosimilității maxime, face obiectul <a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a>.</p>
 <p>Obiectivele cursului sunt următoarele:</p>
 <ol type="1">
 <li>să formulăm principiul metodei momentelor și să justificăm folosirea momentelor empirice (nedeplasare, consistență, normalitate asimptotică);</li>
@@ -715,7 +731,7 @@ Figura&nbsp;1: Câte cinci traiectorii <span class="math inline">\(n\mapsto\hat 
 \tag{1}\]</span></span> Dacă sistemul (<a href="#eq-k08-mm" class="quarto-xref">1</a>) admite soluție unică în <span class="math inline">\(\Theta\)</span>, aceasta se numește <strong>estimatorul obținut prin metoda momentelor</strong> (estimatorul MM) și se notează <span class="math inline">\(\hat\theta_n^{\mathrm{MM}}=\big(\hat\theta_{n,1}^{\mathrm{MM}},\dots,\hat\theta_{n,k}^{\mathrm{MM}}\big)\)</span> sau <span class="math inline">\(\tilde\theta_n\)</span>. Valoarea lui pe o realizare <span class="math inline">\(x_1,\dots,x_n\)</span> este <strong>estimația MM</strong>.</p>
 </div>
 </div>
-<p>Estimatorul MM se mai notează <span class="math inline">\(\tilde\theta_n\)</span>, pentru a-l deosebi de estimatorul de verosimilitate maximă, notat <span class="math inline">\(\hth_n\)</span> (Cursul 9). Pe evenimentul (de probabilitate mică, după cum vom vedea) pe care sistemul nu are soluție unică în <span class="math inline">\(\Theta\)</span>, estimatorul se definește printr-o convenție arbitrară (de exemplu, o valoare fixată <span class="math inline">\(\theta_0\in\Theta\)</span>); convenția nu influențează proprietățile asimptotice.</p>
+<p>Estimatorul MM se mai notează <span class="math inline">\(\tilde\theta_n\)</span>, pentru a-l deosebi de estimatorul de verosimilitate maximă, notat <span class="math inline">\(\hth_n\)</span> (<a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a>). Pe evenimentul (de probabilitate mică, după cum vom vedea) pe care sistemul nu are soluție unică în <span class="math inline">\(\Theta\)</span>, estimatorul se definește printr-o convenție arbitrară (de exemplu, o valoare fixată <span class="math inline">\(\theta_0\in\Theta\)</span>); convenția nu influențează proprietățile asimptotice.</p>
 <div class="curs-box observatie">
 <div class="curs-box-title">
 Observație
@@ -864,7 +880,7 @@ f_\vartheta(x)=\vartheta\,x^{\vartheta-1},\qquad 0&lt;x&lt;1,\quad \vartheta&gt;
 \E_\theta[X^2]=\frac1\theta\int_0^\theta x^2\dd x=\frac{\theta^2}{3},\qquad\Var_\theta(X)=\frac{\theta^2}3-\frac{\theta^2}4=\frac{\theta^2}{12},
 \]</span> și din independență, <span class="math display">\[
 \MSE_\theta(2\Xbar)=\Var_\theta(2\Xbar)=4\cdot\frac{\Var_\theta(X)}{n}=\frac{4}{n}\cdot\frac{\theta^2}{12}=\frac{\theta^2}{3n}.
-\]</span> <em>Incompatibilitatea cu datele.</em> Estimația poate contrazice datele: pentru eșantionul <span class="math inline">\(0.3,\,0.6,\,0.4,\,3.1,\,0.9,\,1.1\)</span> suma este <span class="math inline">\(6.4\)</span>, <span class="math inline">\(\bar x_6=6.4/6\approx1.067\)</span> și <span class="math inline">\(2\bar x_6\approx2.13\)</span>, deși am observat valoarea <span class="math inline">\(3.1&gt;2.13\)</span>, imposibilă în modelul <span class="math inline">\(\Unif(0,2.13)\)</span>. Cauza este că metoda folosește numai media, nu și informația (esențială în acest model) că toate observațiile sunt cel mult <span class="math inline">\(\theta\)</span>. Estimatorul <span class="math inline">\(\frac{n+1}{n}X_{(n)}\)</span>, construit din maximul eșantionului, este tot nedeplasat, dar are EPM <span class="math inline">\(\frac{\theta^2}{n(n+2)}\)</span>, de ordinul <span class="math inline">\(1/n^2\)</span> (<a href="07-estimatori.html" class="curs-ref">Cursul 7</a>); vom vedea în Cursul 9 că EVM este chiar <span class="math inline">\(X_{(n)}\)</span>.</p>
+\]</span> <em>Incompatibilitatea cu datele.</em> Estimația poate contrazice datele: pentru eșantionul <span class="math inline">\(0.3,\,0.6,\,0.4,\,3.1,\,0.9,\,1.1\)</span> suma este <span class="math inline">\(6.4\)</span>, <span class="math inline">\(\bar x_6=6.4/6\approx1.067\)</span> și <span class="math inline">\(2\bar x_6\approx2.13\)</span>, deși am observat valoarea <span class="math inline">\(3.1&gt;2.13\)</span>, imposibilă în modelul <span class="math inline">\(\Unif(0,2.13)\)</span>. Cauza este că metoda folosește numai media, nu și informația (esențială în acest model) că toate observațiile sunt cel mult <span class="math inline">\(\theta\)</span>. Estimatorul <span class="math inline">\(\frac{n+1}{n}X_{(n)}\)</span>, construit din maximul eșantionului, este tot nedeplasat, dar are EPM <span class="math inline">\(\frac{\theta^2}{n(n+2)}\)</span>, de ordinul <span class="math inline">\(1/n^2\)</span> (<a href="07-estimatori.html" class="curs-ref">Cursul 7</a>); vom vedea în <a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a> că EVM este chiar <span class="math inline">\(X_{(n)}\)</span>.</p>
 </div>
 </div>
 <p>Verificăm prin simulare formula <span class="math inline">\(\MSE_\theta(2\Xbar)=\frac{\theta^2}{3n}\)</span> și estimăm cât de des estimația MM este incompatibilă cu datele, adică <span class="math inline">\(2\Xbar&lt;X_{(n)}\)</span> (pentru <span class="math inline">\(\theta=1\)</span> și <span class="math inline">\(n=6\)</span>, EPM teoretică este <span class="math inline">\(\frac1{18}\approx0.0556\)</span>):</p>
@@ -1006,7 +1022,7 @@ v_5^2&amp;=\frac{31.36+12.96+0.16+11.56+29.16}{5}=\frac{85.2}{5}=17.04,\\
 \]</span> Împărțind prima ecuație la a doua (ambii membri sunt nenuli, pentru <span class="math inline">\(\Xbar&gt;0\)</span> și <span class="math inline">\(V_n^2&gt;0\)</span>) obținem <span class="math inline">\(\frac{\alpha/\lambda}{\alpha/\lambda^2}=\lambda=\Xbar/V_n^2\)</span>, apoi, din prima ecuație, <span class="math inline">\(\alpha=\lambda\Xbar=\Xbar^2/V_n^2\)</span>: <span class="math display">\[
 \hat\alpha_n^{\mathrm{MM}}=\frac{\Xbar^2}{V_n^2},\qquad \hat\lambda_n^{\mathrm{MM}}=\frac{\Xbar}{V_n^2}.
 \]</span> Am arătat că orice soluție a sistemului este de această formă; reciproc, perechea obținută verifică ambele ecuații (<span class="math inline">\(\hat\alpha/\hat\lambda=\frac{\Xbar^2}{V_n^2}\cdot\frac{V_n^2}{\Xbar}=\Xbar\)</span> și <span class="math inline">\(\hat\alpha/\hat\lambda^2=\frac{\Xbar^2}{V_n^2}\cdot\frac{V_n^4}{\Xbar^2}=V_n^2\)</span>), deci sistemul are soluție și ea este unică. Ambele estimații sunt strict pozitive cu probabilitate <span class="math inline">\(1\)</span>: <span class="math inline">\(\Xbar&gt;0\)</span>, deoarece observațiile sunt strict pozitive, iar <span class="math inline">\(V_n^2&gt;0\)</span> a.s. pentru <span class="math inline">\(n\ge2\)</span>, populația având densitate (argumentul din Exemplul <a href="#box-ex-k08-mm-normal" class="curs-ref">7</a>); deci ele aparțin spațiului parametrilor <span class="math inline">\((0,\infty)^2\)</span>. Observăm că <span class="math inline">\(\hat\alpha_n^{\mathrm{MM}}=1/\widehat{\mathrm{CV}}^2\)</span>, unde <span class="math inline">\(\widehat{\mathrm{CV}}=V_n/\Xbar\)</span> este <strong>coeficientul de variație</strong> empiric: parametrul de formă se estimează din dispersia <em>relativă</em> a datelor (pentru <span class="math inline">\(\alpha=1\)</span>, adică repartiția exponențială, <span class="math inline">\(\mathrm{CV}=1\)</span>).</p>
-<p>Estimatorii MM sunt funcții neliniare de <span class="math inline">\((\Xbar,V_n^2)\)</span>, deci nu avem niciun motiv să ne așteptăm să fie nedeplasați (media unei funcții neliniare nu este, în general, funcția mediei; nu le calculăm aici deplasarea), dar, după cum vom vedea, ei sunt consistenți (Exemplul <a href="#box-ex-k08-gamma-consistenta" class="curs-ref">12</a>). EVM al lui <span class="math inline">\((\alpha,\lambda)\)</span> nu are formă explicită (Cursul 9), iar estimatorii MM sunt folosiți ca <strong>valori de pornire</strong> pentru algoritmii numerici <span class="citation" data-cites="knight2000 panaretos2016">(<a href="#ref-knight2000" role="doc-biblioref">Knight 2000</a>, Ex. 4.26; <a href="#ref-panaretos2016" role="doc-biblioref">Panaretos 2016</a>, Ex. 3.37)</span>.</p>
+<p>Estimatorii MM sunt funcții neliniare de <span class="math inline">\((\Xbar,V_n^2)\)</span>, deci nu avem niciun motiv să ne așteptăm să fie nedeplasați (media unei funcții neliniare nu este, în general, funcția mediei; nu le calculăm aici deplasarea), dar, după cum vom vedea, ei sunt consistenți (Exemplul <a href="#box-ex-k08-gamma-consistenta" class="curs-ref">12</a>). EVM al lui <span class="math inline">\((\alpha,\lambda)\)</span> nu are formă explicită (<a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a>), iar estimatorii MM sunt folosiți ca <strong>valori de pornire</strong> pentru algoritmii numerici <span class="citation" data-cites="knight2000 panaretos2016">(<a href="#ref-knight2000" role="doc-biblioref">Knight 2000</a>, Ex. 4.26; <a href="#ref-panaretos2016" role="doc-biblioref">Panaretos 2016</a>, Ex. 3.37)</span>.</p>
 </div>
 </div>
 <p>Aplicăm acum aceste formule unor date reale.</p>
@@ -1018,7 +1034,7 @@ v_5^2&amp;=\frac{31.36+12.96+0.16+11.56+29.16}{5}=\frac{85.2}{5}=17.04,\\
 <p>Setul de date <code>airquality</code> din R conține, printre altele, concentrația zilnică de ozon (în părți pe miliard, ppb) măsurată la New York între mai și septembrie 1973. Eliminând valorile lipsă rămân <span class="math inline">\(n=116\)</span> observații pozitive, puternic asimetrice la dreapta (media <span class="math inline">\(42.13\)</span>, mediana <span class="math inline">\(31.5\)</span>), pentru care un model <span class="math inline">\(\GammaD(\alpha,\lambda)\)</span> este plauzibil. Din <span class="math inline">\(\bar x_n\approx42.129\)</span> și <span class="math inline">\(v_n^2\approx1078.82\)</span>, estimatorii din Exemplul <a href="#box-ex-k08-mm-gamma-beta" class="curs-ref">10</a> dau <span class="math display">\[
 \hat\alpha^{\mathrm{MM}}=\frac{\bar x_n^2}{v_n^2}\approx\frac{1774.9}{1078.8}\approx1.645,\qquad
 \hat\lambda^{\mathrm{MM}}=\frac{\bar x_n}{v_n^2}\approx\frac{42.129}{1078.8}\approx0.0391 .
-\]</span> Parametrul de formă estimat este <span class="math inline">\(\hat\alpha\approx1.6&gt;1\)</span>, deci densitatea estimată pleacă din <span class="math inline">\(0\)</span>, are un maxim (moda) în <span class="math inline">\((\hat\alpha-1)/\hat\lambda\approx\frac{0.645}{0.0391}\approx16.5\)</span> ppb și o coadă lungă la dreapta (<a href="#fig-k08-ozon" class="quarto-xref">Figura&nbsp;2</a>). Într-adevăr, pentru <span class="math inline">\(\alpha&gt;1\)</span>, <span class="math inline">\(\ln f(x)=\text{const}+(\alpha-1)\ln x-\lambda x\)</span> are derivata <span class="math inline">\(\frac{\alpha-1}{x}-\lambda\)</span>, pozitivă pentru <span class="math inline">\(x&lt;\frac{\alpha-1}{\lambda}\)</span> și negativă pentru <span class="math inline">\(x&gt;\frac{\alpha-1}{\lambda}\)</span>, deci densitatea Gamma crește până în <span class="math inline">\(\frac{\alpha-1}{\lambda}\)</span> și apoi descrește. <em>Verificare.</em> Repartiția <span class="math inline">\(\GammaD(\hat\alpha,\hat\lambda)\)</span> are media <span class="math inline">\(\hat\alpha/\hat\lambda=\frac{\bar x_n^2}{v_n^2}\cdot\frac{v_n^2}{\bar x_n}=\bar x_n\approx42.13\)</span> și varianța <span class="math inline">\(\hat\alpha/\hat\lambda^2=v_n^2\approx1078.8\)</span>: modelul estimat reproduce exact primele două momente ale datelor — aceasta este definiția metodei. Coeficientul de variație empiric este <span class="math inline">\(v_n/\bar x_n\approx\frac{32.85}{42.13}\approx0.78&lt;1\)</span>: datele sunt relativ mai puțin împrăștiate decât o repartiție exponențială (<span class="math inline">\(\mathrm{CV}=1\)</span>), de unde <span class="math inline">\(\hat\alpha=1/0.78^2\approx1.6&gt;1\)</span>. Pentru comparație, EVM, calculat numeric cu funcția <code>fitdistr</code> (Cursul 9), este <span class="math inline">\((1.699,\,0.0403)\)</span>, foarte apropiat de estimația MM; cele două densități din <a href="#fig-k08-ozon" class="quarto-xref">Figura&nbsp;2</a> aproape coincid.</p>
+\]</span> Parametrul de formă estimat este <span class="math inline">\(\hat\alpha\approx1.6&gt;1\)</span>, deci densitatea estimată pleacă din <span class="math inline">\(0\)</span>, are un maxim (moda) în <span class="math inline">\((\hat\alpha-1)/\hat\lambda\approx\frac{0.645}{0.0391}\approx16.5\)</span> ppb și o coadă lungă la dreapta (<a href="#fig-k08-ozon" class="quarto-xref">Figura&nbsp;2</a>). Într-adevăr, pentru <span class="math inline">\(\alpha&gt;1\)</span>, <span class="math inline">\(\ln f(x)=\text{const}+(\alpha-1)\ln x-\lambda x\)</span> are derivata <span class="math inline">\(\frac{\alpha-1}{x}-\lambda\)</span>, pozitivă pentru <span class="math inline">\(x&lt;\frac{\alpha-1}{\lambda}\)</span> și negativă pentru <span class="math inline">\(x&gt;\frac{\alpha-1}{\lambda}\)</span>, deci densitatea Gamma crește până în <span class="math inline">\(\frac{\alpha-1}{\lambda}\)</span> și apoi descrește. <em>Verificare.</em> Repartiția <span class="math inline">\(\GammaD(\hat\alpha,\hat\lambda)\)</span> are media <span class="math inline">\(\hat\alpha/\hat\lambda=\frac{\bar x_n^2}{v_n^2}\cdot\frac{v_n^2}{\bar x_n}=\bar x_n\approx42.13\)</span> și varianța <span class="math inline">\(\hat\alpha/\hat\lambda^2=v_n^2\approx1078.8\)</span>: modelul estimat reproduce exact primele două momente ale datelor — aceasta este definiția metodei. Coeficientul de variație empiric este <span class="math inline">\(v_n/\bar x_n\approx\frac{32.85}{42.13}\approx0.78&lt;1\)</span>: datele sunt relativ mai puțin împrăștiate decât o repartiție exponențială (<span class="math inline">\(\mathrm{CV}=1\)</span>), de unde <span class="math inline">\(\hat\alpha=1/0.78^2\approx1.6&gt;1\)</span>. Pentru comparație, EVM, calculat numeric cu funcția <code>fitdistr</code> (<a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a>), este <span class="math inline">\((1.699,\,0.0403)\)</span>, foarte apropiat de estimația MM; cele două densități din <a href="#fig-k08-ozon" class="quarto-xref">Figura&nbsp;2</a> aproape coincid.</p>
 </div>
 </div>
 <div class="cell" data-layout-align="center">
@@ -1336,7 +1352,7 @@ Observație
 &amp;v_{\mathrm{MM}}(\theta)=\frac{\Var_\theta(X)}{g'(\theta)^2}=\frac{\theta+1}{(\theta+3)(\theta+2)^2}\cdot(\theta+2)^4=\frac{(\theta+1)(\theta+2)^2}{\theta+3}.
 \end{aligned}
 \]</span></p>
-<p><em>Comparația cu EVM.</em> Vom vedea în Cursul 9 că EVM al lui <span class="math inline">\(\theta\)</span> este <span class="math inline">\(\hth_n=-1-n/\sum_i\log X_i\)</span>, iar în Cursul 11 că varianța lui asimptotică este <span class="math inline">\((\theta+1)^2\)</span>. Folosind din nou identitatea <span class="math inline">\((\theta+2)^2-(\theta+1)(\theta+3)=1\)</span>, <span class="math display">\[
+<p><em>Comparația cu EVM.</em> Vom vedea în <a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a> că EVM al lui <span class="math inline">\(\theta\)</span> este <span class="math inline">\(\hth_n=-1-n/\sum_i\log X_i\)</span>, iar în Cursul 11 că varianța lui asimptotică este <span class="math inline">\((\theta+1)^2\)</span>. Folosind din nou identitatea <span class="math inline">\((\theta+2)^2-(\theta+1)(\theta+3)=1\)</span>, <span class="math display">\[
 v_{\mathrm{MM}}(\theta)-(\theta+1)^2=\frac{(\theta+1)\big[(\theta+2)^2-(\theta+1)(\theta+3)\big]}{\theta+3}=\frac{\theta+1}{\theta+3}&gt;0,
 \]</span> deci <span class="math display">\[
 \operatorname{ERA}_\theta(\hth_n,\tilde\theta_n)=\frac{v_{\mathrm{MM}}(\theta)}{(\theta+1)^2}=\frac{(\theta+2)^2}{(\theta+1)(\theta+3)}=1+\frac{1}{(\theta+1)(\theta+3)}&gt;1 :
@@ -1476,7 +1492,7 @@ Atenție!
 <li><strong>existența momentelor</strong>: pentru repartiția Cauchy media nu există, iar pentru repartiția Pareto cu densitatea <span class="math inline">\(\theta x^{-\theta-1}\)</span>, <span class="math inline">\(x\ge1\)</span>, media există numai dacă <span class="math inline">\(\theta&gt;1\)</span>; metoda nu se poate aplica sau dă rezultate greșite (Exercițiul <a href="#box-exr-k08-pareto" class="curs-ref">4</a>);</li>
 <li><strong>estimații în afara spațiului parametrilor sau incompatibile cu datele</strong>: <span class="math inline">\(\hat\pi&lt;0\)</span> în modelul Poisson cu zerouri în exces (Exemplul <a href="#box-ex-k08-zip" class="curs-ref">16</a>), <span class="math inline">\(\hat k&lt;0\)</span> în modelul binomial (Exemplul <a href="#box-ex-k08-mm-bin" class="curs-ref">8</a>), <span class="math inline">\(2\bar x_n&lt;x_{(n)}\)</span> în modelul uniform (Exemplul <a href="#box-ex-k08-mm-unif" class="curs-ref">5</a>);</li>
 <li><strong>neunicitatea</strong>: alegerea momentelor folosite nu este unică (Poisson: <span class="math inline">\(\Xbar\)</span> sau <span class="math inline">\(V_n^2\)</span>, Exemplul <a href="#box-ex-k08-mm-discrete" class="curs-ref">2</a>);</li>
-<li><strong>ineficiența</strong>: estimatorii MM nu folosesc toată informația din eșantion și au, în general, varianța asimptotică mai mare decât EVM (Exemplul <a href="#box-ex-k08-putere-an" class="curs-ref">14</a>, Exercițiul <a href="#box-exr-k08-pareto" class="curs-ref">4</a>; Cursul 9–Cursul 11); în modelele în care suportul depinde de parametru, ei converg chiar cu o viteză mai mică (<span class="math inline">\(1/\sqrt n\)</span> în loc de <span class="math inline">\(1/n\)</span>; Exemplul <a href="#box-ex-k08-an1-exemple" class="curs-ref">13</a>(b), (c)).</li>
+<li><strong>ineficiența</strong>: estimatorii MM nu folosesc toată informația din eșantion și au, în general, varianța asimptotică mai mare decât EVM (Exemplul <a href="#box-ex-k08-putere-an" class="curs-ref">14</a>, Exercițiul <a href="#box-exr-k08-pareto" class="curs-ref">4</a>; <a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a>–Cursul 11); în modelele în care suportul depinde de parametru, ei converg chiar cu o viteză mai mică (<span class="math inline">\(1/\sqrt n\)</span> în loc de <span class="math inline">\(1/n\)</span>; Exemplul <a href="#box-ex-k08-an1-exemple" class="curs-ref">13</a>(b), (c)).</li>
 </ul>
 </div>
 </div>
@@ -1593,7 +1609,7 @@ Figura&nbsp;5: Stânga: patru traiectorii <span class="math inline">\(n\mapsto 1
 <ul>
 <li><em>Pareto.</em> Pentru densitatea <span class="math inline">\(\theta x^{-\theta-1}\)</span>, <span class="math inline">\(x\ge1\)</span>, integrând prin părți (cu <span class="math inline">\(u=\log x\)</span>, <span class="math inline">\(\dd v=\theta x^{-\theta-1}\dd x\)</span>, <span class="math inline">\(v=-x^{-\theta}\)</span>), <span class="math display">\[
 \E_\theta[\log X]=\int_1^\infty\log x\cdot\theta x^{-\theta-1}\dd x=\Big[-x^{-\theta}\log x\Big]_1^\infty+\int_1^\infty x^{-\theta-1}\dd x=0+\frac1\theta=\frac1\theta
-\]</span> pentru orice <span class="math inline">\(\theta&gt;0\)</span>: termenul integrat este nul, deoarece <span class="math inline">\(\log1=0\)</span> și, din regula lui l’Hôpital, <span class="math inline">\(\lim_{x\to\infty}\frac{\log x}{x^{\theta}}=\lim_{x\to\infty}\frac{1/x}{\theta x^{\theta-1}}=\lim_{x\to\infty}\frac{1}{\theta x^\theta}=0\)</span>, iar <span class="math inline">\(\int_1^\infty x^{-\theta-1}\dd x=\big[-\frac{x^{-\theta}}{\theta}\big]_1^\infty=\frac1\theta\)</span>. Momentul generalizat <span class="math inline">\(\E_\theta[\log X]\)</span> este deci finit pentru orice <span class="math inline">\(\theta&gt;0\)</span>, deși media lui <span class="math inline">\(X\)</span> poate fi infinită. Ecuația <span class="math inline">\(\frac1n\sum_{i=1}^n\log X_i=1/\theta\)</span> conduce la estimatorul <span class="math inline">\(n/\sum_i\log X_i\)</span>, studiat în Exercițiul <a href="#box-exr-k08-pareto" class="curs-ref">4</a>; el coincide cu EVM (Cursul 9).</li>
+\]</span> pentru orice <span class="math inline">\(\theta&gt;0\)</span>: termenul integrat este nul, deoarece <span class="math inline">\(\log1=0\)</span> și, din regula lui l’Hôpital, <span class="math inline">\(\lim_{x\to\infty}\frac{\log x}{x^{\theta}}=\lim_{x\to\infty}\frac{1/x}{\theta x^{\theta-1}}=\lim_{x\to\infty}\frac{1}{\theta x^\theta}=0\)</span>, iar <span class="math inline">\(\int_1^\infty x^{-\theta-1}\dd x=\big[-\frac{x^{-\theta}}{\theta}\big]_1^\infty=\frac1\theta\)</span>. Momentul generalizat <span class="math inline">\(\E_\theta[\log X]\)</span> este deci finit pentru orice <span class="math inline">\(\theta&gt;0\)</span>, deși media lui <span class="math inline">\(X\)</span> poate fi infinită. Ecuația <span class="math inline">\(\frac1n\sum_{i=1}^n\log X_i=1/\theta\)</span> conduce la estimatorul <span class="math inline">\(n/\sum_i\log X_i\)</span>, studiat în Exercițiul <a href="#box-exr-k08-pareto" class="curs-ref">4</a>; el coincide cu EVM (<a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a>).</li>
 <li><em>Indicatori.</em> Cu <span class="math inline">\(u(x)=\Ind_{\{x\in A\}}\)</span>, momentul generalizat este <span class="math inline">\(\PP_\theta(X\in A)\)</span>, iar momentul empiric este frecvența relativă a evenimentului <span class="math inline">\(A\)</span> în eșantion; de exemplu, în modelul Poisson, proporția de zerouri estimează <span class="math inline">\(e^{-\lambda}\)</span> și conduce la estimatorul <span class="math inline">\(-\log\big(\frac1n\sum_i\Ind_{\{X_i=0\}}\big)\)</span> al lui <span class="math inline">\(\lambda\)</span> (Exemplul <a href="07-estimatori.html#box-ex-k07-poisson-zero" class="curs-ref">18 din Cursul 7</a>).</li>
 <li><em>Modul.</em> Pentru <span class="math inline">\(\Norm(0,\sigma^2)\)</span>, <span class="math inline">\(\sigma&gt;0\)</span>, funcția <span class="math inline">\(u(x)=|x|\)</span> dă, prin simetrie și cu substituția <span class="math inline">\(t=x^2/(2\sigma^2)\)</span> (<span class="math inline">\(x\dd x=\sigma^2\dd t\)</span>), <span class="math display">\[
 \gamma(\sigma)=\E_\sigma|X|=2\int_0^\infty x\,\frac{e^{-x^2/(2\sigma^2)}}{\sigma\sqrt{2\pi}}\dd x=\frac{2\sigma^2}{\sigma\sqrt{2\pi}}\int_0^\infty e^{-t}\dd t=\sigma\sqrt{\frac2\pi},
@@ -1651,7 +1667,7 @@ Figura&nbsp;5: Stânga: patru traiectorii <span class="math inline">\(n\mapsto 1
 <ol type="a">
 <li><p><em>Metoda momentelor.</em> Media repartiției <span class="math inline">\(\Exp(\theta)\)</span> este <span class="math inline">\(\E_\theta[X]=\int_0^\infty x\theta e^{-\theta x}\dd x=1/\theta\)</span> (integrare prin părți, Exemplul <a href="#box-ex-k08-mm-exp" class="curs-ref">1</a>). Ecuația <span class="math inline">\(\Xbar=1/\theta\)</span> dă <span class="math display">\[
 \tilde\theta_n=\frac1{\Xbar}=\frac{n}{\sum_{i=1}^nX_i}.
-\]</span> <span class="raspuns">Deci <span class="math inline">\(\tilde\theta_n=1/\Xbar\)</span></span>. Estimatorul este bine definit dacă numitorul este nenul, adică dacă <span class="math inline">\(\PP_\theta(\sum_iX_i&gt;0)=1\)</span>. Cum variabilele sunt nenegative, <span class="math inline">\(\sum_iX_i=0\)</span> numai dacă <span class="math inline">\(X_1=\dots=X_n=0\)</span>; cum sunt absolut continue, <span class="math inline">\(\PP_\theta(X_i=0)=0\)</span>, deci, din subaditivitate, <span class="math inline">\(\PP_\theta(\Xbar=0)\le\sum_i\PP_\theta(X_i=0)=0\)</span>. Așadar <span class="raspuns"><span class="math inline">\(\tilde\theta_n\)</span> este bine definit a.s. și ia valori în <span class="math inline">\(\Theta=(0,\infty)\)</span></span>. (În Cursul 9 vom vedea că <span class="math inline">\(\tilde\theta_n\)</span> este și EVM.)</p></li>
+\]</span> <span class="raspuns">Deci <span class="math inline">\(\tilde\theta_n=1/\Xbar\)</span></span>. Estimatorul este bine definit dacă numitorul este nenul, adică dacă <span class="math inline">\(\PP_\theta(\sum_iX_i&gt;0)=1\)</span>. Cum variabilele sunt nenegative, <span class="math inline">\(\sum_iX_i=0\)</span> numai dacă <span class="math inline">\(X_1=\dots=X_n=0\)</span>; cum sunt absolut continue, <span class="math inline">\(\PP_\theta(X_i=0)=0\)</span>, deci, din subaditivitate, <span class="math inline">\(\PP_\theta(\Xbar=0)\le\sum_i\PP_\theta(X_i=0)=0\)</span>. Așadar <span class="raspuns"><span class="math inline">\(\tilde\theta_n\)</span> este bine definit a.s. și ia valori în <span class="math inline">\(\Theta=(0,\infty)\)</span></span>. (În <a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a> vom vedea că <span class="math inline">\(\tilde\theta_n\)</span> este și EVM.)</p></li>
 <li><p><em>Consistența.</em> Variabilele <span class="math inline">\(X_i\)</span> sunt <span class="math inline">\(\iid\)</span> și integrabile, deci, din LNM, <span class="math inline">\(\Xbar\asto\frac1\theta&gt;0\)</span>. Funcția <span class="math inline">\(x\mapsto1/x\)</span> este continuă pe <span class="math inline">\((0,\infty)\)</span>, care conține limita <span class="math inline">\(\frac1\theta\)</span>, iar din teorema aplicațiilor continue <span class="raspuns"><span class="math inline">\(\tilde\theta_n\asto\theta\)</span>: estimatorul este consistent tare</span>.</p></li>
 </ol>
 <p><em>Normalitatea asimptotică.</em> Aplicăm Teorema <a href="#box-thm-k08-mm-an1" class="curs-ref">4</a> cu <span class="math inline">\(g(\theta)=1/\theta\)</span>, strict descrescătoare pe <span class="math inline">\((0,\infty)\)</span>, <span class="math inline">\(g'(\theta)=-1/\theta^2\ne0\)</span>, și <span class="math inline">\(\Var_\theta(X)=\frac{2}{\theta^2}-\frac1{\theta^2}=\frac1{\theta^2}\)</span> (Exemplul <a href="#box-ex-k08-an1-exemple" class="curs-ref">13</a>(a)): <span class="math display">\[
@@ -1739,7 +1755,7 @@ f_\theta(k)=\PP_\theta(X=k)=(k+1)(1-\theta)^2\theta^k,\qquad k\in\N,
 \tilde\theta_n=\frac{\Xbar}{2+\Xbar}\in[0,1).
 \]</span> <span class="raspuns">Avem întotdeauna <span class="math inline">\(\tilde\theta_n&lt;1\)</span>, dar <strong>putem avea <span class="math inline">\(\tilde\theta_n=0\notin\Theta\)</span></strong></span>: aceasta se întâmplă exact când <span class="math inline">\(\Xbar=0\)</span>, adică atunci când toate observațiile sunt nule, cu probabilitatea (din independență) <span class="math display">\[
 \PP_\theta(\tilde\theta_n=0)=\PP_\theta(X_1=0,\dots,X_n=0)=\PP_\theta(X=0)^n=(1-\theta)^{2n}&gt;0 .
-\]</span> De exemplu, pentru <span class="math inline">\(\theta=0.1\)</span> și <span class="math inline">\(n=5\)</span> această probabilitate este <span class="math inline">\(0.9^{10}\approx0.349\)</span>: aproximativ unul din trei eșantioane produce o estimație imposibilă. Probabilitatea tinde însă la <span class="math inline">\(0\)</span> când <span class="math inline">\(n\to\infty\)</span>. (În Cursul 9 vom vedea că, în acest caz, nici EVM nu există.)</p></li>
+\]</span> De exemplu, pentru <span class="math inline">\(\theta=0.1\)</span> și <span class="math inline">\(n=5\)</span> această probabilitate este <span class="math inline">\(0.9^{10}\approx0.349\)</span>: aproximativ unul din trei eșantioane produce o estimație imposibilă. Probabilitatea tinde însă la <span class="math inline">\(0\)</span> când <span class="math inline">\(n\to\infty\)</span>. (În <a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a> vom vedea că, în acest caz, nici EVM nu există.)</p></li>
 <li><p><em>Consistența.</em> Variabilele sunt integrabile, deci, din LNM, <span class="math inline">\(\Xbar\asto\frac{2\theta}{1-\theta}\)</span>; funcția <span class="math inline">\(h(m)=\frac{m}{2+m}\)</span> este continuă pe <span class="math inline">\([0,\infty)\)</span>, iar din teorema aplicațiilor continue <span class="math display">\[
 \tilde\theta_n=h(\Xbar)\asto h\Big(\frac{2\theta}{1-\theta}\Big)=\theta .
 \]</span> <em>Repartiția limită.</em> Cum <span class="math inline">\(\Var_\theta(X)&lt;\infty\)</span>, TLC dă <span class="math inline">\(\sqrt n\big(\Xbar-\frac{2\theta}{1-\theta}\big)\dto\Norm\big(0,\frac{2\theta}{(1-\theta)^2}\big)\)</span>. Funcția <span class="math inline">\(h\)</span> este derivabilă, cu <span class="math inline">\(h'(m)=\frac{(2+m)-m}{(2+m)^2}=\frac{2}{(2+m)^2}\)</span>, iar în <span class="math inline">\(m_0=\frac{2\theta}{1-\theta}\)</span> avem <span class="math inline">\(2+m_0=\frac{2}{1-\theta}\)</span>, deci <span class="math display">\[
@@ -1835,7 +1851,7 @@ f_\theta(x)=\frac12\,(1+\theta x),\qquad -1&lt;x&lt;1,\quad \theta\in[-1,1].
 \check\theta_n=\frac{n}{\sum_{i=1}^n\log X_i}=\frac1{\bar T_n},
 \]</span> adică estimatorul MM al ratei unei repartiții exponențiale, calculat pe datele transformate <span class="math inline">\(T_i=\log X_i\)</span> (Exercițiul <a href="#box-exr-k08-exp" class="curs-ref">1</a>). Din LNM, <span class="math inline">\(\bar T_n\asto\frac1\theta\)</span>, iar din teorema aplicațiilor continue, <span class="math inline">\(\check\theta_n\asto\theta\)</span>; din Exercițiul <a href="#box-exr-k08-exp" class="curs-ref">1</a>, b), <span class="math display">\[
 \sqrt n(\check\theta_n-\theta)\dto\Norm(0,\theta^2)\qquad\text{pentru orice }\theta&gt;0 .
-\]</span> <span class="raspuns">Deci <span class="math inline">\(\check\theta_n=n/\sum_i\log X_i\)</span> este consistent tare și <span class="math inline">\(\sqrt n(\check\theta_n-\theta)\dto\Norm(0,\theta^2)\)</span></span>. (Vom vedea în Cursul 9 că <span class="math inline">\(\check\theta_n\)</span> este chiar EVM.)</p></li>
+\]</span> <span class="raspuns">Deci <span class="math inline">\(\check\theta_n=n/\sum_i\log X_i\)</span> este consistent tare și <span class="math inline">\(\sqrt n(\check\theta_n-\theta)\dto\Norm(0,\theta^2)\)</span></span>. (Vom vedea în <a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a> că <span class="math inline">\(\check\theta_n\)</span> este chiar EVM.)</p></li>
 <li><p><em>Metoda cuantilelor.</em> Ecuația <span class="math inline">\(F_\theta(q)=1-q^{-\theta}=\frac12\)</span> dă <span class="math inline">\(q^{-\theta}=\frac12\)</span>, deci mediana este <span class="math inline">\(q_{1/2}=2^{1/\theta}\)</span>. Din <span class="math inline">\(\log q_{1/2}=\frac{\log2}{\theta}\)</span> obținem <span class="math inline">\(\theta=\frac{\log2}{\log q_{1/2}}\)</span> și, înlocuind mediana populației cu mediana empirică, <span class="math display">\[
 \hat\theta_n^Q=\frac{\log2}{\log\hat q_{n,1/2}} .
 \]</span> Estimatorul este bine definit a.s.: toate observațiile sunt strict mai mari decât <span class="math inline">\(1\)</span> cu probabilitate <span class="math inline">\(1\)</span>, deci <span class="math inline">\(\hat q_{n,1/2}&gt;1\)</span> și <span class="math inline">\(\log\hat q_{n,1/2}&gt;0\)</span>.</p></li>
@@ -1870,7 +1886,7 @@ De reținut
 </ul>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> Metoda momentelor potrivește doar câteva mărimi numerice ale repartiției și, după cum am văzut în mai multe exemple, pierde astfel o parte din informația conținută în eșantion. În Cursul 9 introducem <strong>metoda verosimilității maxime</strong>, care folosește întreaga densitate (sau funcție de masă): vom regăsi unii dintre estimatorii de azi (<span class="math inline">\(\Xbar\)</span> pentru Bernoulli și Poisson, <span class="math inline">\(1/\Xbar\)</span> pentru exponențială, <span class="math inline">\(n/\sum_i\log X_i\)</span> pentru Pareto) și vom obține estimatori mai buni acolo unde metoda momentelor era ineficientă (<span class="math inline">\(X_{(n)}\)</span> pentru uniformă, <span class="math inline">\(-1-n/\sum_i\log X_i\)</span> pentru densitatea de tip putere); estimatorii MM vor servi ca valori de pornire pentru calculul numeric al EVM (de exemplu, în modelul Gamma). În Cursul 10 vom vedea că varianța oricărui estimator nedeplasat este mărginită inferior de inversul <strong>informației lui Fisher</strong>, iar în Cursul 11 că EVM atinge asimptotic această margine — ceea ce explică rapoartele ERA supraunitare obținute azi. Erorile standard și intervalele aproximative din <a href="#sec-k08-erori-standard" class="quarto-xref">Secțiunea&nbsp;5.3</a> vor fi studiate sistematic în Cursul 12.</p>
+<p><strong>Legătura cu cursurile următoare.</strong> Metoda momentelor potrivește doar câteva mărimi numerice ale repartiției și, după cum am văzut în mai multe exemple, pierde astfel o parte din informația conținută în eșantion. În <a href="09-verosimilitate-maxima.html" class="curs-ref">Cursul 9</a> introducem <strong>metoda verosimilității maxime</strong>, care folosește întreaga densitate (sau funcție de masă): vom regăsi unii dintre estimatorii de azi (<span class="math inline">\(\Xbar\)</span> pentru Bernoulli și Poisson, <span class="math inline">\(1/\Xbar\)</span> pentru exponențială, <span class="math inline">\(n/\sum_i\log X_i\)</span> pentru Pareto) și vom obține estimatori mai buni acolo unde metoda momentelor era ineficientă (<span class="math inline">\(X_{(n)}\)</span> pentru uniformă, <span class="math inline">\(-1-n/\sum_i\log X_i\)</span> pentru densitatea de tip putere); estimatorii MM vor servi ca valori de pornire pentru calculul numeric al EVM (de exemplu, în modelul Gamma). În Cursul 10 vom vedea că varianța oricărui estimator nedeplasat este mărginită inferior de inversul <strong>informației lui Fisher</strong>, iar în Cursul 11 că EVM atinge asimptotic această margine — ceea ce explică rapoartele ERA supraunitare obținute azi. Erorile standard și intervalele aproximative din <a href="#sec-k08-erori-standard" class="quarto-xref">Secțiunea&nbsp;5.3</a> vor fi studiate sistematic în Cursul 12.</p>
 </section>
 <section id="bibliografie" class="level1 unnumbered">
 <h1 class="unnumbered">Bibliografie</h1>
@@ -1997,7 +2013,7 @@ Panaretos, Victor M. 2016. <em>Statistique Pour Mathématiciens</em>. Presses po
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/AlexAmarioarei\.github\.io\/curs-stat-fmi\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -2331,6 +2347,9 @@ Panaretos, Victor M. 2016. <em>Statistique Pour Mathématiciens</em>. Presses po
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../curs/09-verosimilitate-maxima.html" class="pagination-link" aria-label="9. Metoda verosimilității maxime">
+        <span class="nav-page-text">9. Metoda verosimilității maxime</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
